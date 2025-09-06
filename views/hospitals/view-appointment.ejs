@@ -1,0 +1,302 @@
+<div class="container mt-4 mb-5">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/"><i class="fas fa-home"></i> <%= t('navbar.home') %></a></li>
+      <li class="breadcrumb-item"><a href="/hospitals"><i class="fas fa-hospital"></i> Hospitals</a></li>
+      <li class="breadcrumb-item"><a href="/hospitals/my-appointments"><i class="fas fa-calendar-check"></i> My Appointments</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Appointment Details</li>
+    </ol>
+  </nav>
+
+  <!-- Flash Messages -->
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <i class="fas fa-exclamation-triangle me-2"></i><%= error %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <% if (typeof success !== 'undefined' && success) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <i class="fas fa-check-circle me-2"></i><%= success %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <!-- Appointment Confirmation Card -->
+  <% if (appointment) { %>
+    <!-- Appointment Tracking Banner -->
+    <div class="card shadow-sm mb-4 border-success">
+      <div class="card-body bg-light">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h4 class="mb-2">Appointment Confirmation</h4>
+            <div class="d-flex align-items-center mb-2">
+              <div class="tracking-id-label me-2">
+                <span class="badge bg-primary p-2">APPOINTMENT ID</span>
+              </div>
+              <div class="tracking-id-value">
+                <h3 class="mb-0"><%= appointment._id.toString().substr(-8).toUpperCase() %></h3>
+              </div>
+            </div>
+            <p class="text-muted mb-0">
+              Status: 
+              <% if (appointment.status === 'Pending') { %>
+                <span class="badge bg-warning text-dark">Pending</span>
+              <% } else if (appointment.status === 'Confirmed') { %>
+                <span class="badge bg-success">Confirmed</span>
+              <% } else if (appointment.status === 'Completed') { %>
+                <span class="badge bg-info">Completed</span>
+              <% } else if (appointment.status === 'Cancelled') { %>
+                <span class="badge bg-danger">Cancelled</span>
+              <% } else if (appointment.status === 'Rescheduled') { %>
+                <span class="badge bg-primary">Rescheduled</span>
+              <% } %>
+            </p>
+          </div>
+          <div class="col-md-4 text-end">
+            <div class="d-grid gap-2">
+              <a href="javascript:window.print();" class="btn btn-outline-primary">
+                <i class="fas fa-print me-2"></i>Print
+              </a>
+              <% if (appointment.status !== 'Cancelled' && appointment.status !== 'Completed') { %>
+                <form action="/hospitals/appointment/cancel/<%= appointment._id %>" method="POST" onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+                  <button type="submit" class="btn btn-outline-danger w-100">
+                    <i class="fas fa-times-circle me-2"></i>Cancel Appointment
+                  </button>
+                </form>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-8">
+        <!-- Appointment Details -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Appointment Details</h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <p class="text-muted mb-1">Hospital</p>
+                <h6><%= appointment.hospital && appointment.hospital.name ? appointment.hospital.name : 'Hospital information unavailable' %></h6>
+              </div>
+              <div class="col-md-6 mb-3">
+                <p class="text-muted mb-1">Department</p>
+                <h6><%= appointment.department %></h6>
+              </div>
+              <div class="col-md-6 mb-3">
+                <p class="text-muted mb-1">Doctor</p>
+                <h6><%= appointment.doctor && appointment.doctor.name ? appointment.doctor.name : 'To Be Assigned' %></h6>
+              </div>
+              <div class="col-md-6 mb-3">
+                <p class="text-muted mb-1">Specialization</p>
+                <h6><%= appointment.doctor && appointment.doctor.specialization ? appointment.doctor.specialization : appointment.department %></h6>
+              </div>
+              <div class="col-md-6 mb-3">
+                <p class="text-muted mb-1">Date</p>
+                <h6><%= new Date(appointment.appointmentDate).toLocaleDateString() %></h6>
+              </div>
+              <div class="col-md-6 mb-3">
+                <p class="text-muted mb-1">Time</p>
+                <h6><%= appointment.appointmentTime %></h6>
+              </div>
+              <div class="col-md-6 mb-3">
+                <p class="text-muted mb-1">Appointment Type</p>
+                <h6><%= appointment.appointmentType || 'Regular' %></h6>
+              </div>
+              <div class="col-md-6 mb-3">
+                <p class="text-muted mb-1">Booking Date</p>
+                <h6><%= new Date(appointment.createdAt).toLocaleDateString() %></h6>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patient Information -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-user me-2"></i>Patient Information</h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <p class="text-muted mb-1">Patient Name</p>
+                <h6><%= appointment.patientName %></h6>
+              </div>
+              <div class="col-md-6 mb-3">
+                <p class="text-muted mb-1">Age</p>
+                <h6><%= appointment.patientAge %></h6>
+              </div>
+              <div class="col-md-6 mb-3">
+                <p class="text-muted mb-1">Gender</p>
+                <h6><%= appointment.patientGender %></h6>
+              </div>
+              <div class="col-md-6 mb-3">
+                <p class="text-muted mb-1">Phone</p>
+                <h6><%= appointment.patientPhone %></h6>
+              </div>
+              <% if (appointment.patientAddress) { %>
+              <div class="col-12 mb-3">
+                <p class="text-muted mb-1">Address</p>
+                <h6><%= appointment.patientAddress %></h6>
+              </div>
+              <% } %>
+              <div class="col-12 mb-3">
+                <p class="text-muted mb-1">Reason for Visit</p>
+                <h6><%= appointment.reason || 'Not specified' %></h6>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <% if (appointment.prescription || appointment.notes || appointment.followupDate) { %>
+        <!-- Medical Information -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-info text-white">
+            <h5 class="mb-0"><i class="fas fa-notes-medical me-2"></i>Medical Information</h5>
+          </div>
+          <div class="card-body">
+            <% if (appointment.prescription) { %>
+            <div class="mb-3">
+              <p class="text-muted mb-1">Prescription</p>
+              <div class="p-3 bg-light rounded">
+                <%= appointment.prescription %>
+              </div>
+            </div>
+            <% } %>
+            
+            <% if (appointment.notes) { %>
+            <div class="mb-3">
+              <p class="text-muted mb-1">Doctor's Notes</p>
+              <div class="p-3 bg-light rounded">
+                <%= appointment.notes %>
+              </div>
+            </div>
+            <% } %>
+            
+            <% if (appointment.followupDate) { %>
+            <div>
+              <p class="text-muted mb-1">Follow-up Date</p>
+              <h6><%= new Date(appointment.followupDate).toLocaleDateString() %></h6>
+            </div>
+            <% } %>
+          </div>
+        </div>
+        <% } %>
+      </div>
+
+      <div class="col-lg-4">
+        <!-- Hospital Information -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-info text-white">
+            <h5 class="mb-0"><i class="fas fa-hospital me-2"></i>Hospital Information</h5>
+          </div>
+          <div class="card-body">
+            <% if (appointment.hospital && appointment.hospital.name) { %>
+              <h5><%= appointment.hospital.name %></h5>
+              <p><i class="fas fa-map-marker-alt me-2 text-danger"></i><%= appointment.hospital.address || 'Address not available' %></p>
+              <p><i class="fas fa-phone me-2 text-primary"></i><%= appointment.hospital.phone || 'Phone not available' %></p>
+              <% if (appointment.hospital.email) { %>
+                <p><i class="fas fa-envelope me-2 text-primary"></i><%= appointment.hospital.email %></p>
+              <% } %>
+              
+              <% if (appointment.hospital._id) { %>
+                <div class="mt-3">
+                  <a href="/hospitals/view/<%= appointment.hospital._id %>" class="btn btn-outline-primary w-100">
+                    <i class="fas fa-info-circle me-2"></i>View Hospital Details
+                  </a>
+                </div>
+              <% } %>
+            <% } else { %>
+              <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle me-2"></i>Hospital information is currently unavailable
+              </div>
+              <p class="text-muted">The hospital information is missing or may have been removed from the system.</p>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- What to Bring -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-light">
+            <h5 class="mb-0"><i class="fas fa-list-check me-2"></i>What to Bring</h5>
+          </div>
+          <div class="card-body">
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item">
+                <i class="fas fa-id-card text-primary me-2"></i> Original ID proof (required)
+              </li>
+              <li class="list-group-item">
+                <i class="fas fa-file-medical text-primary me-2"></i> Previous medical records
+              </li>
+              <li class="list-group-item">
+                <i class="fas fa-pills text-primary me-2"></i> List of current medications
+              </li>
+              <li class="list-group-item">
+                <i class="fas fa-file-invoice text-primary me-2"></i> Insurance card (if applicable)
+              </li>
+              <li class="list-group-item">
+                <i class="fas fa-money-bill text-primary me-2"></i> Payment methods
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Help & Support -->
+        <div class="card shadow-sm">
+          <div class="card-header bg-light">
+            <h5 class="mb-0"><i class="fas fa-headset me-2"></i>Help & Support</h5>
+          </div>
+          <div class="card-body">
+            <p>Need to make changes to your appointment?</p>
+            <div class="d-grid gap-2">
+              <a href="tel:104" class="btn btn-outline-primary">
+                <i class="fas fa-phone-alt me-2"></i>Call Helpdesk (104)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="alert alert-danger">
+      <i class="fas fa-exclamation-triangle me-2"></i>Appointment not found
+    </div>
+  <% } %>
+</div>
+
+<style>
+  @media print {
+    nav, .breadcrumb, button, .btn, form, .card-header {
+      display: none !important;
+    }
+    
+    .container {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    
+    body {
+      font-size: 12pt;
+    }
+    
+    .card {
+      border: 1px solid #ddd !important;
+      margin-bottom: 15px !important;
+    }
+    
+    .card-body {
+      padding: 15px !important;
+    }
+    
+    h3, h4, h5, h6 {
+      margin-bottom: 10px !important;
+    }
+  }
+</style> 

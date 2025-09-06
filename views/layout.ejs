@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="<%= typeof currentLanguage !== 'undefined' ? currentLanguage : 'en' %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'Kanpur Civic Management Portal' %></title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Super basic language script -->
+  <script>
+    function submitLangForm(lang) {
+      // Get the current URL
+      const currentPath = window.location.pathname;
+      // Get the current query parameters
+      const params = new URLSearchParams(window.location.search);
+      // Set the language parameter
+      params.set('lang', lang);
+      // Navigate to the same path with updated language parameter
+      window.location.href = currentPath + '?' + params.toString();
+      return false;
+    }
+  </script>
+  
+  <%- typeof style !== 'undefined' ? style : '' %>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <i class="fas fa-city me-2"></i>
+        Kanpur Civic Portal
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/"><i class="fas fa-home"></i> <%= t('navbar.home') %></a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="fas fa-bullhorn"></i> <%= t('navbar.services') %>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/complaints"><i class="fas fa-exclamation-circle"></i> <%= t('navbar.complaints') %></a></li>
+              <li><a class="dropdown-item" href="/police"><i class="fas fa-user-shield"></i> <%= t('navbar.police') %></a></li>
+              <li><a class="dropdown-item" href="/hospitals"><i class="fas fa-hospital"></i> <%= t('navbar.hospitals') %></a></li>
+              <li><a class="dropdown-item" href="/emergency"><i class="fas fa-ambulance"></i> <%= t('navbar.emergency') %></a></li>
+              <li><a class="dropdown-item" href="/municipality"><i class="fas fa-landmark"></i> <%= t('navbar.municipality') %></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/tracking"><i class="fas fa-search-location"></i> <%= t('navbar.track') %></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/tracking/stats"><i class="fas fa-chart-line"></i> <%= t('navbar.statistics') %></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/about"><i class="fas fa-info-circle"></i> <%= t('navbar.about') %></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact"><i class="fas fa-envelope"></i> <%= t('navbar.contact') %></a>
+          </li>
+        </ul>
+        <div class="d-flex">
+          <!-- Language selector with form submission -->
+          <div class="dropdown me-2">
+            <button class="btn btn-outline-light dropdown-toggle" type="button" id="simpleLangDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-language"></i> 
+              <% if (typeof lang !== 'undefined') { %>
+                <% if (lang === 'hi') { %>
+                  हिंदी
+                <% } else if (lang === 'bn') { %>
+                  বাংলা
+                <% } else { %>
+                  English
+                <% } %>
+              <% } else { %>
+                English
+              <% } %>
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#" onclick="return submitLangForm('en');">English</a></li>
+              <li><a class="dropdown-item" href="#" onclick="return submitLangForm('hi');">हिंदी (Hindi)</a></li>
+              <li><a class="dropdown-item" href="#" onclick="return submitLangForm('bn');">বাংলা (Bengali)</a></li>
+            </ul>
+          </div>
+          
+          <% if (typeof user !== 'undefined' && user) { %>
+            <div class="dropdown">
+              <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <i class="fas fa-user-circle"></i> <%= user.name %>
+              </button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/tracking/dashboard"><i class="fas fa-tachometer-alt"></i> <%= t('common.myDashboard') %></a></li>
+                <li><a class="dropdown-item" href="/auth/profile"><i class="fas fa-user-cog"></i> <%= t('common.profile') %></a></li>
+                <li><a class="dropdown-item" href="/complaints/my-complaints"><i class="fas fa-clipboard-list"></i> <%= t('common.myComplaints') %></a></li>
+                <li><a class="dropdown-item" href="/hospitals/my-appointments"><i class="fas fa-calendar-check"></i> <%= t('common.myAppointments') %></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/auth/logout"><i class="fas fa-sign-out-alt"></i> <%= t('actions.logout') %></a></li>
+              </ul>
+            </div>
+          <% } else { %>
+            <a href="/auth/login" class="btn btn-light me-2"><i class="fas fa-sign-in-alt"></i> <%= t('actions.login') %></a>
+            <a href="/auth/register" class="btn btn-outline-light"><i class="fas fa-user-plus"></i> <%= t('actions.register') %></a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Flash Messages -->
+  <div class="container mt-3">
+    <% if (typeof success_msg !== 'undefined' && success_msg.length > 0) { %>
+      <div class="alert alert-success alert-dismissible fade show">
+        <%= success_msg %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    <% } %>
+
+    <% if (typeof error_msg !== 'undefined' && error_msg.length > 0) { %>
+      <div class="alert alert-danger alert-dismissible fade show">
+        <%= error_msg %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    <% } %>
+
+    <% if (typeof error !== 'undefined' && error.length > 0) { %>
+      <div class="alert alert-danger alert-dismissible fade show">
+        <%= error %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container py-4">
+    <%- body %>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5><i class="fas fa-city me-2"></i>Kanpur Civic Portal</h5>
+          <p><%= t('common.description') %></p>
+          <div class="d-flex mt-3">
+            <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <h5><%= t('common.quickLinks') %></h5>
+          <ul class="list-unstyled">
+            <li><a href="/" class="text-white"><i class="fas fa-angle-right me-2"></i><%= t('navbar.home') %></a></li>
+            <li><a href="/about" class="text-white"><i class="fas fa-angle-right me-2"></i><%= t('navbar.about') %></a></li>
+            <li><a href="/complaints" class="text-white"><i class="fas fa-angle-right me-2"></i><%= t('navbar.complaints') %></a></li>
+            <li><a href="/emergency" class="text-white"><i class="fas fa-angle-right me-2"></i><%= t('navbar.emergency') %></a></li>
+            <li><a href="/tracking" class="text-white"><i class="fas fa-angle-right me-2"></i><%= t('navbar.track') %></a></li>
+            <li><a href="/contact" class="text-white"><i class="fas fa-angle-right me-2"></i><%= t('navbar.contact') %></a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5><%= t('common.emergencyContacts') %></h5>
+          <ul class="list-unstyled">
+            <li><i class="fas fa-phone-alt me-2"></i><%= t('common.police') %></li>
+            <li><i class="fas fa-fire-extinguisher me-2"></i><%= t('common.fire') %></li>
+            <li><i class="fas fa-ambulance me-2"></i><%= t('common.ambulance') %></li>
+            <li><i class="fas fa-phone-alt me-2"></i><%= t('common.womenHelpline') %></li>
+            <li><i class="fas fa-phone-alt me-2"></i><%= t('common.childHelpline') %></li>
+            <li><i class="fas fa-envelope me-2"></i>info@kanpurcivic.gov.in</li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <div class="text-center">
+        <p><%= t('common.copyright') %></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  
+  <!-- Translation Helper -->
+  <script src="/js/translate-helper.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="/js/main.js"></script>
+  <%- typeof script !== 'undefined' ? script : '' %>
+</body>
+</html> 

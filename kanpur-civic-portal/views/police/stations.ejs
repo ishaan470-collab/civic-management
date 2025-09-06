@@ -1,0 +1,117 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white py-3">
+          <h2 class="mb-0"><i class="fas fa-building me-2"></i>Police Stations in Kanpur</h2>
+        </div>
+        <div class="card-body p-4">
+          <p class="lead mb-4">Find contact information for police stations serving different areas of Kanpur.</p>
+          
+          <% if (locals.error) { %>
+            <div class="alert alert-danger" role="alert">
+                <%= error %>
+            </div>
+          <% } %>
+          
+          <% if (locals.success) { %>
+            <div class="alert alert-success" role="alert">
+                <%= success %>
+            </div>
+          <% } %>
+          
+          <% if (stations && stations.length > 0) { %>
+            <div class="row">
+              <% stations.forEach(station => { %>
+                <div class="col-md-6 col-lg-4 mb-4">
+                  <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                      <h5 class="card-title mb-0"><i class="fas fa-building me-2"></i><%= station.name %></h5>
+                    </div>
+                    <div class="card-body">
+                      <p class="card-text">
+                        <i class="fas fa-map-marker-alt text-primary me-2"></i><strong>Address:</strong><br>
+                        <%= station.address %>
+                      </p>
+                      <p class="card-text">
+                        <i class="fas fa-phone-alt text-primary me-2"></i><strong>Phone:</strong><br>
+                        <%= station.phone %>
+                      </p>
+                      <p class="card-text">
+                        <i class="fas fa-map text-primary me-2"></i><strong>Jurisdiction:</strong><br>
+                        <%= station.jurisdiction %>
+                      </p>
+                    </div>
+                    <div class="card-footer bg-white text-center">
+                      <a href="/police/stations/<%= station._id %>" class="btn btn-primary">
+                        <i class="fas fa-info-circle me-1"></i> More Details
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              <% }); %>
+            </div>
+          <% } else { %>
+            <div class="alert alert-info">
+              <i class="fas fa-info-circle me-2"></i> No police stations found. Please check back later.
+            </div>
+          <% } %>
+          
+          <div class="mt-4">
+            <a href="/police" class="btn btn-outline-primary">
+              <i class="fas fa-arrow-left me-1"></i> Back to Police Services
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Police Stations Map -->
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white py-3">
+          <h3 class="mb-0"><i class="fas fa-map-marked-alt me-2"></i>Police Stations Map</h3>
+        </div>
+        <div class="card-body p-4">
+          <div id="policeStationsMap" style="height: 500px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Initialize map
+  var map = L.map('policeStationsMap').setView([26.4499, 80.3319], 12);
+  
+  // Add tile layer
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  
+  // Add markers for each police station
+  <% if (stations && stations.length > 0) { %>
+    <% stations.forEach(station => { %>
+      <% if (station.location && station.location.lat && station.location.lng) { %>
+        L.marker([<%= station.location.lat %>, <%= station.location.lng %>])
+          .bindPopup(`
+            <strong><%= station.name %></strong><br>
+            <i class="fas fa-map-marker-alt text-primary me-1"></i> <%= station.address %><br>
+            <i class="fas fa-phone-alt text-primary me-1"></i> <%= station.phone %><br>
+            <a href="/police/stations/<%= station._id %>" class="btn btn-sm btn-primary mt-2">View Details</a>
+          `)
+          .addTo(map);
+      <% } %>
+    <% }); %>
+  <% } %>
+});
+</script> 

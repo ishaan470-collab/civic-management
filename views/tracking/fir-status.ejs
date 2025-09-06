@@ -1,0 +1,341 @@
+<div class="container py-4">
+  <div class="row">
+    <div class="col-md-12 mb-4">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/"> <%= t('navbar.home') %> </a></li>
+          <li class="breadcrumb-item"><a href="/tracking">Track Applications</a></li>
+          <li class="breadcrumb-item active">FIR Status</li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white py-3">
+          <h2 class="mb-0"><i class="fas fa-file-alt me-2"></i>FIR Status</h2>
+        </div>
+        <div class="card-body p-4">
+          <div class="row mb-4">
+            <div class="col-md-12">
+              <div class="alert alert-<%= 
+                fir.status === 'closed' ? 'success' : 
+                fir.status === 'cancelled' ? 'danger' : 
+                fir.status === 'under-investigation' ? 'info' : 'primary' 
+              %> mb-0">
+                <h5 class="alert-heading">
+                  <i class="fas fa-<%= 
+                    fir.status === 'closed' ? 'check-circle' : 
+                    fir.status === 'cancelled' ? 'times-circle' : 
+                    fir.status === 'under-investigation' ? 'search' : 'file-alt' 
+                  %> me-2"></i>
+                  Status: <%= fir.status.charAt(0).toUpperCase() + fir.status.slice(1).replace('-', ' ') %>
+                </h5>
+                <p class="mb-0">
+                  <% if (fir.status === 'registered') { %>
+                    Your FIR has been successfully registered with the police.
+                  <% } else if (fir.status === 'under-investigation') { %>
+                    Your FIR is currently under investigation by the police.
+                  <% } else if (fir.status === 'closed') { %>
+                    The investigation for your FIR has been completed and closed.
+                  <% } else if (fir.status === 'cancelled') { %>
+                    Your FIR has been cancelled. Please see the remarks for more details.
+                  <% } %>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <h4 class="mb-3">FIR Details</h4>
+              <table class="table table-bordered">
+                <tbody>
+                  <tr>
+                    <th style="width: 40%">FIR Number</th>
+                    <td><%= fir.firNumber %></td>
+                  </tr>
+                  <tr>
+                    <th>Police Station</th>
+                    <td><%= fir.policeStation %></td>
+                  </tr>
+                  <tr>
+                    <th>Incident Type</th>
+                    <td><%= fir.incidentType %></td>
+                  </tr>
+                  <tr>
+                    <th>Filed On</th>
+                    <td><%= new Date(fir.createdAt).toLocaleDateString() %> at <%= new Date(fir.createdAt).toLocaleTimeString() %></td>
+                  </tr>
+                  <tr>
+                    <th>Incident Date</th>
+                    <td><%= new Date(fir.incidentDate).toLocaleDateString() %></td>
+                  </tr>
+                  <tr>
+                    <th>Incident Location</th>
+                    <td><%= fir.incidentLocation.address %></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="col-md-6">
+              <h4 class="mb-3">Investigation Information</h4>
+              <table class="table table-bordered">
+                <tbody>
+                  <tr>
+                    <th style="width: 40%">Current Stage</th>
+                    <td>
+                      <% if (fir.status === 'registered') { %>
+                        Initial Documentation
+                      <% } else if (fir.status === 'under-investigation') { %>
+                        Active Investigation
+                      <% } else if (fir.status === 'closed') { %>
+                        Investigation Complete
+                      <% } else if (fir.status === 'cancelled') { %>
+                        FIR Cancelled
+                      <% } %>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Assigned Officer</th>
+                    <td><%= fir.investigatingOfficer || 'Pending Assignment' %></td>
+                  </tr>
+                  <tr>
+                    <th>Case Priority</th>
+                    <td>
+                      <span class="badge bg-<%= 
+                        fir.priority === 'high' ? 'danger' : 
+                        fir.priority === 'medium' ? 'warning' : 'success' 
+                      %>">
+                        <%= fir.priority || 'Normal' %>
+                      </span>
+                    </td>
+                  </tr>
+                  <% if (fir.status === 'closed' && fir.closedAt) { %>
+                    <tr>
+                      <th>Closed On</th>
+                      <td><%= new Date(fir.closedAt).toLocaleDateString() %> at <%= new Date(fir.closedAt).toLocaleTimeString() %></td>
+                    </tr>
+                    <tr>
+                      <th>Investigation Time</th>
+                      <td>
+                        <% 
+                          const createdDate = new Date(fir.createdAt);
+                          const closedDate = new Date(fir.closedAt);
+                          const diffTime = Math.abs(closedDate - createdDate);
+                          const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+                        %>
+                        <%= diffDays %> days
+                      </td>
+                    </tr>
+                  <% } %>
+                  <% if (fir.expectedCompletionDate) { %>
+                    <tr>
+                      <th>Expected Completion</th>
+                      <td><%= new Date(fir.expectedCompletionDate).toLocaleDateString() %></td>
+                    </tr>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="row mt-4">
+            <div class="col-md-12">
+              <h4 class="mb-3">Incident Description</h4>
+              <div class="card bg-light">
+                <div class="card-body">
+                  <p class="mb-0"><%= fir.incidentDescription %></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <% if (fir.complainant) { %>
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <h4 class="mb-3">Complainant Information</h4>
+                <table class="table table-bordered">
+                  <tbody>
+                    <tr>
+                      <th style="width: 25%">Name</th>
+                      <td><%= fir.complainant.name %></td>
+                    </tr>
+                    <tr>
+                      <th>Relationship to Victim</th>
+                      <td><%= fir.complainant.relationToVictim || 'Self' %></td>
+                    </tr>
+                    <tr>
+                      <th>Address</th>
+                      <td><%= fir.complainant.address %></td>
+                    </tr>
+                    <tr>
+                      <th>Contact Phone</th>
+                      <td><%= fir.complainant.phone %></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (fir.evidence && fir.evidence.length > 0) { %>
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <h4 class="mb-3">Evidence Submitted</h4>
+                <div class="table-responsive">
+                  <table class="table table-bordered">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Submitted On</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <% fir.evidence.forEach((item, index) => { %>
+                        <tr>
+                          <td><%= index + 1 %></td>
+                          <td><%= item.type %></td>
+                          <td><%= item.description %></td>
+                          <td><%= new Date(item.submittedAt || fir.createdAt).toLocaleDateString() %></td>
+                        </tr>
+                      <% }); %>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (fir.updates && fir.updates.length > 0) { %>
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <h4 class="mb-3">Investigation Updates</h4>
+                <div class="timeline">
+                  <% fir.updates.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(update => { %>
+                    <div class="timeline-item">
+                      <div class="timeline-marker <%= 
+                        update.type === 'status_change' ? 'bg-primary' : 
+                        update.type === 'evidence' ? 'bg-success' : 
+                        update.type === 'interview' ? 'bg-info' : 'bg-secondary' 
+                      %>"></div>
+                      <div class="timeline-content">
+                        <h5 class="mb-2"><%= update.title %></h5>
+                        <p class="mb-1"><%= update.description %></p>
+                        <p class="text-muted small mb-0">
+                          <i class="fas fa-calendar-alt me-1"></i> <%= new Date(update.date).toLocaleDateString() %> at <%= new Date(update.date).toLocaleTimeString() %>
+                          <% if (update.by) { %> 
+                            <span class="ms-2"><i class="fas fa-user-shield me-1"></i> <%= update.by %></span>
+                          <% } %>
+                        </p>
+                      </div>
+                    </div>
+                  <% }); %>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (fir.remarks) { %>
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <h4 class="mb-3">Official Remarks</h4>
+                <div class="card bg-light">
+                  <div class="card-body">
+                    <p class="mb-0"><%= fir.remarks %></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (fir.conclusion && fir.status === 'closed') { %>
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <h4 class="mb-3">Investigation Conclusion</h4>
+                <div class="card bg-light">
+                  <div class="card-body">
+                    <p class="mb-0"><%= fir.conclusion %></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+          <div class="row mt-4">
+            <div class="col-md-12">
+              <div class="d-flex justify-content-between">
+                <a href="/tracking" class="btn btn-outline-secondary">
+                  <i class="fas fa-arrow-left me-2"></i>Back to Tracking
+                </a>
+                <% if (user) { %>
+                  <a href="/tracking/dashboard" class="btn btn-primary">
+                    <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                  </a>
+                <% } else { %>
+                  <a href="/auth/login" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login for More Options
+                  </a>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-question-circle me-2"></i>Need Help?</h3>
+        </div>
+        <div class="card-body p-4">
+          <p>
+            If you need assistance or have questions about your FIR, please contact the 
+            respective police station or our help desk at <a href="tel:+911234567890">123-456-7890</a>.
+          </p>
+          <p class="mb-0">
+            For emergencies, please call the Police Control Room at <a href="tel:+91100">100</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+  }
+  
+  .timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+  
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+  
+  .timeline-marker {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    left: -30px;
+    border-radius: 50%;
+  }
+  
+  .timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: -23px;
+    top: 15px;
+    bottom: 0;
+    width: 2px;
+    background: #e9ecef;
+  }
+</style> 

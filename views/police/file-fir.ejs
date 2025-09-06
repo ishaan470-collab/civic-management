@@ -1,0 +1,313 @@
+<div class="container py-5">
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/"> <%= t('navbar.home') %> </a></li>
+          <li class="breadcrumb-item"><a href="/police/police-home"> <%= t('pages.police.title') %> </a></li>
+          <li class="breadcrumb-item active" aria-current="page">File FIR</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+          <h2 class="h4 mb-0"><i class="fas fa-file-alt me-2"></i>File a First Information Report (FIR)</h2>
+        </div>
+        <div class="card-body">
+          <p class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>An FIR (First Information Report) is an important document that initiates the criminal justice process. Please provide accurate information to help us serve you better.
+          </p>
+
+          <% if (typeof error !== 'undefined' && error) { %>
+            <div class="alert alert-danger mb-4">
+              <%= error %>
+            </div>
+          <% } %>
+
+          <% if (typeof success !== 'undefined' && success) { %>
+            <div class="alert alert-success mb-4">
+              <%= success %>
+            </div>
+          <% } %>
+
+          <form action="/police/file-fir" method="POST" class="needs-validation" novalidate enctype="multipart/form-data">
+            <div class="row mb-4">
+              <div class="col-md-12 mb-3">
+                <h3 class="h5 mb-3">Personal Information</h3>
+                <div class="card">
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-4 mb-3">
+                        <label for="fullName" class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" id="fullName" name="fullName" required>
+                        <div class="invalid-feedback">
+                          Please provide your full name.
+                        </div>
+                      </div>
+                      <div class="col-md-4 mb-3">
+                        <label for="phoneNumber" class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-control" id="phoneNumber" name="phoneNumber" required pattern="[0-9]{10}">
+                        <div class="invalid-feedback">
+                          Please provide a valid 10-digit phone number.
+                        </div>
+                      </div>
+                      <div class="col-md-4 mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email">
+                        <div class="invalid-feedback">
+                          Please provide a valid email address.
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-6 mb-3">
+                        <label for="address" class="form-label">Address *</label>
+                        <textarea class="form-control" id="address" name="address" rows="2" required></textarea>
+                        <div class="invalid-feedback">
+                          Please provide your address.
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-3">
+                        <label for="gender" class="form-label">Gender *</label>
+                        <select class="form-select" id="gender" name="gender" required>
+                          <option value="" selected disabled>Select Gender</option>
+                          <option value="male">Male</option>
+                          <option value="female">Female</option>
+                          <option value="other">Other</option>
+                        </select>
+                        <div class="invalid-feedback">
+                          Please select your gender.
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-3">
+                        <label for="idType" class="form-label">ID Proof Type *</label>
+                        <select class="form-select" id="idType" name="idType" required>
+                          <option value="" selected disabled>Select ID Type</option>
+                          <option value="aadhar">Aadhar Card</option>
+                          <option value="voter">Voter ID</option>
+                          <option value="passport">Passport</option>
+                          <option value="driving">Driving License</option>
+                          <option value="pan">PAN Card</option>
+                        </select>
+                        <div class="invalid-feedback">
+                          Please select an ID proof type.
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-4 mb-3">
+                        <label for="idNumber" class="form-label">ID Number *</label>
+                        <input type="text" class="form-control" id="idNumber" name="idNumber" required>
+                        <div class="invalid-feedback">
+                          Please provide your ID number.
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <label for="idProof" class="form-label">Upload ID Proof (PDF/Image) *</label>
+                        <input type="file" class="form-control" id="idProof" name="idProof" accept=".jpg,.jpeg,.png,.pdf" required>
+                        <div class="invalid-feedback">
+                          Please upload your ID proof.
+                        </div>
+                        <div class="form-text">Max file size: 2MB</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-md-12 mb-3">
+                <h3 class="h5 mb-3">Incident Details</h3>
+                <div class="card">
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-4 mb-3">
+                        <label for="incidentType" class="form-label">Type of Incident *</label>
+                        <select class="form-select" id="incidentType" name="incidentType" required>
+                          <option value="" selected disabled>Select Incident Type</option>
+                          <option value="theft">Theft</option>
+                          <option value="assault">Assault</option>
+                          <option value="burglary">Burglary</option>
+                          <option value="robbery">Robbery</option>
+                          <option value="fraud">Fraud</option>
+                          <option value="harassement">Harassment</option>
+                          <option value="cybercrime">Cybercrime</option>
+                          <option value="accident">Accident</option>
+                          <option value="domestic">Domestic Violence</option>
+                          <option value="missing">Missing Person</option>
+                          <option value="other">Other</option>
+                        </select>
+                        <div class="invalid-feedback">
+                          Please select the type of incident.
+                        </div>
+                      </div>
+                      <div class="col-md-4 mb-3">
+                        <label for="incidentDate" class="form-label">Date of Incident *</label>
+                        <input type="date" class="form-control" id="incidentDate" name="incidentDate" required max="<%= new Date().toISOString().split('T')[0] %>">
+                        <div class="invalid-feedback">
+                          Please select a valid date (cannot be in the future).
+                        </div>
+                      </div>
+                      <div class="col-md-4 mb-3">
+                        <label for="incidentTime" class="form-label">Approximate Time of Incident *</label>
+                        <input type="time" class="form-control" id="incidentTime" name="incidentTime" required>
+                        <div class="invalid-feedback">
+                          Please select an approximate time.
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-6 mb-3">
+                        <label for="incidentLocation" class="form-label">Incident Location *</label>
+                        <textarea class="form-control" id="incidentLocation" name="incidentLocation" rows="2" required placeholder="Provide detailed address or location"></textarea>
+                        <div class="invalid-feedback">
+                          Please provide the incident location.
+                        </div>
+                      </div>
+                      <div class="col-md-6 mb-3">
+                        <label for="nearestPoliceStation" class="form-label">Nearest Police Station (if known)</label>
+                        <select class="form-select" id="nearestPoliceStation" name="nearestPoliceStation">
+                          <option value="" selected>Select or leave blank if unknown</option>
+                          <option value="civil_lines">Civil Lines Police Station</option>
+                          <option value="kotwali">Kotwali Police Station</option>
+                          <option value="swaroop_nagar">Swaroop Nagar Police Station</option>
+                          <option value="kidwai_nagar">Kidwai Nagar Police Station</option>
+                          <option value="barra">Barra Police Station</option>
+                          <option value="chakeri">Chakeri Police Station</option>
+                          <option value="kakadev">Kakadev Police Station</option>
+                          <option value="govind_nagar">Govind Nagar Police Station</option>
+                          <option value="kalyanpur">Kalyanpur Police Station</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-12 mb-3">
+                        <label for="incidentDescription" class="form-label">Detailed Description of the Incident *</label>
+                        <textarea class="form-control" id="incidentDescription" name="incidentDescription" rows="5" required placeholder="Provide a detailed description of what happened. Include all relevant details such as sequence of events, persons involved, and any other information that could be useful for the investigation."></textarea>
+                        <div class="invalid-feedback">
+                          Please provide a detailed description.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-md-12 mb-3">
+                <h3 class="h5 mb-3">Additional Information</h3>
+                <div class="card">
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-6 mb-3">
+                        <label for="suspectInfo" class="form-label">Suspect Information (if any)</label>
+                        <textarea class="form-control" id="suspectInfo" name="suspectInfo" rows="3" placeholder="Provide details about any suspects (name, description, contact, etc.)"></textarea>
+                      </div>
+                      <div class="col-md-6 mb-3">
+                        <label for="witnessInfo" class="form-label">Witness Information (if any)</label>
+                        <textarea class="form-control" id="witnessInfo" name="witnessInfo" rows="3" placeholder="Provide details about any witnesses (name, contact, etc.)"></textarea>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-6 mb-3">
+                        <label for="evidenceFiles" class="form-label">Upload Evidence</label>
+                        <input type="file" class="form-control" id="evidenceFiles" name="evidence" multiple accept=".jpg,.jpeg,.png,.pdf,.mp3,.mp4">
+                        <div class="form-text">Upload photos, documents, or other evidence (max 5 files, 5MB each)</div>
+                      </div>
+                      <div class="col-md-6 mb-3">
+                        <label for="additionalInfo" class="form-label">Any Other Relevant Information</label>
+                        <textarea class="form-control" id="additionalInfo" name="additionalInfo" rows="3" placeholder="Add any other details that might be helpful"></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-md-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="declaration" name="declaration" required>
+                  <label class="form-check-label" for="declaration">
+                    I hereby declare that the information provided above is true and correct to the best of my knowledge. I understand that providing false information in an FIR is a punishable offense under the Indian Penal Code.
+                  </label>
+                  <div class="invalid-feedback">
+                    You must agree to the declaration before submitting.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12 text-end">
+                <button type="reset" class="btn btn-secondary me-2">Reset Form</button>
+                <button type="submit" class="btn btn-primary">Submit FIR</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-header bg-light">
+          <h3 class="h5 mb-0">Important Information</h3>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6 mb-4 mb-md-0">
+              <h4 class="h6 mb-3">What happens after filing an FIR?</h4>
+              <ol class="list-group list-group-numbered">
+                <li class="list-group-item">Your FIR will be reviewed by the concerned police station.</li>
+                <li class="list-group-item">You will receive an FIR acknowledgment number for future reference.</li>
+                <li class="list-group-item">An investigation officer will be assigned to your case.</li>
+                <li class="list-group-item">The officer might contact you for additional information.</li>
+                <li class="list-group-item">You can track the status of your FIR using the acknowledgment number.</li>
+              </ol>
+            </div>
+            <div class="col-md-6">
+              <h4 class="h6 mb-3">Note</h4>
+              <ul class="list-group">
+                <li class="list-group-item list-group-item-warning">For emergencies requiring immediate police assistance, please call 100 or visit your nearest police station.</li>
+                <li class="list-group-item">Filing a false complaint is a punishable offense under Section 182, 211 of the Indian Penal Code.</li>
+                <li class="list-group-item">All submitted information will be treated as confidential and used only for investigation purposes.</li>
+                <li class="list-group-item">You might be required to visit the police station in person to sign the physical copy of the FIR.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Form validation
+  document.addEventListener('DOMContentLoaded', function() {
+    'use strict';
+    
+    // Fetch all forms with class 'needs-validation'
+    var forms = document.querySelectorAll('.needs-validation');
+    
+    // Loop over and prevent submission
+    Array.prototype.slice.call(forms).forEach(function(form) {
+      form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        
+        form.classList.add('was-validated');
+      }, false);
+    });
+  });
+</script> 

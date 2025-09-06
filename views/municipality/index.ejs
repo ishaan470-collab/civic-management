@@ -1,0 +1,274 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3">
+          <h2 class="mb-0"><i class="fas fa-landmark me-2"></i>Municipality Information</h2>
+          <div>
+            <a href="/municipality/map" class="btn btn-light me-2">
+              <i class="fas fa-map-marked-alt me-2"></i>Ward Map
+            </a>
+            <a href="/municipality/all-announcements" class="btn btn-light">
+              <i class="fas fa-bullhorn me-2"></i>Announcements
+            </a>
+          </div>
+        </div>
+        <div class="card-body p-4">
+          <p class="lead">
+            Access information about Kanpur Municipal Corporation, ward details, corporators, services, and ongoing development projects.
+          </p>
+          
+          <!-- Wards list -->
+          <div class="row">
+            <div class="col-md-12">
+              <h4 class="mb-3">Municipal Wards</h4>
+              
+              <% if (typeof wards !== 'undefined' && wards.length > 0) { %>
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                  <% wards.forEach(function(ward) { %>
+                    <div class="col">
+                      <div class="card h-100 shadow-sm">
+                        <div class="card-header bg-light py-3">
+                          <h5 class="card-title mb-0">Ward <%= ward.ward %> - <%= ward.name %></h5>
+                        </div>
+                        <div class="card-body">
+                          <p class="mb-2">
+                            <i class="fas fa-user-tie text-primary me-2"></i>
+                            Corporator: <%= ward.corporator.name %>
+                          </p>
+                          <p class="mb-2">
+                            <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                            Area: <%= ward.area %>
+                          </p>
+                          <p class="mb-2">
+                            <i class="fas fa-users text-success me-2"></i>
+                            Population: <%= ward.population.toLocaleString() %>
+                          </p>
+                          <div class="d-grid gap-2 mt-3">
+                            <a href="/municipality/ward/<%= ward.ward %>" class="btn btn-outline-primary">
+                              <i class="fas fa-info-circle me-2"></i>Ward Details
+                            </a>
+                            <a href="/municipality/services/<%= ward.ward %>" class="btn btn-primary">
+                              <i class="fas fa-cogs me-2"></i> <%= t('navbar.services') %> </a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  <% }); %>
+                </div>
+              <% } else { %>
+                <div class="alert alert-info">
+                  <i class="fas fa-info-circle me-2"></i>No ward information available.
+                </div>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Municipal services -->
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-cogs me-2"></i>Municipal Services</h3>
+        </div>
+        <div class="card-body p-4">
+          <div class="list-group">
+            <a href="#" class="list-group-item list-group-item-action">
+              <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">Property Tax Payment</h5>
+                <small><i class="fas fa-external-link-alt"></i></small>
+              </div>
+              <p class="mb-1">Pay your property tax online or check your tax assessment.</p>
+            </a>
+            <a href="#" class="list-group-item list-group-item-action">
+              <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">Water & Sewage</h5>
+                <small><i class="fas fa-external-link-alt"></i></small>
+              </div>
+              <p class="mb-1">Pay water bills, report issues, or apply for new connections.</p>
+            </a>
+            <a href="#" class="list-group-item list-group-item-action">
+              <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">Birth & Death Certificates</h5>
+                <small><i class="fas fa-external-link-alt"></i></small>
+              </div>
+              <p class="mb-1">Apply for birth or death certificates online.</p>
+            </a>
+            <a href="#" class="list-group-item list-group-item-action">
+              <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">Building Permissions</h5>
+                <small><i class="fas fa-external-link-alt"></i></small>
+              </div>
+              <p class="mb-1">Apply for building permits, layout approvals, or occupancy certificates.</p>
+            </a>
+            <a href="#" class="list-group-item list-group-item-action">
+              <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">Trade Licenses</h5>
+                <small><i class="fas fa-external-link-alt"></i></small>
+              </div>
+              <p class="mb-1">Apply for or renew trade licenses for your business.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Recent announcements -->
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-light py-3 d-flex justify-content-between align-items-center">
+          <h3 class="mb-0"><i class="fas fa-bullhorn me-2"></i>Recent Announcements</h3>
+          <a href="/municipality/all-announcements" class="btn btn-sm btn-outline-primary">
+            View All
+          </a>
+        </div>
+        <div class="card-body p-4">
+          <% if (typeof wards !== 'undefined' && wards.length > 0) { %>
+            <% 
+              // Gather all announcements from all wards
+              let allAnnouncements = [];
+              wards.forEach(ward => {
+                if (ward.announcements && ward.announcements.length > 0) {
+                  ward.announcements.forEach(announcement => {
+                    if (announcement.isActive && (!announcement.expiryDate || new Date(announcement.expiryDate) > new Date())) {
+                      allAnnouncements.push({
+                        ...announcement,
+                        wardName: ward.name,
+                        wardNumber: ward.ward
+                      });
+                    }
+                  });
+                }
+              });
+              
+              // Sort by date, most recent first
+              allAnnouncements.sort((a, b) => new Date(b.date) - new Date(a.date));
+              
+              // Take only the 5 most recent
+              const recentAnnouncements = allAnnouncements.slice(0, 5);
+            %>
+            
+            <% if (recentAnnouncements.length > 0) { %>
+              <div class="list-group">
+                <% recentAnnouncements.forEach(function(announcement) { %>
+                  <div class="list-group-item">
+                    <div class="d-flex w-100 justify-content-between">
+                      <h5 class="mb-1"><%= announcement.title %></h5>
+                      <small class="text-muted"><%= new Date(announcement.date).toLocaleDateString() %></small>
+                    </div>
+                    <p class="mb-1"><%= announcement.description %></p>
+                    <small class="text-muted">
+                      <i class="fas fa-map-marker-alt me-1"></i> Ward <%= announcement.wardNumber %> - <%= announcement.wardName %>
+                    </small>
+                  </div>
+                <% }); %>
+              </div>
+            <% } else { %>
+              <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>No recent announcements.
+              </div>
+            <% } %>
+          <% } else { %>
+            <div class="alert alert-info">
+              <i class="fas fa-info-circle me-2"></i>No announcements available.
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Municipal projects -->
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3 d-flex justify-content-between align-items-center">
+          <h3 class="mb-0"><i class="fas fa-city me-2"></i>Development Projects</h3>
+          <a href="/municipality/all-projects" class="btn btn-sm btn-outline-primary">
+            View All Projects
+          </a>
+        </div>
+        <div class="card-body p-4">
+          <% if (typeof wards !== 'undefined' && wards.length > 0) { %>
+            <% 
+              // Gather all projects from all wards
+              let allProjects = [];
+              wards.forEach(ward => {
+                if (ward.projects && ward.projects.length > 0) {
+                  ward.projects.forEach(project => {
+                    allProjects.push({
+                      ...project,
+                      wardName: ward.name,
+                      wardNumber: ward.ward
+                    });
+                  });
+                }
+              });
+              
+              // Sort by status priority: In Progress, Planning, Delayed, Completed, Cancelled
+              const statusPriority = {
+                'In Progress': 1,
+                'Planning': 2,
+                'Delayed': 3,
+                'Completed': 4,
+                'Cancelled': 5
+              };
+              
+              allProjects.sort((a, b) => {
+                return statusPriority[a.status] - statusPriority[b.status];
+              });
+              
+              // Take only the 6 most relevant
+              const featuredProjects = allProjects.slice(0, 6);
+            %>
+            
+            <% if (featuredProjects.length > 0) { %>
+              <div class="row row-cols-1 row-cols-md-3 g-4">
+                <% featuredProjects.forEach(function(project) { %>
+                  <div class="col">
+                    <div class="card h-100">
+                      <div class="card-body">
+                        <h5 class="card-title"><%= project.name %></h5>
+                        <p class="card-text"><%= project.description %></p>
+                        <p class="mb-0">
+                          <span class="badge 
+                            <% if(project.status === 'In Progress') { %>
+                              bg-info text-dark
+                            <% } else if(project.status === 'Planning') { %>
+                              bg-secondary
+                            <% } else if(project.status === 'Delayed') { %>
+                              bg-warning text-dark
+                            <% } else if(project.status === 'Completed') { %>
+                              bg-success
+                            <% } else if(project.status === 'Cancelled') { %>
+                              bg-danger
+                            <% } %>
+                          ">
+                            <%= project.status %>
+                          </span>
+                        </p>
+                      </div>
+                      <div class="card-footer bg-transparent">
+                        <small class="text-muted">
+                          <i class="fas fa-map-marker-alt me-1"></i> Ward <%= project.wardNumber %> - <%= project.wardName %>
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+                <% }); %>
+              </div>
+            <% } else { %>
+              <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>No projects available.
+              </div>
+            <% } %>
+          <% } else { %>
+            <div class="alert alert-info">
+              <i class="fas fa-info-circle me-2"></i>No projects available.
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

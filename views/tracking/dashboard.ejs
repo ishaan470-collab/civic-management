@@ -1,0 +1,295 @@
+<div class="container py-4">
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white py-3">
+          <h2 class="mb-0"><i class="fas fa-tachometer-alt me-2"></i> <%= t('common.myDashboard') %> </h2>
+        </div>
+        <div class="card-body p-4">
+          <p class="lead">Welcome back, <strong><%= user.name %></strong>! Here's an overview of your active applications and services.</p>
+          
+          <!-- Stats Cards -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-3">
+              <div class="card bg-light h-100">
+                <div class="card-body text-center">
+                  <i class="fas fa-clipboard-list text-primary fa-3x mb-3"></i>
+                  <h4><%= stats.totalComplaints %></h4>
+                  <p class="mb-0">Total Complaints</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-light h-100">
+                <div class="card-body text-center">
+                  <i class="fas fa-file-alt text-primary fa-3x mb-3"></i>
+                  <h4><%= stats.totalFirs %></h4>
+                  <p class="mb-0">Total FIRs</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-light h-100">
+                <div class="card-body text-center">
+                  <i class="fas fa-calendar-check text-primary fa-3x mb-3"></i>
+                  <h4><%= stats.totalAppointments %></h4>
+                  <p class="mb-0">Total Appointments</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-light h-100">
+                <div class="card-body text-center">
+                  <i class="fas fa-spinner text-warning fa-3x mb-3"></i>
+                  <h4><%= stats.pendingItems %></h4>
+                  <p class="mb-0">Pending Items</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complaints Section -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3 d-flex justify-content-between align-items-center">
+          <h3 class="mb-0"><i class="fas fa-exclamation-circle me-2"></i> <%= t('common.myComplaints') %> </h3>
+          <a href="/complaints" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus me-1"></i>New Complaint
+          </a>
+        </div>
+        <div class="card-body p-0">
+          <% if (complaints && complaints.length > 0) { %>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>Subject</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Created On</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% complaints.forEach(complaint => { %>
+                    <tr>
+                      <td><small class="text-muted"><%= complaint._id %></small></td>
+                      <td><%= complaint.type %></td>
+                      <td><%= complaint.subject %></td>
+                      <td><%= complaint.location.address %></td>
+                      <td>
+                        <% if (complaint.status === 'pending') { %>
+                          <span class="badge bg-warning">Pending</span>
+                        <% } else if (complaint.status === 'in-progress') { %>
+                          <span class="badge bg-info">In Progress</span>
+                        <% } else if (complaint.status === 'resolved') { %>
+                          <span class="badge bg-success">Resolved</span>
+                        <% } else if (complaint.status === 'rejected') { %>
+                          <span class="badge bg-danger">Rejected</span>
+                        <% } %>
+                      </td>
+                      <td><%= new Date(complaint.createdAt).toLocaleDateString() %></td>
+                      <td>
+                        <a href="/complaints/<%= complaint._id %>" class="btn btn-sm btn-outline-primary">
+                          <i class="fas fa-eye"></i>
+                        </a>
+                      </td>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          <% } else { %>
+            <div class="p-4 text-center">
+              <i class="fas fa-inbox text-muted fa-3x mb-3"></i>
+              <h5>No complaints filed yet</h5>
+              <p>You haven't filed any civic complaints yet.</p>
+              <a href="/complaints" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>File a New Complaint
+              </a>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIRs Section -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3 d-flex justify-content-between align-items-center">
+          <h3 class="mb-0"><i class="fas fa-file-alt me-2"></i>My FIRs</h3>
+          <a href="/police" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus me-1"></i> <%= t('common.fileNewFIR') %> </a>
+        </div>
+        <div class="card-body p-0">
+          <% if (firs && firs.length > 0) { %>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>FIR Number</th>
+                    <th>Incident Type</th>
+                    <th>Police Station</th>
+                    <th>Status</th>
+                    <th>Filed On</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% firs.forEach(fir => { %>
+                    <tr>
+                      <td><small class="text-muted"><%= fir.firNumber %></small></td>
+                      <td><%= fir.incidentType %></td>
+                      <td><%= fir.policeStation %></td>
+                      <td>
+                        <% if (fir.status === 'registered') { %>
+                          <span class="badge bg-primary">Registered</span>
+                        <% } else if (fir.status === 'under-investigation') { %>
+                          <span class="badge bg-info">Under Investigation</span>
+                        <% } else if (fir.status === 'closed') { %>
+                          <span class="badge bg-success">Closed</span>
+                        <% } else if (fir.status === 'cancelled') { %>
+                          <span class="badge bg-danger">Cancelled</span>
+                        <% } %>
+                      </td>
+                      <td><%= new Date(fir.createdAt).toLocaleDateString() %></td>
+                      <td>
+                        <a href="/police/fir/<%= fir._id %>" class="btn btn-sm btn-outline-primary">
+                          <i class="fas fa-eye"></i>
+                        </a>
+                      </td>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          <% } else { %>
+            <div class="p-4 text-center">
+              <i class="fas fa-file-alt text-muted fa-3x mb-3"></i>
+              <h5>No FIRs filed yet</h5>
+              <p>You haven't filed any police FIRs yet.</p>
+              <a href="/police" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>File a New FIR
+              </a>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hospital Appointments Section -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3 d-flex justify-content-between align-items-center">
+          <h3 class="mb-0"><i class="fas fa-calendar-check me-2"></i>My Hospital Appointments</h3>
+          <a href="/hospitals" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus me-1"></i>Book New Appointment
+          </a>
+        </div>
+        <div class="card-body p-0">
+          <% if (appointments && appointments.length > 0) { %>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Appointment ID</th>
+                    <th>Hospital</th>
+                    <th>Department</th>
+                    <th>Doctor</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% appointments.forEach(appointment => { %>
+                    <tr>
+                      <td><small class="text-muted"><%= appointment._id %></small></td>
+                      <td><%= appointment.hospital %></td>
+                      <td><%= appointment.department %></td>
+                      <td><%= appointment.doctor %></td>
+                      <td>
+                        <%= new Date(appointment.appointmentDate).toLocaleDateString() %> 
+                        <%= appointment.appointmentTime %>
+                      </td>
+                      <td>
+                        <% if (appointment.status === 'scheduled') { %>
+                          <span class="badge bg-primary">Scheduled</span>
+                        <% } else if (appointment.status === 'completed') { %>
+                          <span class="badge bg-success">Completed</span>
+                        <% } else if (appointment.status === 'cancelled') { %>
+                          <span class="badge bg-danger">Cancelled</span>
+                        <% } else if (appointment.status === 'rescheduled') { %>
+                          <span class="badge bg-warning">Rescheduled</span>
+                        <% } %>
+                      </td>
+                      <td>
+                        <a href="/hospitals/appointment/<%= appointment._id %>" class="btn btn-sm btn-outline-primary">
+                          <i class="fas fa-eye"></i>
+                        </a>
+                      </td>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          <% } else { %>
+            <div class="p-4 text-center">
+              <i class="fas fa-calendar-times text-muted fa-3x mb-3"></i>
+              <h5>No appointments booked yet</h5>
+              <p>You haven't booked any hospital appointments yet.</p>
+              <a href="/hospitals" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>Book a New Appointment
+              </a>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional Resources -->
+  <div class="row">
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body text-center">
+          <i class="fas fa-map-marker-alt text-primary fa-3x mb-3"></i>
+          <h4>Find Nearby Services</h4>
+          <p>Locate police stations, hospitals, and municipality offices near you.</p>
+          <a href="/emergency" class="btn btn-outline-primary">Explore Map</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body text-center">
+          <i class="fas fa-chart-line text-primary fa-3x mb-3"></i>
+          <h4>Service Statistics</h4>
+          <p>View city-wide statistics on civic services and response times.</p>
+          <a href="/tracking/stats" class="btn btn-outline-primary">View Statistics</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body text-center">
+          <i class="fas fa-user-cog text-primary fa-3x mb-3"></i>
+          <h4>Account Settings</h4>
+          <p>Update your profile information, contact details, and preferences.</p>
+          <a href="/auth/profile" class="btn btn-outline-primary">Manage Profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

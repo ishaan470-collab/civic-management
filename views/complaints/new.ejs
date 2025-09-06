@@ -1,0 +1,291 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3">
+          <h2 class="mb-0"><i class="fas fa-file-alt me-2"></i>File a New Complaint</h2>
+          <a href="/complaints" class="btn btn-light">
+            <i class="fas fa-arrow-left me-2"></i>Back to Complaints
+          </a>
+        </div>
+        <div class="card-body p-4">
+          <% if (locals.error) { %>
+            <div class="alert alert-danger" role="alert">
+                <%= error %>
+            </div>
+          <% } %>
+          
+          <% if (locals.success) { %>
+            <div class="alert alert-success" role="alert">
+                <%= success %>
+            </div>
+          <% } %>
+          
+          <p class="lead mb-4">
+            Please provide the details of your complaint. Be as specific as possible to help us address the issue quickly.
+          </p>
+          
+          <form action="/complaints/new" method="POST" enctype="multipart/form-data">
+            <!-- Basic Information -->
+            <div class="row mb-4">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Basic Information</h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="mb-3">
+                      <label for="title" class="form-label">Complaint Title</label>
+                      <input type="text" class="form-control" id="title" name="title" placeholder="Provide a brief title for your complaint" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                      <label for="category" class="form-label">Category</label>
+                      <select name="category" id="category" class="form-select" required>
+                        <option value="">Select Category</option>
+                        <option value="Water Supply">Water Supply</option>
+                        <option value="Sewage">Sewage</option>
+                        <option value="Road Maintenance">Road Maintenance</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Garbage Collection">Garbage Collection</option>
+                        <option value="Public Transport">Public Transport</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                      <label for="description" class="form-label">Description</label>
+                      <textarea class="form-control" id="description" name="description" rows="5" placeholder="Describe the issue in detail" required></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Location Information -->
+            <div class="row mb-4">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Location Information</h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="mb-3">
+                          <label for="address" class="form-label">Address</label>
+                          <input type="text" class="form-control" id="address" name="address" placeholder="Provide the address of the issue" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                          <label for="ward" class="form-label">Ward</label>
+                          <select name="ward" id="ward" class="form-select" required>
+                            <option value="">Select Ward</option>
+                            <option value="Civil Lines">Civil Lines</option>
+                            <option value="Arya Nagar">Arya Nagar</option>
+                            <option value="Swaroop Nagar">Swaroop Nagar</option>
+                            <option value="Kidwai Nagar">Kidwai Nagar</option>
+                            <option value="Govind Nagar">Govind Nagar</option>
+                            <option value="Gumti">Gumti</option>
+                            <option value="Chakeri">Chakeri</option>
+                            <option value="Kalyanpur">Kalyanpur</option>
+                          </select>
+                        </div>
+                        
+                        <!-- Hidden fields for coordinates -->
+                        <input type="hidden" id="lat" name="lat">
+                        <input type="hidden" id="lng" name="lng">
+                        
+                        <div class="alert alert-info mb-3">
+                          <i class="fas fa-info-circle me-2"></i>
+                          <strong>Tip:</strong> Use the map to pinpoint the exact location of the issue. Click on the map to set a marker.
+                        </div>
+                        
+                        <div class="mb-3">
+                          <button type="button" id="use-my-location" class="btn btn-outline-primary">
+                            <i class="fas fa-location-arrow me-2"></i>Use My Current Location
+                          </button>
+                        </div>
+                      </div>
+                      
+                      <div class="col-md-6">
+                        <!-- Map Container -->
+                        <div id="location-map" style="height: 300px; border-radius: 4px; border: 1px solid #ccc;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Upload Images -->
+            <div class="row mb-4">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-images me-2"></i>Upload Images (Optional)</h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="mb-3">
+                      <label for="images" class="form-label">Upload Images (Max 5)</label>
+                      <input class="form-control" type="file" id="images" name="images" multiple accept="image/*">
+                      <div class="form-text">You can upload up to 5 images. Accepted formats: JPG, PNG, GIF.</div>
+                    </div>
+                    
+                    <div id="image-preview" class="row mt-3">
+                      <!-- Image previews will be added here -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <a href="/complaints" class="btn btn-secondary me-md-2"> <%= t('actions.cancel') %> </a>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane me-2"></i>Submit Complaint
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Map and Location JavaScript -->
+<script>
+  // Initialize map when the page has loaded
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize the map
+    const map = L.map('location-map').setView([26.4499, 80.3319], 13); // Default centered on Kanpur
+    
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    
+    // Variable to store the marker
+    let marker;
+    
+    // Function to set marker on the map
+    function setMarker(lat, lng) {
+      // Remove existing marker if any
+      if (marker) {
+        map.removeLayer(marker);
+      }
+      
+      // Add new marker
+      marker = L.marker([lat, lng]).addTo(map);
+      
+      // Update hidden form fields
+      document.getElementById('lat').value = lat;
+      document.getElementById('lng').value = lng;
+      
+      // Center map on marker
+      map.setView([lat, lng], 15);
+    }
+    
+    // Handle click on map to set marker
+    map.on('click', function(e) {
+      setMarker(e.latlng.lat, e.latlng.lng);
+      
+      // Reverse geocoding to get address
+      fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${e.latlng.lat}&lon=${e.latlng.lng}`)
+        .then(response => response.json())
+        .then(data => {
+          if (data && data.display_name) {
+            document.getElementById('address').value = data.display_name;
+          }
+        })
+        .catch(error => console.error('Error:', error));
+    });
+    
+    // Handle "Use My Current Location" button
+    document.getElementById('use-my-location').addEventListener('click', function() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          // Success callback
+          function(position) {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            
+            setMarker(lat, lng);
+            
+            // Reverse geocoding to get address
+            fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
+              .then(response => response.json())
+              .then(data => {
+                if (data && data.display_name) {
+                  document.getElementById('address').value = data.display_name;
+                }
+              })
+              .catch(error => console.error('Error:', error));
+          },
+          // Error callback
+          function(error) {
+            console.error('Error getting location:', error);
+            alert('Unable to get your location. Please try again or manually set the location on the map.');
+          }
+        );
+      } else {
+        alert('Geolocation is not supported by your browser.');
+      }
+    });
+    
+    // Image preview functionality
+    document.getElementById('images').addEventListener('change', function(event) {
+      const previewContainer = document.getElementById('image-preview');
+      previewContainer.innerHTML = ''; // Clear existing previews
+      
+      const files = event.target.files;
+      
+      if (files.length > 5) {
+        alert('You can only upload a maximum of 5 images.');
+        event.target.value = ''; // Clear the file input
+        return;
+      }
+      
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        
+        // Only process image files
+        if (!file.type.match('image.*')) {
+          continue;
+        }
+        
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+          const col = document.createElement('div');
+          col.className = 'col-md-3 mb-3';
+          
+          const previewCard = document.createElement('div');
+          previewCard.className = 'card h-100';
+          
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.className = 'card-img-top';
+          img.style.height = '150px';
+          img.style.objectFit = 'cover';
+          
+          const cardBody = document.createElement('div');
+          cardBody.className = 'card-body p-2 text-center';
+          
+          const fileName = document.createElement('small');
+          fileName.className = 'text-muted';
+          fileName.textContent = file.name;
+          
+          cardBody.appendChild(fileName);
+          previewCard.appendChild(img);
+          previewCard.appendChild(cardBody);
+          col.appendChild(previewCard);
+          previewContainer.appendChild(col);
+        };
+        
+        // Read the image file as a data URL
+        reader.readAsDataURL(file);
+      }
+    });
+  });
+</script> 

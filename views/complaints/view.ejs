@@ -1,0 +1,414 @@
+<div class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Complaint Details</h1>
+    <div>
+      <a href="/complaints" class="btn btn-outline-secondary me-2">
+        <i class="fas fa-list me-1"></i> All Complaints
+      </a>
+      <a href="/complaints/my-complaints" class="btn btn-outline-primary">
+        <i class="fas fa-user-shield me-1"></i> <%= t('common.myComplaints') %> </a>
+    </div>
+  </div>
+
+  <% if(success_msg != ''){ %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <%= success_msg %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <% if(error_msg != ''){ %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <%= error_msg %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <div class="row">
+    <!-- Complaint Details -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+          <h5 class="mb-0"><%= complaint.title %></h5>
+          <span class="badge status-<%= complaint.status.toLowerCase().replace(' ', '-') %>">
+            <%= complaint.status %>
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <p><strong>Category:</strong> <%= complaint.category %></p>
+              <p><strong>Priority:</strong> <%= complaint.priority %></p>
+              <p><strong>Filed by:</strong> <%= complaint.user.name %></p>
+            </div>
+            <div class="col-md-6">
+              <p><strong>Filed on:</strong> <%= new Date(complaint.createdAt).toLocaleDateString() %></p>
+              <p><strong>Last updated:</strong> <%= new Date(complaint.updatedAt).toLocaleDateString() %></p>
+              <% if(complaint.assignedTo) { %>
+                <p><strong>Assigned to:</strong> <%= complaint.assignedTo %></p>
+              <% } %>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h6>Description</h6>
+            <p><%= complaint.description %></p>
+          </div>
+
+          <div class="mb-4">
+            <h6>Location</h6>
+            <p>
+              <i class="fas fa-map-marker-alt me-1 text-danger"></i>
+              <%= complaint.location.address %>, Ward <%= complaint.location.ward %>
+            </p>
+            <% if(complaint.location.coordinates && complaint.location.coordinates.lat && complaint.location.coordinates.lng) { %>
+              <div id="map" style="height: 250px;" class="border rounded mb-3" 
+                   data-lat="<%= complaint.location.coordinates.lat %>" 
+                   data-lng="<%= complaint.location.coordinates.lng %>">
+              </div>
+            <% } %>
+          </div>
+
+          <% if(complaint.images && complaint.images.length > 0) { %>
+            <div class="mb-4">
+              <h6>Images</h6>
+              <div class="row">
+                <% complaint.images.forEach(image => { %>
+                  <div class="col-md-4 mb-3">
+                    <a href="<%= image %>" target="_blank">
+                      <img src="<%= image %>" alt="Complaint Image" class="img-fluid rounded">
+                    </a>
+                  </div>
+                <% }); %>
+              </div>
+            </div>
+          <% } %>
+
+          <div class="d-flex mt-4">
+            <% if(isOwner && complaint.status === 'Pending') { %>
+              <a href="/complaints/edit/<%= complaint._id %>" class="btn btn-primary me-2">
+                <i class="fas fa-edit me-1"></i> Edit Complaint
+              </a>
+            <% } %>
+            <% if(complaint.status === 'Resolved' && isOwner) { %>
+              <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#feedbackModal" data-complaint-id="<%= complaint._id %>">
+                <i class="fas fa-star me-1"></i> Give Feedback
+              </button>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comments Section -->
+      <div class="card shadow-sm">
+        <div class="card-header bg-white">
+          <h5 class="mb-0"><i class="fas fa-comments me-2"></i>Comments and Updates</h5>
+        </div>
+        <div class="card-body">
+          <% if(complaint.comments && complaint.comments.length > 0) { %>
+            <div class="comments-list mb-4">
+              <% complaint.comments.forEach(comment => { %>
+                <div class="comment mb-3 pb-3 border-bottom">
+                  <div class="d-flex justify-content-between mb-2">
+                    <strong>
+                      <% if(comment.user && comment.user.name) { %>
+                        <%= comment.user.name %>
+                      <% } else { %>
+                        User
+                      <% } %>
+                    </strong>
+                    <small class="text-muted">
+                      <%= new Date(comment.date).toLocaleString() %>
+                    </small>
+                  </div>
+                  <p class="mb-0"><%= comment.text %></p>
+                </div>
+              <% }); %>
+            </div>
+          <% } else { %>
+            <p class="text-muted">No comments or updates yet.</p>
+          <% } %>
+
+          <% if(user) { %>
+            <form action="/complaints/comment/<%= complaint._id %>" method="POST">
+              <div class="mb-3">
+                <label for="commentText" class="form-label">Add a comment</label>
+                <textarea class="form-control" id="commentText" name="text" rows="3" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane me-1"></i> Post Comment
+              </button>
+            </form>
+          <% } else { %>
+            <div class="alert alert-info">
+              <a href="/auth/login" class="alert-link"> <%= t('actions.login') %> </a> to add comments.
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+      <!-- Status Timeline -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-white">
+          <h5 class="mb-0"><i class="fas fa-history me-2"></i>Status Timeline</h5>
+        </div>
+        <div class="card-body">
+          <ul class="timeline">
+            <li class="timeline-item">
+              <div class="timeline-marker <%= complaint.status === 'Pending' || complaint.status === 'In Progress' || complaint.status === 'Resolved' ? 'bg-success' : 'bg-secondary' %>"></div>
+              <div class="timeline-content">
+                <h6 class="mb-1">Complaint Filed</h6>
+                <p class="text-muted small mb-0"><%= new Date(complaint.createdAt).toLocaleString() %></p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-marker <%= complaint.status === 'In Progress' || complaint.status === 'Resolved' ? 'bg-success' : 'bg-secondary' %>"></div>
+              <div class="timeline-content">
+                <h6 class="mb-1">Under Review</h6>
+                <p class="text-muted small mb-0">
+                  <% if(complaint.status === 'Pending') { %>
+                    Pending
+                  <% } else { %>
+                    Completed
+                  <% } %>
+                </p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-marker <%= complaint.status === 'In Progress' ? 'bg-primary pulse' : (complaint.status === 'Resolved' ? 'bg-success' : 'bg-secondary') %>"></div>
+              <div class="timeline-content">
+                <h6 class="mb-1">In Progress</h6>
+                <p class="text-muted small mb-0">
+                  <% if(complaint.status === 'In Progress') { %>
+                    Active
+                  <% } else if(complaint.status === 'Pending') { %>
+                    Pending
+                  <% } else { %>
+                    Completed
+                  <% } %>
+                </p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-marker <%= complaint.status === 'Resolved' ? 'bg-success pulse' : 'bg-secondary' %>"></div>
+              <div class="timeline-content">
+                <h6 class="mb-1">Resolved</h6>
+                <p class="text-muted small mb-0">
+                  <% if(complaint.status === 'Resolved') { %>
+                    Completed
+                  <% } else { %>
+                    Pending
+                  <% } %>
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Related Information -->
+      <div class="card shadow-sm">
+        <div class="card-header bg-white">
+          <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Helpful Information</h5>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <h6>Contact Information</h6>
+            <p class="small">For any queries related to this complaint, please contact:</p>
+            <p class="small mb-1"><i class="fas fa-phone me-2"></i>Complaint Helpline: 1800-XXX-XXXX</p>
+            <p class="small"><i class="fas fa-envelope me-2"></i>Email: support@kanpurciviccenter.gov.in</p>
+          </div>
+          <div>
+            <h6>Expected Resolution Time</h6>
+            <p class="small">Based on the category and priority, complaints are typically resolved within:</p>
+            <% if(complaint.priority === 'Emergency') { %>
+              <p class="small">24-48 hours</p>
+            <% } else if(complaint.priority === 'High') { %>
+              <p class="small">3-5 days</p>
+            <% } else if(complaint.priority === 'Medium') { %>
+              <p class="small">7-14 days</p>
+            <% } else { %>
+              <p class="small">14-21 days</p>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Feedback Modal -->
+<div class="modal fade" id="feedbackModal" tabindex="-1" aria-labelledby="feedbackModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="feedbackModalLabel">Rate Resolution</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="feedbackForm" action="/complaints/feedback" method="POST">
+          <input type="hidden" id="complaintId" name="complaintId" value="<%= complaint._id %>">
+          
+          <div class="mb-3 text-center">
+            <label class="form-label">How satisfied are you with the resolution?</label>
+            <div class="rating">
+              <input type="radio" id="star5" name="rating" value="5" /><label for="star5"></label>
+              <input type="radio" id="star4" name="rating" value="4" /><label for="star4"></label>
+              <input type="radio" id="star3" name="rating" value="3" /><label for="star3"></label>
+              <input type="radio" id="star2" name="rating" value="2" /><label for="star2"></label>
+              <input type="radio" id="star1" name="rating" value="1" /><label for="star1"></label>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="feedbackComment" class="form-label">Additional Comments</label>
+            <textarea class="form-control" id="feedbackComment" name="comment" rows="3" placeholder="Please share your experience..."></textarea>
+          </div>
+          
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .status-pending {
+    background-color: #ffc107;
+    color: #212529;
+  }
+  
+  .status-in-progress {
+    background-color: #0dcaf0;
+    color: #212529;
+  }
+  
+  .status-resolved {
+    background-color: #198754;
+    color: white;
+  }
+  
+  .status-rejected {
+    background-color: #dc3545;
+    color: white;
+  }
+  
+  /* Star Rating */
+  .rating {
+    direction: rtl;
+    unicode-bidi: bidi-override;
+    color: #ddd;
+    font-size: 30px;
+  }
+  
+  .rating input {
+    display: none;
+  }
+  
+  .rating label {
+    display: inline-block;
+    padding: 0 5px;
+    cursor: pointer;
+  }
+  
+  .rating label:before {
+    content: "\2605";
+  }
+  
+  .rating input:checked ~ label,
+  .rating label:hover,
+  .rating label:hover ~ label {
+    color: #ffc107;
+  }
+  
+  /* Timeline styling */
+  .timeline {
+    list-style: none;
+    padding: 0;
+    position: relative;
+  }
+  
+  .timeline:before {
+    content: " ";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 15px;
+    width: 2px;
+    background-color: #e9ecef;
+  }
+  
+  .timeline-item {
+    position: relative;
+    margin-bottom: 15px;
+  }
+  
+  .timeline-marker {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    left: 8.5px;
+    top: 0;
+    border-radius: 50%;
+    z-index: 1;
+  }
+  
+  .timeline-content {
+    margin-left: 40px;
+    padding-bottom: 10px;
+  }
+  
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0px rgba(13, 110, 253, 0.4);
+    }
+    100% {
+      box-shadow: 0 0 0 10px rgba(13, 110, 253, 0);
+    }
+  }
+  
+  .pulse {
+    animation: pulse 2s infinite;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize map if coordinates exist
+    const mapEl = document.getElementById('map');
+    if (mapEl) {
+      const lat = parseFloat(mapEl.dataset.lat);
+      const lng = parseFloat(mapEl.dataset.lng);
+      
+      if (lat && lng) {
+        const map = L.map('map').setView([lat, lng], 15);
+        
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+        
+        L.marker([lat, lng]).addTo(map)
+          .bindPopup('Complaint Location')
+          .openPopup();
+      }
+    }
+    
+    // Handle feedback modal
+    const feedbackModal = document.getElementById('feedbackModal');
+    if (feedbackModal) {
+      feedbackModal.addEventListener('show.bs.modal', function(event) {
+        const button = event.relatedTarget;
+        const complaintId = button.getAttribute('data-complaint-id');
+        if (complaintId) {
+          document.getElementById('complaintId').value = complaintId;
+        }
+      });
+    }
+  });
+</script>
+

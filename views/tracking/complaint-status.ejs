@@ -1,0 +1,290 @@
+<div class="container py-4">
+  <div class="row">
+    <div class="col-md-12 mb-4">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/"> <%= t('navbar.home') %> </a></li>
+          <li class="breadcrumb-item"><a href="/tracking">Track Applications</a></li>
+          <li class="breadcrumb-item active">Complaint Status</li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white py-3">
+          <h2 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Complaint Status</h2>
+        </div>
+        <div class="card-body p-4">
+          <div class="row mb-4">
+            <div class="col-md-12">
+              <div class="alert alert-<%= 
+                complaint.status === 'resolved' ? 'success' : 
+                complaint.status === 'rejected' ? 'danger' : 
+                complaint.status === 'in-progress' ? 'info' : 'warning' 
+              %> mb-0">
+                <h5 class="alert-heading">
+                  <i class="fas fa-<%= 
+                    complaint.status === 'resolved' ? 'check-circle' : 
+                    complaint.status === 'rejected' ? 'times-circle' : 
+                    complaint.status === 'in-progress' ? 'spinner' : 'clock' 
+                  %> me-2"></i>
+                  Status: <%= complaint.status.charAt(0).toUpperCase() + complaint.status.slice(1).replace('-', ' ') %>
+                </h5>
+                <p class="mb-0">
+                  <% if (complaint.status === 'pending') { %>
+                    Your complaint has been received and is awaiting review by our team.
+                  <% } else if (complaint.status === 'in-progress') { %>
+                    Your complaint is currently being addressed by our team.
+                  <% } else if (complaint.status === 'resolved') { %>
+                    Your complaint has been successfully resolved.
+                  <% } else if (complaint.status === 'rejected') { %>
+                    Your complaint has been rejected. Please see the remarks for more details.
+                  <% } %>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <h4 class="mb-3">Complaint Details</h4>
+              <table class="table table-bordered">
+                <tbody>
+                  <tr>
+                    <th style="width: 40%">Complaint ID</th>
+                    <td><%= complaint._id %></td>
+                  </tr>
+                  <tr>
+                    <th>Subject</th>
+                    <td><%= complaint.subject %></td>
+                  </tr>
+                  <tr>
+                    <th>Type</th>
+                    <td><%= complaint.type %></td>
+                  </tr>
+                  <tr>
+                    <th>Filed On</th>
+                    <td><%= new Date(complaint.createdAt).toLocaleDateString() %> at <%= new Date(complaint.createdAt).toLocaleTimeString() %></td>
+                  </tr>
+                  <tr>
+                    <th>Location</th>
+                    <td><%= complaint.location.address %></td>
+                  </tr>
+                  <tr>
+                    <th>Ward/Area</th>
+                    <td><%= complaint.ward || 'Not specified' %></td>
+                  </tr>
+                  <tr>
+                    <th>Priority</th>
+                    <td>
+                      <span class="badge bg-<%= 
+                        complaint.priority === 'high' ? 'danger' : 
+                        complaint.priority === 'medium' ? 'warning' : 'success' 
+                      %>">
+                        <%= complaint.priority.charAt(0).toUpperCase() + complaint.priority.slice(1) %>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="col-md-6">
+              <h4 class="mb-3">Processing Information</h4>
+              <table class="table table-bordered">
+                <tbody>
+                  <tr>
+                    <th style="width: 40%">Current Stage</th>
+                    <td>
+                      <% if (complaint.status === 'pending') { %>
+                        Awaiting Initial Review
+                      <% } else if (complaint.status === 'in-progress') { %>
+                        Under Investigation
+                      <% } else if (complaint.status === 'resolved') { %>
+                        Complaint Resolved
+                      <% } else if (complaint.status === 'rejected') { %>
+                        Complaint Rejected
+                      <% } %>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Department</th>
+                    <td><%= complaint.department || 'Municipal Corporation' %></td>
+                  </tr>
+                  <tr>
+                    <th>Assigned To</th>
+                    <td><%= complaint.assignedTo || 'Pending Assignment' %></td>
+                  </tr>
+                  <% if (complaint.status === 'resolved' && complaint.resolvedAt) { %>
+                    <tr>
+                      <th>Resolved On</th>
+                      <td><%= new Date(complaint.resolvedAt).toLocaleDateString() %> at <%= new Date(complaint.resolvedAt).toLocaleTimeString() %></td>
+                    </tr>
+                    <tr>
+                      <th>Resolution Time</th>
+                      <td>
+                        <% 
+                          const createdDate = new Date(complaint.createdAt);
+                          const resolvedDate = new Date(complaint.resolvedAt);
+                          const diffTime = Math.abs(resolvedDate - createdDate);
+                          const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+                          const diffHours = Math.floor((diffTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                        %>
+                        <%= diffDays %> days, <%= diffHours %> hours
+                      </td>
+                    </tr>
+                  <% } %>
+                  <% if (complaint.expectedResolutionDate) { %>
+                    <tr>
+                      <th>Expected Resolution</th>
+                      <td><%= new Date(complaint.expectedResolutionDate).toLocaleDateString() %></td>
+                    </tr>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="row mt-4">
+            <div class="col-md-12">
+              <h4 class="mb-3">Complaint Description</h4>
+              <div class="card bg-light">
+                <div class="card-body">
+                  <p class="mb-0"><%= complaint.description %></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <% if (complaint.images && complaint.images.length > 0) { %>
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <h4 class="mb-3">Attached Images</h4>
+                <div class="row">
+                  <% complaint.images.forEach(image => { %>
+                    <div class="col-md-3 mb-3">
+                      <img src="<%= image %>" alt="Complaint Evidence" class="img-fluid rounded">
+                    </div>
+                  <% }); %>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (complaint.updates && complaint.updates.length > 0) { %>
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <h4 class="mb-3">Updates</h4>
+                <div class="timeline">
+                  <% complaint.updates.forEach((update, index) => { %>
+                    <div class="timeline-item">
+                      <div class="timeline-marker <%= 
+                        update.type === 'status_change' ? 'bg-primary' : 
+                        update.type === 'comment' ? 'bg-info' : 'bg-secondary' 
+                      %>"></div>
+                      <div class="timeline-content">
+                        <h5 class="mb-2"><%= update.title %></h5>
+                        <p class="mb-1"><%= update.description %></p>
+                        <p class="text-muted small mb-0">
+                          <i class="fas fa-calendar-alt me-1"></i> <%= new Date(update.date).toLocaleDateString() %> at <%= new Date(update.date).toLocaleTimeString() %>
+                          <% if (update.by) { %> 
+                            <span class="ms-2"><i class="fas fa-user me-1"></i> <%= update.by %></span>
+                          <% } %>
+                        </p>
+                      </div>
+                    </div>
+                  <% }); %>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (complaint.remarks) { %>
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <h4 class="mb-3">Official Remarks</h4>
+                <div class="card bg-light">
+                  <div class="card-body">
+                    <p class="mb-0"><%= complaint.remarks %></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+          <div class="row mt-4">
+            <div class="col-md-12">
+              <div class="d-flex justify-content-between">
+                <a href="/tracking" class="btn btn-outline-secondary">
+                  <i class="fas fa-arrow-left me-2"></i>Back to Tracking
+                </a>
+                <% if (user) { %>
+                  <a href="/tracking/dashboard" class="btn btn-primary">
+                    <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                  </a>
+                <% } else { %>
+                  <a href="/auth/login" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login for More Options
+                  </a>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-question-circle me-2"></i>Need Help?</h3>
+        </div>
+        <div class="card-body p-4">
+          <p>
+            If you need assistance or have questions about your complaint, please contact our 
+            support team at <a href="tel:+911234567890">123-456-7890</a> or email us at 
+            <a href="mailto:support@kanpurciviccorp.gov.in">support@kanpurciviccorp.gov.in</a>.
+          </p>
+          <p class="mb-0">
+            For emergencies, please call our 24/7 helpline at <a href="tel:+911800123456">1800-123-456</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+  }
+  
+  .timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+  
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+  
+  .timeline-marker {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    left: -30px;
+    border-radius: 50%;
+  }
+  
+  .timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: -23px;
+    top: 15px;
+    bottom: 0;
+    width: 2px;
+    background: #e9ecef;
+  }
+</style> 

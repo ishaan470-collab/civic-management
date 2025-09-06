@@ -1,0 +1,265 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3">
+          <h2 class="mb-0"><i class="fas fa-exclamation-circle me-2"></i> <%= t('navbar.complaints') %> </h2>
+          <a href="/complaints/new" class="btn btn-light">
+            <i class="fas fa-plus me-2"></i>File New Complaint
+          </a>
+        </div>
+        <div class="card-body p-4">
+          <p class="lead">
+            Use our complaint management system to report civic issues in your area. Our team will address your concerns promptly.
+          </p>
+          
+          <!-- Filter section -->
+          <div class="row mb-4">
+            <div class="col-md-12">
+              <div class="card bg-light">
+                <div class="card-body p-3">
+                  <h5 class="mb-3"><i class="fas fa-filter me-2"></i>Filter Complaints</h5>
+                  <form action="/complaints/search" method="GET" class="row g-3">
+                    <div class="col-md-3">
+                      <label for="category" class="form-label">Category</label>
+                      <select name="category" id="category" class="form-select">
+                        <option value="">All Categories</option>
+                        <option value="Water Supply">Water Supply</option>
+                        <option value="Sewage">Sewage</option>
+                        <option value="Road Maintenance">Road Maintenance</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Garbage Collection">Garbage Collection</option>
+                        <option value="Public Transport">Public Transport</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="status" class="form-label">Status</label>
+                      <select name="status" id="status" class="form-select">
+                        <option value="">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Rejected">Rejected</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="ward" class="form-label">Ward</label>
+                      <select name="ward" id="ward" class="form-select">
+                        <option value="">All Wards</option>
+                        <option value="Civil Lines">Civil Lines</option>
+                        <option value="Arya Nagar">Arya Nagar</option>
+                        <option value="Swaroop Nagar">Swaroop Nagar</option>
+                        <option value="Kidwai Nagar">Kidwai Nagar</option>
+                        <option value="Govind Nagar">Govind Nagar</option>
+                        <option value="Gumti">Gumti</option>
+                        <option value="Chakeri">Chakeri</option>
+                        <option value="Kalyanpur">Kalyanpur</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                      <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-search me-2"></i> <%= t('actions.search') %> </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Complaints list -->
+          <div class="row">
+            <div class="col-md-12">
+              <h4 class="mb-3">Recent Complaints</h4>
+              
+              <% if (typeof complaints !== 'undefined' && complaints.length > 0) { %>
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead class="table-light">
+                      <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Filed Date</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <% complaints.forEach(function(complaint) { %>
+                        <tr>
+                          <td><%= complaint._id.toString().substring(0, 8) %></td>
+                          <td><%= complaint.title %></td>
+                          <td><span class="badge <%= getComplaintCategoryClass(complaint.category) %>"><%= complaint.category %></span></td>
+                          <td><%= complaint.location.address %>, <%= complaint.location.ward %></td>
+                          <td>
+                            <% if(complaint.status === 'Pending') { %>
+                              <span class="badge bg-warning text-dark">Pending</span>
+                            <% } else if(complaint.status === 'In Progress') { %>
+                              <span class="badge bg-info text-dark">In Progress</span>
+                            <% } else if(complaint.status === 'Resolved') { %>
+                              <span class="badge bg-success">Resolved</span>
+                            <% } else if(complaint.status === 'Rejected') { %>
+                              <span class="badge bg-danger">Rejected</span>
+                            <% } %>
+                          </td>
+                          <td><%= complaint.createdAt.toLocaleDateString() %></td>
+                          <td>
+                            <a href="/complaints/view/<%= complaint._id %>" class="btn btn-sm btn-primary">
+                              <i class="fas fa-eye"></i>
+                            </a>
+                          </td>
+                        </tr>
+                      <% }); %>
+                    </tbody>
+                  </table>
+                </div>
+              <% } else { %>
+                <div class="alert alert-info">
+                  <i class="fas fa-info-circle me-2"></i>No complaints found. <a href="/complaints/new" class="alert-link">File a new complaint</a>.
+                </div>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- How it works section -->
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-question-circle me-2"></i>How It Works</h3>
+        </div>
+        <div class="card-body p-4">
+          <div class="row">
+            <div class="col-md-3 text-center mb-4 mb-md-0">
+              <div class="p-3">
+                <i class="fas fa-edit text-primary fa-3x mb-3"></i>
+                <h5>1. Submit Complaint</h5>
+                <p class="mb-0">Fill out the complaint form with details of the issue</p>
+              </div>
+            </div>
+            <div class="col-md-3 text-center mb-4 mb-md-0">
+              <div class="p-3">
+                <i class="fas fa-clipboard-check text-primary fa-3x mb-3"></i>
+                <h5>2. Verification</h5>
+                <p class="mb-0">Our team verifies the complaint details</p>
+              </div>
+            </div>
+            <div class="col-md-3 text-center mb-4 mb-md-0">
+              <div class="p-3">
+                <i class="fas fa-tasks text-primary fa-3x mb-3"></i>
+                <h5>3. Processing</h5>
+                <p class="mb-0">The complaint is assigned to the relevant department</p>
+              </div>
+            </div>
+            <div class="col-md-3 text-center">
+              <div class="p-3">
+                <i class="fas fa-check-circle text-primary fa-3x mb-3"></i>
+                <h5>4. Resolution</h5>
+                <p class="mb-0">The issue is resolved and you are notified</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Complaint statistics -->
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Complaint Statistics</h3>
+        </div>
+        <div class="card-body p-4">
+          <canvas id="complaintStatsChart"></canvas>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Contact information -->
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-phone-alt me-2"></i>Contact Information</h3>
+        </div>
+        <div class="card-body p-4">
+          <p class="lead">Need help with filing a complaint or checking its status?</p>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <i class="fas fa-phone-alt text-primary me-2"></i> Helpline: 1800-123-4567
+            </li>
+            <li class="list-group-item">
+              <i class="fas fa-envelope text-primary me-2"></i> Email: complaints@kanpurcivic.gov.in
+            </li>
+            <li class="list-group-item">
+              <i class="fas fa-clock text-primary me-2"></i> Working Hours: Mon-Sat, 9:00 AM - 6:00 PM
+            </li>
+            <li class="list-group-item">
+              <i class="fas fa-building text-primary me-2"></i> Visit: Municipal Corporation Office, Kanpur
+            </li>
+          </ul>
+          <div class="mt-3">
+            <a href="/contact" class="btn btn-outline-primary">
+              <i class="fas fa-envelope me-2"></i>Contact Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Sample data for the chart (in a real app, this would come from the backend)
+    const ctx = document.getElementById('complaintStatsChart').getContext('2d');
+    const complaintStatsChart = new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: ['Pending', 'In Progress', 'Resolved', 'Rejected'],
+        datasets: [{
+          label: 'Complaint Status',
+          data: [30, 15, 45, 10],
+          backgroundColor: [
+            '#ffc107', // Warning (Pending)
+            '#17a2b8', // Info (In Progress)
+            '#28a745', // Success (Resolved)
+            '#dc3545'  // Danger (Rejected)
+          ],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom'
+          }
+        }
+      }
+    });
+  });
+  
+  // Function to get proper badge class based on complaint category
+  function getComplaintCategoryClass(category) {
+    switch(category) {
+      case 'Water Supply':
+        return 'bg-info';
+      case 'Sewage':
+        return 'bg-dark';
+      case 'Road Maintenance':
+        return 'bg-secondary';
+      case 'Electricity':
+        return 'bg-warning text-dark';
+      case 'Garbage Collection':
+        return 'bg-success';
+      case 'Public Transport':
+        return 'bg-primary';
+      default:
+        return 'bg-light text-dark';
+    }
+  }
+</script> 

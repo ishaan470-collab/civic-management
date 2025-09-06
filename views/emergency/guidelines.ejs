@@ -1,0 +1,361 @@
+<div class="container py-5">
+  <div class="card shadow mb-4">
+    <div class="card-header bg-danger text-white py-3">
+      <h2 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Emergency Guidelines</h2>
+    </div>
+    <div class="card-body p-4">
+      <div class="row mb-4">
+        <div class="col-lg-12">
+          <div class="alert alert-danger" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>
+            <strong>In case of an emergency, please stay calm and follow these guidelines.</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Emergency Categories -->
+      <div class="row mb-4">
+        <div class="col-md-3 mb-4">
+          <div class="list-group" id="emergency-categories" role="tablist">
+            <a class="list-group-item list-group-item-action active" id="medical-tab" data-bs-toggle="list" href="#medical" role="tab" aria-controls="medical">
+              <i class="fas fa-heartbeat me-2 text-danger"></i>Medical Emergencies
+            </a>
+            <a class="list-group-item list-group-item-action" id="fire-tab" data-bs-toggle="list" href="#fire" role="tab" aria-controls="fire">
+              <i class="fas fa-fire me-2 text-danger"></i>Fire Safety
+            </a>
+            <a class="list-group-item list-group-item-action" id="flood-tab" data-bs-toggle="list" href="#flood" role="tab" aria-controls="flood">
+              <i class="fas fa-water me-2 text-primary"></i>Flood Safety
+            </a>
+            <a class="list-group-item list-group-item-action" id="earthquake-tab" data-bs-toggle="list" href="#earthquake" role="tab" aria-controls="earthquake">
+              <i class="fas fa-globe-asia me-2 text-warning"></i>Earthquake
+            </a>
+            <a class="list-group-item list-group-item-action" id="power-tab" data-bs-toggle="list" href="#power" role="tab" aria-controls="power">
+              <i class="fas fa-bolt me-2 text-warning"></i>Power Outages
+            </a>
+            <a class="list-group-item list-group-item-action" id="crime-tab" data-bs-toggle="list" href="#crime" role="tab" aria-controls="crime">
+              <i class="fas fa-shield-alt me-2 text-info"></i>Crime & Safety
+            </a>
+            <a class="list-group-item list-group-item-action" id="road-tab" data-bs-toggle="list" href="#road" role="tab" aria-controls="road">
+              <i class="fas fa-car-crash me-2 text-danger"></i>Road Accidents
+            </a>
+          </div>
+        </div>
+        
+        <div class="col-md-9">
+          <div class="tab-content" id="emergency-tabContent">
+            <!-- Medical Emergencies -->
+            <div class="tab-pane fade show active" id="medical" role="tabpanel" aria-labelledby="medical-tab">
+              <div class="card">
+                <div class="card-header bg-danger text-white">
+                  <h4 class="mb-0">Medical Emergencies</h4>
+                </div>
+                <div class="card-body">
+                  <h5 class="card-title">Immediate Steps</h5>
+                  <ol class="mb-4">
+                    <li>Call emergency services (108) or the nearest hospital</li>
+                    <li>If trained, provide first aid until help arrives</li>
+                    <li>Keep the victim comfortable and monitor vital signs</li>
+                    <li>Collect important medical information (allergies, conditions, medications)</li>
+                    <li>Clear the area to make space for emergency responders</li>
+                  </ol>
+
+                  <h5>Common Medical Emergencies and Actions</h5>
+                  <div class="accordion" id="medicalAccordion">
+                    <div class="accordion-item">
+                      <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                          Heart Attack
+                        </button>
+                      </h2>
+                      <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#medicalAccordion">
+                        <div class="accordion-body">
+                          <p><strong>Signs:</strong> Chest pain/pressure, shortness of breath, pain in arms/jaw, cold sweat</p>
+                          <p><strong>Actions:</strong></p>
+                          <ul>
+                            <li>Call emergency services immediately</li>
+                            <li>Have the person sit or lie down in a comfortable position</li>
+                            <li>Loosen tight clothing</li>
+                            <li>If the person is not allergic to aspirin and it's readily available, have them chew one adult aspirin (325 mg) or 4 low-dose (81 mg) aspirin</li>
+                            <li>If the person stops breathing and becomes unresponsive, begin CPR if trained</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="accordion-item">
+                      <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                          Stroke
+                        </button>
+                      </h2>
+                      <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#medicalAccordion">
+                        <div class="accordion-body">
+                          <p><strong>Remember FAST:</strong></p>
+                          <ul>
+                            <li><strong>F</strong>ace: Ask the person to smile. Does one side of the face droop?</li>
+                            <li><strong>A</strong>rms: Ask the person to raise both arms. Does one arm drift downward?</li>
+                            <li><strong>S</strong>peech: Ask the person to repeat a simple phrase. Is speech slurred or strange?</li>
+                            <li><strong>T</strong>ime: If you see any of these signs, call emergency services immediately.</li>
+                          </ul>
+                          <p><strong>Actions:</strong></p>
+                          <ul>
+                            <li>Note the time when symptoms started (important for treatment)</li>
+                            <li>Do not give medicine, food, or drinks</li>
+                            <li>Have the person lie down with head slightly elevated</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="accordion-item">
+                      <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                          Severe Bleeding
+                        </button>
+                      </h2>
+                      <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#medicalAccordion">
+                        <div class="accordion-body">
+                          <p><strong>Actions:</strong></p>
+                          <ul>
+                            <li>Apply direct pressure on the wound with a clean cloth, gauze, or clothing</li>
+                            <li>If available, use disposable gloves to protect yourself</li>
+                            <li>If bleeding continues and you have access to first aid supplies, apply a pressure bandage</li>
+                            <li>Keep pressure applied until emergency help arrives</li>
+                            <li>If bleeding is severe and from a limb, consider applying a tourniquet only as a last resort if you're trained to do so</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="alert alert-info mt-4">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Preparing for Medical Emergencies:</strong>
+                    <ul>
+                      <li>Keep a list of emergency contacts and medical information readily available</li>
+                      <li>Consider taking a first aid and CPR course</li>
+                      <li>Maintain a well-stocked first aid kit at home</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Fire Safety -->
+            <div class="tab-pane fade" id="fire" role="tabpanel" aria-labelledby="fire-tab">
+              <div class="card">
+                <div class="card-header bg-danger text-white">
+                  <h4 class="mb-0">Fire Safety Guidelines</h4>
+                </div>
+                <div class="card-body">
+                  <h5 class="card-title">If a Fire Breaks Out</h5>
+                  <ol class="mb-4">
+                    <li>Alert everyone in the building by shouting "Fire!"</li>
+                    <li>Call emergency services (101) immediately</li>
+                    <li>If the fire is small and contained, use a fire extinguisher if available and you know how to use it</li>
+                    <li>Evacuate the building using the nearest safe exit</li>
+                    <li>Close doors behind you to slow the spread of fire</li>
+                    <li>Stay low to avoid smoke inhalation</li>
+                    <li>Never use elevators during a fire</li>
+                    <li>Meet at a designated assembly point outside</li>
+                  </ol>
+
+                  <h5>If Trapped in a Fire</h5>
+                  <ul class="mb-4">
+                    <li>Close doors between you and the fire</li>
+                    <li>Seal door cracks and vents with wet towels or clothing</li>
+                    <li>Call emergency services (101) and inform them of your location</li>
+                    <li>Signal for help from a window using a flashlight or light-colored cloth</li>
+                    <li>If clothes catch fire: Stop, Drop, and Roll</li>
+                  </ul>
+
+                  <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Remember:</strong> Never go back into a burning building for any reason.
+                  </div>
+                  
+                  <h5 class="mt-4">Fire Prevention Tips</h5>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <ul>
+                        <li>Install smoke detectors on every floor and check batteries regularly</li>
+                        <li>Keep a fire extinguisher in accessible locations</li>
+                        <li>Plan and practice escape routes with family members</li>
+                        <li>Keep flammable items away from heat sources</li>
+                      </ul>
+                    </div>
+                    <div class="col-md-6">
+                      <ul>
+                        <li>Never leave cooking unattended</li>
+                        <li>Avoid overloading electrical outlets</li>
+                        <li>Keep matches and lighters away from children</li>
+                        <li>Properly extinguish cigarettes and never smoke in bed</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Flood Safety -->
+            <div class="tab-pane fade" id="flood" role="tabpanel" aria-labelledby="flood-tab">
+              <div class="card">
+                <div class="card-header bg-primary text-white">
+                  <h4 class="mb-0">Flood Safety Guidelines</h4>
+                </div>
+                <div class="card-body">
+                  <h5>Before a Flood</h5>
+                  <ul class="mb-4">
+                    <li>Stay informed about weather forecasts and flood warnings</li>
+                    <li>Prepare an emergency kit with essential supplies</li>
+                    <li>Know evacuation routes and community evacuation plans</li>
+                    <li>Move valuable items to higher levels</li>
+                    <li>Consider flood insurance for your property</li>
+                  </ul>
+                  
+                  <h5>During a Flood</h5>
+                  <ul class="mb-4">
+                    <li>Move to higher ground immediately if advised to evacuate</li>
+                    <li>Avoid walking or driving through floodwaters ("Turn Around, Don't Drown")</li>
+                    <li>Just 6 inches of fast-moving water can knock you down</li>
+                    <li>Just 2 feet of water can float a car</li>
+                    <li>If trapped in a building, go to the highest level (but not into enclosed attics)</li>
+                    <li>Only get on the roof if necessary and signal for help</li>
+                  </ul>
+                  
+                  <h5>After a Flood</h5>
+                  <ul>
+                    <li>Return home only when authorities say it's safe</li>
+                    <li>Be aware of contaminated water and areas weakened by floodwaters</li>
+                    <li>Clean and disinfect everything that got wet</li>
+                    <li>Stay away from downed power lines and report them</li>
+                    <li>Document damage for insurance claims</li>
+                  </ul>
+                  
+                  <div class="alert alert-info mt-4">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Local Flood-Prone Areas in Kanpur:</strong>
+                    <p>Pay special attention if you live near Ganga river banks, Jajmau area, Kidwai Nagar, and Fazalganj area. These locations have historically been at higher risk during monsoon season.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Additional emergency categories would be similarly structured -->
+            <div class="tab-pane fade" id="earthquake" role="tabpanel" aria-labelledby="earthquake-tab">
+              <div class="card">
+                <div class="card-header bg-warning text-dark">
+                  <h4 class="mb-0">Earthquake Safety</h4>
+                </div>
+                <div class="card-body">
+                  <h5>During an Earthquake</h5>
+                  <ul class="mb-4">
+                    <li><strong>Drop, Cover, and Hold On:</strong> Drop to the ground, take cover under a sturdy table or desk, and hold on until the shaking stops</li>
+                    <li>If there's no table nearby, cover your face and head with your arms and crouch in an inside corner of the building</li>
+                    <li>Stay away from glass, windows, outside doors and walls, and anything that could fall</li>
+                    <li>Do NOT run outside during the shaking</li>
+                    <li>If outdoors, find a clear spot away from buildings, trees, and power lines</li>
+                  </ul>
+                  
+                  <h5>After an Earthquake</h5>
+                  <ul>
+                    <li>Be prepared for aftershocks</li>
+                    <li>Check yourself and others for injuries</li>
+                    <li>Listen to a battery-operated radio for emergency information</li>
+                    <li>Check for gas leaks, water, and electrical system damage</li>
+                    <li>Stay out of damaged buildings</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Other tabs would follow the same pattern -->
+          </div>
+        </div>
+      </div>
+      
+      <!-- Emergency Contact Info -->
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="card bg-light">
+            <div class="card-body">
+              <h4 class="card-title"><i class="fas fa-phone-alt me-2 text-danger"></i>Emergency Contact Information</h4>
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <strong>Medical Emergency:</strong> 108
+                </div>
+                <div class="col-md-4 mb-3">
+                  <strong>Fire Brigade:</strong> 101
+                </div>
+                <div class="col-md-4 mb-3">
+                  <strong>Police:</strong> 100
+                </div>
+                <div class="col-md-4 mb-3">
+                  <strong>Disaster Management:</strong> 1077
+                </div>
+                <div class="col-md-4 mb-3">
+                  <strong>Child Helpline:</strong> 1098
+                </div>
+                <div class="col-md-4 mb-3">
+                  <strong>Women Helpline:</strong> 1090
+                </div>
+              </div>
+              <div class="mt-3">
+                <a href="/emergency/helplines" class="btn btn-danger">View All Emergency Helplines</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emergency Preparedness -->
+  <div class="card shadow mb-4">
+    <div class="card-header bg-info text-white">
+      <h3 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Emergency Preparedness</h3>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <h4>Emergency Kit Essentials</h4>
+          <ul>
+            <li>Water (one gallon per person per day for at least three days)</li>
+            <li>Non-perishable food (at least a three-day supply)</li>
+            <li>Battery-powered radio and extra batteries</li>
+            <li>Flashlight and extra batteries</li>
+            <li>First aid kit</li>
+            <li>Whistle to signal for help</li>
+            <li>Dust mask, plastic sheeting, and duct tape</li>
+            <li>Moist towelettes, garbage bags, and plastic ties for personal sanitation</li>
+            <li>Wrench or pliers to turn off utilities</li>
+            <li>Manual can opener</li>
+            <li>Local maps</li>
+            <li>Cell phone with chargers or solar charger</li>
+            <li>Prescription medications and glasses</li>
+            <li>Important family documents in a waterproof container</li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <h4>Family Emergency Plan</h4>
+          <p>Create and practice a family emergency plan:</p>
+          <ol>
+            <li>Identify emergency contacts (local and out-of-area)</li>
+            <li>Establish meeting places:
+              <ul>
+                <li>Near your home</li>
+                <li>Outside your neighborhood</li>
+              </ul>
+            </li>
+            <li>Plan evacuation routes from your home</li>
+            <li>Know emergency plans at schools and workplaces</li>
+            <li>Consider specific needs of family members (medications, disabilities)</li>
+            <li>Plan for pets</li>
+            <li>Share and practice your plan with all family members</li>
+          </ol>
+          <div class="mt-3">
+            <a href="#" class="btn btn-outline-info">Download Family Emergency Plan Template</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

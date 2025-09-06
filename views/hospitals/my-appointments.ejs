@@ -1,0 +1,202 @@
+<div class="container mt-4 mb-5">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/"><i class="fas fa-home"></i> <%= t('navbar.home') %> </a></li>
+      <li class="breadcrumb-item"><a href="/hospitals"><i class="fas fa-hospital"></i> Hospitals</a></li>
+      <li class="breadcrumb-item active" aria-current="page"> <%= t('common.myAppointments') %> </li>
+    </ol>
+  </nav>
+
+  <!-- Flash Messages -->
+  <% if (typeof error_msg !== 'undefined' && error_msg) { %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <i class="fas fa-exclamation-triangle me-2"></i><%= error_msg %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <% if (typeof success_msg !== 'undefined' && success_msg) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <i class="fas fa-check-circle me-2"></i><%= success_msg %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0"><i class="fas fa-calendar-check me-2"></i>My Hospital Appointments</h4>
+        </div>
+        <div class="card-body p-0">
+          <% if (typeof appointments !== 'undefined' && appointments.length > 0) { %>
+            <div class="table-responsive">
+              <table class="table table-hover table-striped mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Tracking ID</th>
+                    <th>Hospital</th>
+                    <th>Department</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% appointments.forEach(appointment => { %>
+                    <tr>
+                      <td>
+                        <span class="badge bg-primary p-2 text-white">
+                          <%= appointment._id.toString().substr(-8).toUpperCase() %>
+                        </span>
+                      </td>
+                      <td>
+                        <% if (appointment.hospital && appointment.hospital.name) { %>
+                          <%= appointment.hospital.name %>
+                        <% } else { %>
+                          Hospital information unavailable
+                        <% } %>
+                      </td>
+                      <td><%= appointment.department %></td>
+                      <td>
+                        <%= new Date(appointment.appointmentDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) %>
+                        <br>
+                        <small class="text-muted"><%= appointment.appointmentTime %></small>
+                      </td>
+                      <td>
+                        <% if (appointment.status === 'Pending') { %>
+                          <span class="badge bg-warning text-dark">Pending</span>
+                        <% } else if (appointment.status === 'Confirmed') { %>
+                          <span class="badge bg-success">Confirmed</span>
+                        <% } else if (appointment.status === 'Completed') { %>
+                          <span class="badge bg-info">Completed</span>
+                        <% } else if (appointment.status === 'Cancelled') { %>
+                          <span class="badge bg-danger">Cancelled</span>
+                        <% } else if (appointment.status === 'Rescheduled') { %>
+                          <span class="badge bg-primary">Rescheduled</span>
+                        <% } %>
+                      </td>
+                      <td>
+                        <a href="/hospitals/appointment/view/<%= appointment._id %>" class="btn btn-sm btn-outline-primary me-1" title=" <%= t('common.viewDetails') %> ">
+                          <i class="fas fa-eye"></i>
+                        </a>
+                        <% if (appointment.status !== 'Cancelled' && appointment.status !== 'Completed') { %>
+                          <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelModal<%= appointment._id %>" title="Cancel Appointment">
+                            <i class="fas fa-times"></i>
+                          </button>
+                          
+                          <!-- Cancel Modal -->
+                          <div class="modal fade" id="cancelModal<%= appointment._id %>" tabindex="-1" aria-labelledby="cancelModalLabel<%= appointment._id %>" aria-hidden="true">
+                            <div class="modal-dialog">
+                              <div class="modal-content">
+                                <div class="modal-header">
+                                  <h5 class="modal-title" id="cancelModalLabel<%= appointment._id %>">Cancel Appointment</h5>
+                                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                  <p>Are you sure you want to cancel this appointment?</p>
+                                  <p><strong>Hospital:</strong> <%= appointment.hospital && appointment.hospital.name ? appointment.hospital.name : 'Hospital information unavailable' %></p>
+                                  <p><strong>Date:</strong> <%= new Date(appointment.appointmentDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) %></p>
+                                  <p><strong>Time:</strong> <%= appointment.appointmentTime %></p>
+                                </div>
+                                <div class="modal-footer">
+                                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                  <form action="/hospitals/appointment/cancel/<%= appointment._id %>" method="POST">
+                                    <button type="submit" class="btn btn-danger">Cancel Appointment</button>
+                                  </form>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        <% } %>
+                      </td>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          <% } else { %>
+            <div class="text-center p-5">
+              <i class="fas fa-calendar-times text-muted fa-3x mb-3"></i>
+              <h5>No Appointments Found</h5>
+              <p class="text-muted">You don't have any hospital appointments yet.</p>
+              <a href="/hospitals/book-appointment" class="btn btn-primary">
+                <i class="fas fa-plus-circle me-2"></i>Book New Appointment
+              </a>
+            </div>
+          <% } %>
+        </div>
+        <div class="card-footer bg-light">
+          <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted">Showing all your appointments</small>
+            <a href="/hospitals/book-appointment" class="btn btn-primary btn-sm">
+              <i class="fas fa-plus-circle me-2"></i>Book New Appointment
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <!-- Appointment Guidelines -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-info text-white">
+          <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Appointment Information</h5>
+        </div>
+        <div class="card-body">
+          <h6>Appointment Status Guide</h6>
+          <ul class="list-group list-group-flush mb-3">
+            <li class="list-group-item d-flex align-items-center">
+              <span class="badge bg-warning text-dark me-2">Pending</span>
+              <span>Your appointment is yet to be confirmed by the hospital</span>
+            </li>
+            <li class="list-group-item d-flex align-items-center">
+              <span class="badge bg-success me-2">Confirmed</span>
+              <span>Your appointment has been confirmed by the hospital</span>
+            </li>
+            <li class="list-group-item d-flex align-items-center">
+              <span class="badge bg-info me-2">Completed</span>
+              <span>Your appointment has been completed</span>
+            </li>
+            <li class="list-group-item d-flex align-items-center">
+              <span class="badge bg-danger me-2">Cancelled</span>
+              <span>Your appointment has been cancelled</span>
+            </li>
+            <li class="list-group-item d-flex align-items-center">
+              <span class="badge bg-primary me-2">Rescheduled</span>
+              <span>Your appointment has been rescheduled</span>
+            </li>
+          </ul>
+          
+          <h6>Important Note</h6>
+          <p class="small">Please arrive at the hospital 15 minutes before your scheduled appointment time. Carry your ID proof, appointment confirmation, and any relevant medical records.</p>
+          
+          <div class="alert alert-warning mb-0">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <small>To cancel an appointment, please do so at least 24 hours in advance.</small>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Emergency Info -->
+      <div class="card shadow-sm border-danger">
+        <div class="card-header bg-danger text-white">
+          <h5 class="mb-0"><i class="fas fa-ambulance me-2"></i> <%= t('navbar.emergency') %> </h5>
+        </div>
+        <div class="card-body">
+          <p class="small">If you have a medical emergency, please call:</p>
+          <div class="d-grid">
+            <a href="tel:108" class="btn btn-danger mb-2">
+              <i class="fas fa-phone-alt me-2"></i>108 (Ambulance)
+            </a>
+          </div>
+          <p class="small text-muted">For medical emergencies, please go directly to the emergency room. Do not wait for an appointment.</p>
+          <a href="/emergency/helplines" class="btn btn-outline-danger btn-sm w-100">
+            <i class="fas fa-info-circle me-2"></i>View All Emergency Helplines
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

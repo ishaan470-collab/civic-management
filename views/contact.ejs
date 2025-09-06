@@ -1,0 +1,101 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white py-3">
+          <h2 class="mb-0 text-center">Contact Us</h2>
+        </div>
+        <div class="card-body p-4">
+          <div class="row mb-5">
+            <div class="col-md-4 mb-3 mb-md-0">
+              <div class="text-center p-3">
+                <i class="fas fa-map-marker-alt fa-3x text-primary mb-3"></i>
+                <h4>Visit Us</h4>
+                <p>
+                  Kanpur Municipal Corporation<br>
+                  Moti Jheel, Kanpur<br>
+                  Uttar Pradesh, 208002
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4 mb-3 mb-md-0">
+              <div class="text-center p-3">
+                <i class="fas fa-phone-alt fa-3x text-primary mb-3"></i>
+                <h4>Call Us</h4>
+                <p>
+                  Phone: +91 123-456-7890<br>
+                  Toll Free: 1800-123-4567<br>
+                  Emergency: 100
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="text-center p-3">
+                <i class="fas fa-envelope fa-3x text-primary mb-3"></i>
+                <h4>Email Us</h4>
+                <p>
+                  General: info@kanpurcivic.gov.in<br>
+                  Support: help@kanpurcivic.gov.in<br>
+                  Complaints: complaints@kanpurcivic.gov.in
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <h3 class="mb-4"><i class="fas fa-paper-plane me-2"></i>Send Us a Message</h3>
+          
+          <form action="/contact" method="POST">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="name" class="form-label">Your Name</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="email" class="form-label">Your Email</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" name="phone">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="subject" class="form-label">Subject</label>
+                <select class="form-select" id="subject" name="subject" required>
+                  <option value="" selected disabled>Select a subject</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="Technical Support">Technical Support</option>
+                  <option value="Feedback">Feedback</option>
+                  <option value="Complaint">Complaint</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <label for="message" class="form-label">Your Message</label>
+              <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <button type="reset" class="btn btn-outline-secondary me-md-2">Reset</button>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane me-2"></i>Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      
+      <div class="card mt-4 shadow">
+        <div class="card-body p-0">
+          <div class="ratio ratio-16x9">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114412.55863984247!2d80.21953156796209!3d26.455860871437657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399c4770b127c46f%3A0x1778302a9fbe7b41!2sKanpur%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1628005635924!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

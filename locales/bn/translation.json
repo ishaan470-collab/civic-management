@@ -1,0 +1,85 @@
+{
+  "navbar": {
+    "home": "হোম",
+    "services": "পরিষেবাগুলি",
+    "complaints": "নাগরিক অভিযোগ",
+    "police": "পুলিশ এফআইআর",
+    "hospitals": "হাসপাতাল অ্যাপয়েন্টমেন্ট",
+    "emergency": "জরুরি পরিষেবা",
+    "municipality": "পৌরসভা তথ্য",
+    "track": "অভিযোগ ট্র্যাক করুন",
+    "statistics": "পরিসংখ্যান",
+    "about": "আমাদের সম্পর্কে",
+    "contact": "যোগাযোগ করুন"
+  },
+  "actions": {
+    "login": "লগইন",
+    "register": "নিবন্ধন করুন",
+    "logout": "লগআউট",
+    "submit": "জমা দিন",
+    "cancel": "বাতিল করুন",
+    "search": "অনুসন্ধান করুন",
+    "filter": "ফিল্টার করুন",
+    "update": "আপডেট করুন",
+    "delete": "মুছুন",
+    "back": "পিছনে যান"
+  },
+  "common": {
+    "welcome": "কানপুর সিভিক পোর্টালে আপনাকে স্বাগতম",
+    "description": "কানপুরে দক্ষ নাগরিক ব্যবস্থাপনা এবং সরকারি পরিষেবার জন্য একটি এআই-চালিত প্ল্যাটফর্ম।",
+    "emergencyContacts": "জরুরি যোগাযোগ",
+    "police": "পুলিশ: 100",
+    "fire": "অগ্নিনির্বাপক: 101",
+    "ambulance": "অ্যাম্বুলেন্স: 108",
+    "womenHelpline": "মহিলা হেল্পলাইন: 1090",
+    "childHelpline": "শিশু হেল্পলাইন: 1098",
+    "quickLinks": "দ্রুত লিঙ্ক",
+    "myDashboard": "আমার ড্যাশবোর্ড",
+    "profile": "প্রোফাইল",
+    "myComplaints": "আমার অভিযোগগুলি",
+    "myAppointments": "আমার অ্যাপয়েন্টমেন্ট",
+    "viewDetails": "বিবরণ দেখুন",
+    "fileComplaint": "অভিযোগ দাখিল করুন",
+    "fileNewFIR": "নতুন FIR দাখিল করুন",
+    "bookAppointment": "অ্যাপয়েন্টমেন্ট বুক করুন",
+    "trackStatus": "স্ট্যাটাস ট্র্যাক করুন",
+    "newSubmission": "নতুন দাখিল",
+    "viewAll": "সব দেখুন",
+    "copyright": "© 2023 কানপুর সিভিক ম্যানেজমেন্ট পোর্টাল। সমস্ত অধিকার সংরক্ষিত।",
+    "emergencyServices": "জরুরি পরিষেবা",
+    "helplines": "হেল্পলাইন",
+    "contactInfo": "যোগাযোগের তথ্য"
+  },
+  "pages": {
+    "home": {
+      "title": "কানপুর সিভিক পোর্টালে আপনাকে স্বাগতম",
+      "subtitle": "কানপুরে সমস্ত নাগরিক পরিষেবার জন্য আপনার ওয়ান-স্টপ সমাধান",
+      "featuredServices": "বিশেষ পরিষেবা",
+      "latestUpdates": "সাম্প্রতিক আপডেট",
+      "quickAccess": "দ্রুত অ্যাক্সেস"
+    },
+    "complaints": {
+      "title": "নাগরিক অভিযোগ",
+      "fileNew": "নতুন অভিযোগ দাখিল করুন",
+      "myComplaints": "আমার অভিযোগগুলি",
+      "trackComplaint": "অভিযোগ ট্র্যাক করুন",
+      "complaintTypes": "অভিযোগের ধরন",
+      "guidelines": "নির্দেশিকা"
+    },
+    "police": {
+      "title": "পুলিশ পরিষেবা",
+      "fileFIR": "FIR দাখিল করুন",
+      "trackFIR": "FIR স্ট্যাটাস ট্র্যাক করুন",
+      "policeStations": "পুলিশ স্টেশন",
+      "guidelines": "নির্দেশিকা"
+    },
+    "hospitals": {
+      "title": "হাসপাতাল পরিষেবা",
+      "bookAppointment": "অ্যাপয়েন্টমেন্ট বুক করুন",
+      "myAppointments": "আমার অ্যাপয়েন্টমেন্ট",
+      "hospitals": "হাসপাতাল",
+      "departments": "বিভাগ",
+      "doctors": "চিকিৎসক"
+    }
+  }
+} 

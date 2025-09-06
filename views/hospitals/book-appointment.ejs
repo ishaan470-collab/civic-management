@@ -1,0 +1,596 @@
+<div class="container mt-4 mb-5">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/"><i class="fas fa-home"></i> <%= t('navbar.home') %> </a></li>
+      <li class="breadcrumb-item"><a href="/hospitals"><i class="fas fa-hospital"></i> Hospitals</a></li>
+      <li class="breadcrumb-item active" aria-current="page"> <%= t('common.bookAppointment') %> </li>
+    </ol>
+  </nav>
+
+  <!-- Flash Messages -->
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <i class="fas fa-exclamation-triangle me-2"></i><%= error %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <% if (typeof success !== 'undefined' && success) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <i class="fas fa-check-circle me-2"></i><%= success %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0"><i class="fas fa-calendar-check me-2"></i>Book Hospital Appointment</h4>
+        </div>
+        <div class="card-body p-4">
+          <form id="appointmentForm" action="/hospitals/book-appointment-new" method="POST" class="needs-validation" novalidate>
+            <% if (typeof hospitalId !== 'undefined' && hospitalId) { %>
+              <input type="hidden" name="hospitalId" value="<%= hospitalId %>">
+            <% } %>
+            
+            <!-- Step indicator -->
+            <div class="mb-4">
+              <div class="steps">
+                <div class="step active" id="step1">
+                  <div class="step-icon">1</div>
+                  <div class="step-text d-none d-md-block">Hospital</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" id="step2">
+                  <div class="step-icon">2</div>
+                  <div class="step-text d-none d-md-block">Department</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" id="step3">
+                  <div class="step-icon">3</div>
+                  <div class="step-text d-none d-md-block">Date & Time</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" id="step4">
+                  <div class="step-icon">4</div>
+                  <div class="step-text d-none d-md-block">Details</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Step 1: Hospital Selection -->
+            <div class="step-content active" id="step1-content">
+              <h5 class="mb-3">Select Hospital</h5>
+              
+              <% if (typeof selectedHospital !== 'undefined' && selectedHospital) { %>
+                <div class="selected-hospital mb-3">
+                  <div class="card">
+                    <div class="card-body">
+                      <h5 class="card-title"><%= selectedHospital.name %></h5>
+                      <p class="card-text"><i class="fas fa-map-marker-alt me-2"></i><%= selectedHospital.address %></p>
+                      <p class="card-text"><i class="fas fa-phone me-2"></i><%= selectedHospital.phone %></p>
+                      <input type="hidden" name="hospitalId" value="<%= selectedHospital._id %>">
+                    </div>
+                  </div>
+                </div>
+                
+                <p class="text-center mb-2">--- OR ---</p>
+                
+                <div class="mb-3">
+                  <label for="hospitalSelect" class="form-label">Change Hospital</label>
+                  <select class="form-select" id="hospitalSelect" name="hospitalId">
+                    <option value="<%= selectedHospital._id %>" selected><%= selectedHospital.name %> - <%= selectedHospital.address %></option>
+                    <% if (typeof hospitals !== 'undefined' && hospitals.length > 0) { %>
+                      <% hospitals.forEach(hospital => { %>
+                        <% if (hospital._id.toString() !== selectedHospital._id.toString()) { %>
+                          <option value="<%= hospital._id %>"><%= hospital.name %> - <%= hospital.address %></option>
+                        <% } %>
+                      <% }); %>
+                    <% } %>
+                  </select>
+                </div>
+              <% } else { %>
+                <div class="mb-3">
+                  <label for="hospitalSelect" class="form-label">Select a Hospital</label>
+                  <select class="form-select" id="hospitalSelect" name="hospitalId" required>
+                    <option value="" selected disabled>-- Select Hospital --</option>
+                    <% if (typeof hospitals !== 'undefined' && hospitals.length > 0) { %>
+                      <% hospitals.forEach(hospital => { %>
+                        <option value="<%= hospital._id %>"><%= hospital.name %> - <%= hospital.address %></option>
+                      <% }); %>
+                    <% } %>
+                  </select>
+                  <div class="invalid-feedback">Please select a hospital</div>
+                </div>
+                
+                <p class="text-center mb-2">--- OR ---</p>
+                
+                <div class="mb-3">
+                  <a href="/hospitals/search" class="btn btn-outline-primary w-100">
+                    <i class="fas fa-search me-2"></i>Find a Hospital
+                  </a>
+                </div>
+              <% } %>
+              
+              <div class="d-flex justify-content-end mt-4">
+                <button type="button" class="btn btn-primary next-step" data-target="step2">
+                  Next <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Step 2: Department Selection -->
+            <div class="step-content" id="step2-content">
+              <h5 class="mb-3">Select Department & Doctor</h5>
+              
+              <div class="mb-3">
+                <label for="departmentSelect" class="form-label">Department</label>
+                <select class="form-select" id="departmentSelect" name="department" required>
+                  <option value="" selected disabled>-- Select Department --</option>
+                  <option value="General Medicine">General Medicine</option>
+                  <option value="Cardiology">Cardiology</option>
+                  <option value="Orthopedics">Orthopedics</option>
+                  <option value="Pediatrics">Pediatrics</option>
+                  <option value="Gynecology">Gynecology</option>
+                  <option value="Neurology">Neurology</option>
+                  <option value="Dermatology">Dermatology</option>
+                  <option value="ENT">ENT</option>
+                  <option value="Ophthalmology">Ophthalmology</option>
+                  <option value="Urology">Urology</option>
+                  <option value="Oncology">Oncology</option>
+                  <option value="Psychiatry">Psychiatry</option>
+                </select>
+                <div class="invalid-feedback">Please select a department</div>
+              </div>
+              
+              <div class="mb-3">
+                <label for="doctorSelect" class="form-label">Doctor</label>
+                <select class="form-select" id="doctorSelect" name="doctor">
+                  <option value="" selected>Any Available Doctor</option>
+                  <!-- Dynamic options will load based on hospital and department selection -->
+                </select>
+                <small class="form-text text-muted">If you leave this as "Any Available Doctor", a doctor will be assigned to you.</small>
+              </div>
+              
+              <div class="mb-3">
+                <label for="appointmentType" class="form-label">Appointment Type</label>
+                <select class="form-select" id="appointmentType" name="appointmentType" required>
+                  <option value="" selected disabled>-- Select Type --</option>
+                  <option value="New Visit">New Visit</option>
+                  <option value="Follow-up">Follow-up</option>
+                  <option value="Consultation">Consultation</option>
+                  <option value="Test Results">Test Results</option>
+                  <option value="Procedure">Procedure</option>
+                  <option value="Emergency">Emergency</option>
+                </select>
+                <div class="invalid-feedback">Please select an appointment type</div>
+              </div>
+              
+              <div class="d-flex justify-content-between mt-4">
+                <button type="button" class="btn btn-outline-secondary prev-step" data-target="step1">
+                  <i class="fas fa-arrow-left me-2"></i>Previous
+                </button>
+                <button type="button" class="btn btn-primary next-step" data-target="step3">
+                  Next <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Step 3: Date & Time Selection -->
+            <div class="step-content" id="step3-content">
+              <h5 class="mb-3">Select Date & Time</h5>
+              
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="appointmentDate" class="form-label">Preferred Date</label>
+                  <input type="date" class="form-control" id="appointmentDate" name="appointmentDate" 
+                         min="<%= new Date().toISOString().split('T')[0] %>" required>
+                  <div class="invalid-feedback">Please select a date</div>
+                </div>
+                
+                <div class="col-md-6">
+                  <label for="appointmentTime" class="form-label">Preferred Time</label>
+                  <select class="form-select" id="appointmentTime" name="appointmentTime" required>
+                    <option value="" selected disabled>-- Select Time --</option>
+                    <option value="09:00 AM">09:00 AM</option>
+                    <option value="09:30 AM">09:30 AM</option>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="10:30 AM">10:30 AM</option>
+                    <option value="11:00 AM">11:00 AM</option>
+                    <option value="11:30 AM">11:30 AM</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="12:30 PM">12:30 PM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                    <option value="02:30 PM">02:30 PM</option>
+                    <option value="03:00 PM">03:00 PM</option>
+                    <option value="03:30 PM">03:30 PM</option>
+                    <option value="04:00 PM">04:00 PM</option>
+                    <option value="04:30 PM">04:30 PM</option>
+                    <option value="05:00 PM">05:00 PM</option>
+                  </select>
+                  <div class="invalid-feedback">Please select a time</div>
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <label for="alternateDate" class="form-label">Alternate Date (Optional)</label>
+                <input type="date" class="form-control" id="alternateDate" name="alternateDate" 
+                       min="<%= new Date().toISOString().split('T')[0] %>">
+              </div>
+              
+              <div class="d-flex justify-content-between mt-4">
+                <button type="button" class="btn btn-outline-secondary prev-step" data-target="step2">
+                  <i class="fas fa-arrow-left me-2"></i>Previous
+                </button>
+                <button type="button" class="btn btn-primary next-step" data-target="step4">
+                  Next <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Step 4: Patient Details -->
+            <div class="step-content" id="step4-content">
+              <h5 class="mb-3">Patient Details</h5>
+              
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="patientName" class="form-label">Full Name</label>
+                  <input type="text" class="form-control" id="patientName" name="patientName" 
+                         <% if (typeof user !== 'undefined' && user) { %>value="<%= user.name %>"<% } %> required>
+                  <div class="invalid-feedback">Please enter patient's name</div>
+                </div>
+                
+                <div class="col-md-6">
+                  <label for="patientPhone" class="form-label">Phone Number</label>
+                  <input type="tel" class="form-control" id="patientPhone" name="patientPhone" 
+                         pattern="[0-9]{10}" placeholder="10-digit mobile number"
+                         <% if (typeof user !== 'undefined' && user) { %>value="<%= user.phone %>"<% } %> required>
+                  <div class="invalid-feedback">Please enter a valid 10-digit phone number</div>
+                </div>
+                
+                <div class="col-md-6">
+                  <label for="patientAge" class="form-label">Age</label>
+                  <input type="number" class="form-control" id="patientAge" name="patientAge" min="1" max="120" required>
+                  <div class="invalid-feedback">Please enter a valid age</div>
+                </div>
+                
+                <div class="col-md-6">
+                  <label for="patientGender" class="form-label">Gender</label>
+                  <select class="form-select" id="patientGender" name="patientGender" required>
+                    <option value="" selected disabled>-- Select Gender --</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <div class="invalid-feedback">Please select gender</div>
+                </div>
+                
+                <div class="col-12">
+                  <label for="patientAddress" class="form-label">Address</label>
+                  <textarea class="form-control" id="patientAddress" name="patientAddress" rows="2" required
+                           <% if (typeof user !== 'undefined' && user) { %>value="<%= user.address %>"<% } %>></textarea>
+                  <div class="invalid-feedback">Please provide an address</div>
+                </div>
+                
+                <div class="col-md-6">
+                  <label for="patientEmail" class="form-label">Email (Optional)</label>
+                  <input type="email" class="form-control" id="patientEmail" name="patientEmail"
+                         <% if (typeof user !== 'undefined' && user) { %>value="<%= user.email %>"<% } %>>
+                </div>
+                
+                <div class="col-md-6">
+                  <label for="idProof" class="form-label">ID Proof Type</label>
+                  <select class="form-select" id="idProof" name="idProof" required>
+                    <option value="" selected disabled>-- Select ID Type --</option>
+                    <option value="Aadhar">Aadhar Card</option>
+                    <option value="Voter">Voter ID</option>
+                    <option value="PAN">PAN Card</option>
+                    <option value="Driving License">Driving License</option>
+                    <option value="Passport">Passport</option>
+                  </select>
+                  <div class="invalid-feedback">Please select an ID proof type</div>
+                </div>
+                
+                <div class="col-12">
+                  <label for="symptoms" class="form-label">Brief Description of Symptoms/Reason</label>
+                  <textarea class="form-control" id="symptoms" name="symptoms" rows="3" required></textarea>
+                  <div class="invalid-feedback">Please describe the symptoms or reason for appointment</div>
+                </div>
+                
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="emergencyContact" name="emergencyContact">
+                    <label class="form-check-label" for="emergencyContact">
+                      Emergency Case
+                    </label>
+                  </div>
+                </div>
+                
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="termsAgreed" required>
+                    <label class="form-check-label" for="termsAgreed">
+                      I confirm that all the information provided is correct and I agree to the <a href="/terms" target="_blank">Terms & Conditions</a>
+                    </label>
+                    <div class="invalid-feedback">You must agree before submitting</div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="d-flex justify-content-between mt-4">
+                <button type="button" class="btn btn-outline-secondary prev-step" data-target="step3">
+                  <i class="fas fa-arrow-left me-2"></i>Previous
+                </button>
+                <button type="submit" class="btn btn-success">
+                  <i class="fas fa-check-circle me-2"></i> <%= t('common.bookAppointment') %> </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-lg-4">
+      <!-- Appointment Guidelines -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-info text-white">
+          <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Appointment Guidelines</h5>
+        </div>
+        <div class="card-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <i class="fas fa-clock text-info me-2"></i> Please arrive 15 minutes before your scheduled appointment
+            </li>
+            <li class="list-group-item">
+              <i class="fas fa-id-card text-info me-2"></i> Bring original ID proof for verification
+            </li>
+            <li class="list-group-item">
+              <i class="fas fa-file-medical text-info me-2"></i> Bring any previous medical records, if applicable
+            </li>
+            <li class="list-group-item">
+              <i class="fas fa-procedures text-info me-2"></i> For follow-up visits, bring previous prescription
+            </li>
+            <li class="list-group-item">
+              <i class="fas fa-rupee-sign text-info me-2"></i> Consultation fees may vary based on department and doctor
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Emergency Info -->
+      <div class="card shadow-sm mb-4 border-danger">
+        <div class="card-header bg-danger text-white">
+          <h5 class="mb-0"><i class="fas fa-ambulance me-2"></i> <%= t('navbar.emergency') %> </h5>
+        </div>
+        <div class="card-body">
+          <p>If this is a medical emergency, please call:</p>
+          <div class="d-grid">
+            <a href="tel:108" class="btn btn-danger mb-3">
+              <i class="fas fa-phone-alt me-2"></i>108 (Ambulance)
+            </a>
+          </div>
+          <p class="small text-muted">Emergency services are available 24×7 at all major hospitals. For life-threatening conditions, please go directly to the emergency room.</p>
+        </div>
+      </div>
+      
+      <!-- Appointment Helpdesk -->
+      <div class="card shadow-sm">
+        <div class="card-header bg-light">
+          <h5 class="mb-0"><i class="fas fa-headset me-2"></i>Need Help?</h5>
+        </div>
+        <div class="card-body">
+          <p>Having trouble booking an appointment?</p>
+          <div class="mb-3">
+            <a href="tel:104" class="btn btn-outline-primary w-100">
+              <i class="fas fa-phone-alt me-2"></i>Call Helpdesk (104)
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Step indicator styling */
+  .steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .step-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e9ecef;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+  
+  .step.active .step-icon {
+    background-color: #0d6efd;
+    color: white;
+  }
+  
+  .step.completed .step-icon {
+    background-color: #198754;
+    color: white;
+  }
+  
+  .step-text {
+    font-size: 0.85rem;
+    color: #6c757d;
+  }
+  
+  .step.active .step-text {
+    color: #0d6efd;
+    font-weight: bold;
+  }
+  
+  .step-connector {
+    height: 3px;
+    background-color: #e9ecef;
+    flex-grow: 1;
+    margin: 0 10px;
+  }
+  
+  /* Step content styling */
+  .step-content {
+    display: none;
+  }
+  
+  .step-content.active {
+    display: block;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Form validation
+    const form = document.getElementById('appointmentForm');
+    if (form) {
+      form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      });
+    }
+    
+    // Step navigation
+    const steps = document.querySelectorAll('.step');
+    const stepContents = document.querySelectorAll('.step-content');
+    const nextButtons = document.querySelectorAll('.next-step');
+    const prevButtons = document.querySelectorAll('.prev-step');
+    
+    function goToStep(stepNumber) {
+      // Hide all step contents
+      stepContents.forEach(content => {
+        content.classList.remove('active');
+      });
+      
+      // Update steps status
+      steps.forEach((step, index) => {
+        if (index + 1 < stepNumber) {
+          step.classList.add('completed');
+          step.classList.remove('active');
+        } else if (index + 1 === stepNumber) {
+          step.classList.add('active');
+          step.classList.remove('completed');
+        } else {
+          step.classList.remove('active', 'completed');
+        }
+      });
+      
+      // Show current step content
+      document.getElementById(`step${stepNumber}-content`).classList.add('active');
+    }
+    
+    nextButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const targetStep = this.getAttribute('data-target');
+        const stepNumber = parseInt(targetStep.replace('step', ''));
+        
+        // Validate current step fields before proceeding
+        const currentStepContent = document.getElementById(`step${stepNumber-1}-content`);
+        const requiredFields = currentStepContent.querySelectorAll('[required]');
+        let isValid = true;
+        
+        requiredFields.forEach(field => {
+          if (!field.checkValidity()) {
+            isValid = false;
+            field.classList.add('is-invalid');
+          } else {
+            field.classList.remove('is-invalid');
+          }
+        });
+        
+        if (isValid) {
+          goToStep(stepNumber);
+        }
+      });
+    });
+    
+    prevButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const targetStep = this.getAttribute('data-target');
+        const stepNumber = parseInt(targetStep.replace('step', ''));
+        goToStep(stepNumber);
+      });
+    });
+    
+    // Hospital selection change handler
+    const hospitalSelect = document.getElementById('hospitalSelect');
+    if (hospitalSelect) {
+      hospitalSelect.addEventListener('change', function() {
+        // In a real app, we would fetch doctors based on hospital selection
+        console.log('Hospital selected:', this.value);
+        
+        // If a hospital is selected, enable the next button
+        if (this.value) {
+          document.querySelector('button[data-target="step2"]').disabled = false;
+        } else {
+          document.querySelector('button[data-target="step2"]').disabled = true;
+        }
+      });
+    }
+    
+    // Department selection change handler
+    const departmentSelect = document.getElementById('departmentSelect');
+    const doctorSelect = document.getElementById('doctorSelect');
+    
+    if (departmentSelect && doctorSelect) {
+      departmentSelect.addEventListener('change', function() {
+        // Clear current options
+        doctorSelect.innerHTML = '<option value="" selected>Any Available Doctor</option>';
+        
+        // In a real app, we would fetch doctors based on hospital and department
+        // This is a simplified example with hardcoded doctors
+        const selectedDepartment = this.value;
+        let doctorsByDepartment = {
+          'Cardiology': ['Dr. Sharma', 'Dr. Reddy'],
+          'Orthopedics': ['Dr. Singh'],
+          'General Medicine': ['Dr. Gupta'],
+          'Gynecology': ['Dr. Patel'],
+          'Dermatology': ['Dr. Verma']
+        };
+        
+        if (doctorsByDepartment[selectedDepartment]) {
+          doctorsByDepartment[selectedDepartment].forEach(doctor => {
+            const option = document.createElement('option');
+            option.value = doctor;
+            option.textContent = doctor;
+            doctorSelect.appendChild(option);
+          });
+        }
+      });
+    }
+    
+    // If hospital is already selected (from the search page), automatically proceed to step 2
+    const selectedHospital = document.querySelector('.selected-hospital');
+    if (selectedHospital) {
+      // Allow a brief moment for the page to load before automatically proceeding
+      setTimeout(() => {
+        goToStep(2);
+        steps[0].classList.add('completed');
+        steps[0].classList.remove('active');
+      }, 500);
+    }
+  });
+</script>
+

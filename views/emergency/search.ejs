@@ -1,0 +1,666 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/"> <%= t('navbar.home') %> </a></li>
+          <li class="breadcrumb-item"><a href="/emergency"> <%= t('navbar.emergency') %> </a></li>
+          <li class="breadcrumb-item active" aria-current="page">Search Services</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+  
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <h2 class="mb-3"><i class="fas fa-search text-primary me-2"></i>Search Emergency Services</h2>
+      <p class="text-muted">Find emergency services in Kanpur by name, type, location or contact information.</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+      <a href="/emergency" class="btn btn-outline-secondary me-2">
+        <i class="fas fa-list me-2"></i>All Services
+      </a>
+      <a href="/emergency/map" class="btn btn-outline-success">
+        <i class="fas fa-map-marked-alt me-2"></i>View Map
+      </a>
+    </div>
+  </div>
+  
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <form id="emergencySearchForm" class="row g-3">
+            <div class="col-md-6">
+              <label for="searchQuery" class="form-label">Search Term</label>
+              <div class="input-group">
+                <input type="text" class="form-control" id="searchQuery" placeholder="Hospital name, area, service type...">
+                <button class="btn btn-primary" type="submit">
+                  <i class="fas fa-search me-2"></i> <%= t('actions.search') %> </button>
+              </div>
+            </div>
+            
+            <div class="col-md-3">
+              <label for="filterType" class="form-label">Filter by Type</label>
+              <select class="form-select" id="filterType">
+                <option value="">All Types</option>
+                <option value="hospital">Hospitals</option>
+                <option value="police">Police Stations</option>
+                <option value="fire">Fire Stations</option>
+                <option value="ambulance">Ambulance Services</option>
+                <option value="other">Other Services</option>
+              </select>
+            </div>
+            
+            <div class="col-md-3">
+              <label for="sortBy" class="form-label">Sort Results</label>
+              <select class="form-select" id="sortBy">
+                <option value="name">Name (A-Z)</option>
+                <option value="name-desc">Name (Z-A)</option>
+                <option value="type">Type</option>
+                <option value="distance">Distance (Near to Far)</option>
+              </select>
+            </div>
+            
+            <div class="col-12 mt-3">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="nearMe">
+                <label class="form-check-label" for="nearMe">Show services near my location</label>
+              </div>
+              <small class="text-muted">Allows the browser to use your location to find nearby services</small>
+            </div>
+          </form>
+        </div>
+      </div>
+      
+      <div id="searchResultsContainer">
+        <div class="alert alert-info">
+          <i class="fas fa-info-circle me-2"></i>Enter search terms above to find emergency services in Kanpur.
+        </div>
+        
+        <div id="searchResults" class="row g-3" style="display: none;">
+          <!-- Results will be populated by JS -->
+        </div>
+        
+        <div id="noResults" class="alert alert-warning" style="display: none;">
+          <i class="fas fa-exclamation-triangle me-2"></i>No emergency services found matching your search criteria.
+        </div>
+        
+        <div id="loadingResults" style="display: none;">
+          <div class="d-flex justify-content-center my-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light">
+          <h5 class="mb-0">Popular Emergency Services</h5>
+        </div>
+        <div class="card-body">
+          <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+            <!-- Hospital Card -->
+            <div class="col">
+              <div class="card h-100 border-danger">
+                <div class="card-header bg-danger text-white">
+                  <h5 class="mb-0"><i class="fas fa-hospital me-2"></i>Hospitals</h5>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      GSVM Medical College Hospital
+                      <span class="badge bg-danger">24/7</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      Lala Lajpat Rai Hospital
+                      <span class="badge bg-danger">24/7</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      Kanpur District Hospital
+                      <span class="badge bg-danger">24/7</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="card-footer">
+                  <button class="btn btn-outline-danger btn-sm w-100" onclick="filterResults('hospital')">
+                    <i class="fas fa-search me-2"></i>Find All Hospitals
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Police Card -->
+            <div class="col">
+              <div class="card h-100 border-success">
+                <div class="card-header bg-success text-white">
+                  <h5 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Police Stations</h5>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      Kanpur Central Police Station
+                      <span class="badge bg-success">24/7</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      Civil Lines Police Station
+                      <span class="badge bg-success">24/7</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      Swaroop Nagar Police Station
+                      <span class="badge bg-success">24/7</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="card-footer">
+                  <button class="btn btn-outline-success btn-sm w-100" onclick="filterResults('police')">
+                    <i class="fas fa-search me-2"></i>Find All Police Stations
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Other Emergency Card -->
+            <div class="col">
+              <div class="card h-100 border-warning">
+                <div class="card-header bg-warning text-dark">
+                  <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Other Emergency Services</h5>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      Fire Station - Central
+                      <span class="badge bg-warning text-dark">24/7</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      108 Ambulance Service
+                      <span class="badge bg-warning text-dark">24/7</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      Disaster Management Center
+                      <span class="badge bg-warning text-dark">24/7</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="card-footer">
+                  <button class="btn btn-outline-warning btn-sm w-100" onclick="filterResults('other')">
+                    <i class="fas fa-search me-2"></i>Find All Emergency Services
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Emergency Service Modal -->
+<div class="modal fade" id="serviceDetailModal" tabindex="-1" aria-labelledby="serviceDetailModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="serviceDetailModalLabel">Service Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="serviceDetailModalBody">
+        <!-- Will be populated by JS -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <a href="#" class="btn btn-primary" id="viewOnMapBtn" target="_blank">View on Map</a>
+        <a href="#" class="btn btn-success" id="getDirectionsBtn" target="_blank">Get Directions</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Sample emergency services data - in a real app, this would come from the server
+    var emergencyServices = [
+      {
+        id: 1,
+        name: "GSVM Medical College Hospital",
+        type: "hospital",
+        lat: 26.4699,
+        lng: 80.3519,
+        address: "GSVM Medical College, Kanpur",
+        contact: "0512-2535483",
+        icon: "hospital",
+        services: ["Emergency Room", "ICU", "COVID Center", "Trauma Center"],
+        hours: "24/7",
+        description: "Government-run medical college and hospital with comprehensive emergency services."
+      },
+      {
+        id: 2,
+        name: "Lala Lajpat Rai Hospital",
+        type: "hospital",
+        lat: 26.4768,
+        lng: 80.3312,
+        address: "Lala Lajpat Rai Road, Kanpur",
+        contact: "0512-2556752",
+        icon: "hospital",
+        services: ["Emergency Room", "ICU", "Pediatric Emergency"],
+        hours: "24/7",
+        description: "Major government hospital with specialized emergency care facilities."
+      },
+      {
+        id: 3,
+        name: "Kanpur District Hospital",
+        type: "hospital",
+        lat: 26.4299,
+        lng: 80.3019,
+        address: "Kidwai Nagar, Kanpur",
+        contact: "0512-2224100",
+        icon: "hospital",
+        services: ["Emergency Room", "ICU", "Ambulance Service"],
+        hours: "24/7",
+        description: "District hospital serving the local community with emergency facilities."
+      },
+      {
+        id: 4,
+        name: "Kanpur Central Police Station",
+        type: "police",
+        lat: 26.4599,
+        lng: 80.3219,
+        address: "Mall Road, Kanpur",
+        contact: "0512-2306600",
+        icon: "shield-alt",
+        services: ["Emergency Response", "Crime Reporting", "Traffic Management"],
+        hours: "24/7",
+        description: "Main police station in central Kanpur handling emergency calls and patrols."
+      },
+      {
+        id: 5,
+        name: "Civil Lines Police Station",
+        type: "police",
+        lat: 26.4684,
+        lng: 80.3529,
+        address: "Civil Lines, Kanpur",
+        contact: "0512-2306700",
+        icon: "shield-alt",
+        services: ["Emergency Response", "Crime Reporting", "VIP Security"],
+        hours: "24/7",
+        description: "Police station serving the Civil Lines area of Kanpur."
+      },
+      {
+        id: 6,
+        name: "Swaroop Nagar Police Station",
+        type: "police",
+        lat: 26.4842,
+        lng: 80.3106,
+        address: "Swaroop Nagar, Kanpur",
+        contact: "0512-2306800",
+        icon: "shield-alt",
+        services: ["Emergency Response", "Crime Reporting", "Neighborhood Patrol"],
+        hours: "24/7",
+        description: "Police station covering the Swaroop Nagar area."
+      },
+      {
+        id: 7,
+        name: "Fire Station - Central",
+        type: "fire",
+        lat: 26.4799,
+        lng: 80.3119,
+        address: "Phool Bagh, Kanpur",
+        contact: "0512-101",
+        icon: "fire",
+        services: ["Fire Fighting", "Rescue Operations", "Hazmat Response"],
+        hours: "24/7",
+        description: "Central fire station with advanced equipment for emergency fire response."
+      },
+      {
+        id: 8,
+        name: "Fire Station - South",
+        type: "fire",
+        lat: 26.4486,
+        lng: 80.3297,
+        address: "Kidwai Nagar, Kanpur",
+        contact: "0512-101",
+        icon: "fire",
+        services: ["Fire Fighting", "Rescue Operations", "Community Education"],
+        hours: "24/7",
+        description: "Fire station serving the southern areas of Kanpur."
+      },
+      {
+        id: 9,
+        name: "108 Ambulance Service - North",
+        type: "ambulance",
+        lat: 26.4725,
+        lng: 80.3380,
+        address: "Civil Lines, Kanpur",
+        contact: "108",
+        icon: "ambulance",
+        services: ["Emergency Medical Transport", "Basic Life Support", "Advanced Life Support"],
+        hours: "24/7",
+        description: "Government ambulance service for north Kanpur providing emergency medical transportation."
+      },
+      {
+        id: 10,
+        name: "108 Ambulance Service - South",
+        type: "ambulance",
+        lat: 26.4385,
+        lng: 80.3185,
+        address: "Kidwai Nagar, Kanpur",
+        contact: "108",
+        icon: "ambulance",
+        services: ["Emergency Medical Transport", "Basic Life Support", "Advanced Life Support"],
+        hours: "24/7",
+        description: "Government ambulance service for south Kanpur providing emergency medical transportation."
+      },
+      {
+        id: 11,
+        name: "Disaster Management Center",
+        type: "other",
+        lat: 26.4720,
+        lng: 80.3493,
+        address: "Civil Lines, Kanpur",
+        contact: "0512-1070",
+        icon: "exclamation-triangle",
+        services: ["Disaster Response", "Relief Coordination", "Emergency Planning"],
+        hours: "24/7",
+        description: "Coordination center for disaster management and emergency response."
+      },
+      {
+        id: 12,
+        name: "Blood Bank - Central",
+        type: "other",
+        lat: 26.4594,
+        lng: 80.3185,
+        address: "Mall Road, Kanpur",
+        contact: "0512-2534156",
+        icon: "tint",
+        services: ["Blood Collection", "Blood Storage", "Emergency Blood Supply"],
+        hours: "8 AM - 8 PM (Emergency: 24/7)",
+        description: "Main blood bank providing emergency blood supply services to hospitals."
+      }
+    ];
+    
+    // Handle search form submission
+    document.getElementById('emergencySearchForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      performSearch();
+    });
+    
+    // Function to perform search based on form inputs
+    function performSearch() {
+      var query = document.getElementById('searchQuery').value.toLowerCase().trim();
+      var typeFilter = document.getElementById('filterType').value;
+      var sortBy = document.getElementById('sortBy').value;
+      var nearMe = document.getElementById('nearMe').checked;
+      
+      // Show loading state
+      document.getElementById('searchResults').style.display = 'none';
+      document.getElementById('noResults').style.display = 'none';
+      document.getElementById('loadingResults').style.display = 'block';
+      
+      // Filter results
+      var results = emergencyServices.filter(function(service) {
+        // Apply type filter
+        if (typeFilter && service.type !== typeFilter) {
+          return false;
+        }
+        
+        // If no query, just return all that match the type
+        if (!query) {
+          return true;
+        }
+        
+        // Search in name, address, description, services
+        return (
+          service.name.toLowerCase().includes(query) ||
+          service.address.toLowerCase().includes(query) ||
+          service.description.toLowerCase().includes(query) ||
+          service.type.toLowerCase().includes(query) ||
+          (service.services && service.services.some(s => s.toLowerCase().includes(query)))
+        );
+      });
+      
+      // Sort results
+      results.sort(function(a, b) {
+        switch(sortBy) {
+          case 'name':
+            return a.name.localeCompare(b.name);
+          case 'name-desc':
+            return b.name.localeCompare(a.name);
+          case 'type':
+            return a.type.localeCompare(b.type);
+          case 'distance':
+            // This would require geolocation, for now just return by name
+            return a.name.localeCompare(b.name);
+          default:
+            return a.name.localeCompare(b.name);
+        }
+      });
+      
+      // If "near me" is selected, get user location and sort by distance
+      if (nearMe && navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+          var userLat = position.coords.latitude;
+          var userLng = position.coords.longitude;
+          
+          // Add distance to each result
+          results.forEach(function(service) {
+            service.distance = calculateDistance(userLat, userLng, service.lat, service.lng);
+          });
+          
+          // Sort by distance
+          results.sort(function(a, b) {
+            return a.distance - b.distance;
+          });
+          
+          // Display results after getting location
+          displayResults(results);
+        }, function(error) {
+          // Error getting location, just display unsorted
+          console.error("Error getting location: ", error);
+          displayResults(results);
+        });
+      } else {
+        // Without location, just display as sorted above
+        setTimeout(function() {
+          displayResults(results);
+        }, 500); // Small timeout to show loading state
+      }
+    }
+    
+    // Function to calculate distance between two coordinates (Haversine formula)
+    function calculateDistance(lat1, lon1, lat2, lon2) {
+      var R = 6371; // Radius of the earth in km
+      var dLat = deg2rad(lat2 - lat1);
+      var dLon = deg2rad(lon2 - lon1);
+      var a = 
+        Math.sin(dLat/2) * Math.sin(dLat/2) +
+        Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) * 
+        Math.sin(dLon/2) * Math.sin(dLon/2); 
+      var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); 
+      var d = R * c; // Distance in km
+      return d;
+    }
+    
+    function deg2rad(deg) {
+      return deg * (Math.PI/180);
+    }
+    
+    // Function to display search results
+    function displayResults(results) {
+      var resultsContainer = document.getElementById('searchResults');
+      var noResultsContainer = document.getElementById('noResults');
+      var loadingContainer = document.getElementById('loadingResults');
+      
+      // Hide loading
+      loadingContainer.style.display = 'none';
+      
+      // Clear previous results
+      resultsContainer.innerHTML = '';
+      
+      if (results.length === 0) {
+        // Show no results message
+        noResultsContainer.style.display = 'block';
+        resultsContainer.style.display = 'none';
+        return;
+      }
+      
+      // Show results
+      noResultsContainer.style.display = 'none';
+      resultsContainer.style.display = 'flex';
+      
+      // Add each result
+      results.forEach(function(service) {
+        var cardColorClass = getCardColorClass(service.type);
+        var iconClass = getIconClass(service.icon);
+        
+        var distanceText = service.distance ? 
+          `<div class="d-flex align-items-center mb-2">
+            <i class="fas fa-route me-2 text-muted"></i>
+            <span>${service.distance.toFixed(1)} km away</span>
+          </div>` : '';
+        
+        var card = document.createElement('div');
+        card.className = 'col-md-6 col-lg-4';
+        card.innerHTML = `
+          <div class="card h-100 border-${cardColorClass}">
+            <div class="card-header bg-${cardColorClass} ${cardColorClass === 'warning' || cardColorClass === 'light' ? 'text-dark' : 'text-white'}">
+              <h5 class="mb-0"><i class="fas ${iconClass} me-2"></i>${service.name}</h5>
+            </div>
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-2">
+                <i class="fas fa-map-marker-alt me-2 text-muted"></i>
+                <span>${service.address}</span>
+              </div>
+              <div class="d-flex align-items-center mb-2">
+                <i class="fas fa-phone me-2 text-muted"></i>
+                <span><a href="tel:${service.contact}">${service.contact}</a></span>
+              </div>
+              ${distanceText}
+              <div class="mt-3">
+                <span class="badge bg-${cardColorClass}">${service.type}</span>
+                <span class="badge bg-secondary">${service.hours}</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-sm btn-${cardColorClass} w-100" onclick="showServiceDetail(${service.id})">
+                <i class="fas fa-info-circle me-2"></i> <%= t('common.viewDetails') %> </button>
+            </div>
+          </div>
+        `;
+        
+        resultsContainer.appendChild(card);
+      });
+    }
+    
+    // Function to get card color based on service type
+    function getCardColorClass(type) {
+      switch(type) {
+        case 'hospital':
+          return 'danger';
+        case 'police':
+          return 'success';
+        case 'fire':
+          return 'warning';
+        case 'ambulance':
+          return 'info';
+        default:
+          return 'secondary';
+      }
+    }
+    
+    // Function to get icon class based on icon name
+    function getIconClass(icon) {
+      switch(icon) {
+        case 'hospital':
+          return 'fa-hospital';
+        case 'shield-alt':
+          return 'fa-shield-alt';
+        case 'fire':
+          return 'fa-fire';
+        case 'ambulance':
+          return 'fa-ambulance';
+        case 'exclamation-triangle':
+          return 'fa-exclamation-triangle';
+        case 'tint':
+          return 'fa-tint';
+        default:
+          return 'fa-building';
+      }
+    }
+    
+    // Global function to filter results by type (used by quick filter buttons)
+    window.filterResults = function(type) {
+      document.getElementById('filterType').value = type;
+      document.getElementById('searchQuery').value = '';
+      performSearch();
+    };
+    
+    // Global function to show service details in modal
+    window.showServiceDetail = function(serviceId) {
+      var service = emergencyServices.find(s => s.id === serviceId);
+      if (!service) return;
+      
+      var cardColorClass = getCardColorClass(service.type);
+      var iconClass = getIconClass(service.icon);
+      
+      var modalBody = document.getElementById('serviceDetailModalBody');
+      modalBody.innerHTML = `
+        <div class="text-center mb-4">
+          <div class="d-inline-block p-3 rounded-circle bg-${cardColorClass} ${cardColorClass === 'warning' || cardColorClass === 'light' ? 'text-dark' : 'text-white'} mb-3">
+            <i class="fas ${iconClass} fa-3x"></i>
+          </div>
+          <h4>${service.name}</h4>
+          <span class="badge bg-${cardColorClass}">${service.type}</span>
+          <span class="badge bg-secondary">${service.hours}</span>
+        </div>
+        
+        <div class="row mt-4">
+          <div class="col-md-6">
+            <h5>Contact Information</h5>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item">
+                <i class="fas fa-map-marker-alt me-2 text-muted"></i>${service.address}
+              </li>
+              <li class="list-group-item">
+                <i class="fas fa-phone me-2 text-muted"></i>
+                <a href="tel:${service.contact}">${service.contact}</a>
+              </li>
+              <li class="list-group-item">
+                <i class="fas fa-clock me-2 text-muted"></i>${service.hours}
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <h5>Available Services</h5>
+            <ul class="list-group list-group-flush">
+              ${service.services.map(s => `
+                <li class="list-group-item">
+                  <i class="fas fa-check-circle me-2 text-success"></i>${s}
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+        
+        <div class="row mt-4">
+          <div class="col-12">
+            <h5>Description</h5>
+            <p>${service.description}</p>
+          </div>
+        </div>
+      `;
+      
+      // Update modal buttons
+      document.getElementById('viewOnMapBtn').href = `/emergency/map?highlight=${service.id}`;
+      document.getElementById('getDirectionsBtn').href = `https://www.google.com/maps?q=${service.lat},${service.lng}`;
+      
+      // Show the modal
+      var modal = new bootstrap.Modal(document.getElementById('serviceDetailModal'));
+      modal.show();
+    };
+  });
+</script> 

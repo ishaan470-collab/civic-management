@@ -1,0 +1,299 @@
+<div class="container py-4">
+  <div class="row">
+    <div class="col-md-12 mb-4">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/"> <%= t('navbar.home') %> </a></li>
+          <li class="breadcrumb-item"><a href="/tracking">Track Applications</a></li>
+          <li class="breadcrumb-item active">Appointment Status</li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white py-3">
+          <h2 class="mb-0"><i class="fas fa-calendar-check me-2"></i>Appointment Status</h2>
+        </div>
+        <div class="card-body p-4">
+          <div class="row mb-4">
+            <div class="col-md-12">
+              <div class="alert alert-<%= 
+                appointment.status === 'completed' ? 'success' : 
+                appointment.status === 'cancelled' ? 'danger' : 
+                appointment.status === 'rescheduled' ? 'warning' : 'primary' 
+              %> mb-0">
+                <h5 class="alert-heading">
+                  <i class="fas fa-<%= 
+                    appointment.status === 'completed' ? 'check-circle' : 
+                    appointment.status === 'cancelled' ? 'times-circle' : 
+                    appointment.status === 'rescheduled' ? 'calendar-alt' : 'calendar-check' 
+                  %> me-2"></i>
+                  Status: <%= appointment.status.charAt(0).toUpperCase() + appointment.status.slice(1) %>
+                </h5>
+                <p class="mb-0">
+                  <% if (appointment.status === 'scheduled') { %>
+                    Your appointment has been confirmed and is scheduled as per the details below.
+                  <% } else if (appointment.status === 'completed') { %>
+                    Your appointment has been completed. Thank you for visiting.
+                  <% } else if (appointment.status === 'cancelled') { %>
+                    Your appointment has been cancelled. Please see the remarks for more details.
+                  <% } else if (appointment.status === 'rescheduled') { %>
+                    Your appointment has been rescheduled. Please check the new date and time below.
+                  <% } %>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <h4 class="mb-3">Appointment Details</h4>
+              <table class="table table-bordered">
+                <tbody>
+                  <tr>
+                    <th style="width: 40%">Appointment ID</th>
+                    <td><%= appointment._id %></td>
+                  </tr>
+                  <tr>
+                    <th>Hospital</th>
+                    <td><%= appointment.hospitalName || 'Hospital information unavailable' %></td>
+                  </tr>
+                  <tr>
+                    <th>Department</th>
+                    <td><%= appointment.department %></td>
+                  </tr>
+                  <tr>
+                    <th>Doctor</th>
+                    <td><%= appointment.doctorDisplay || 'General Consultation' %></td>
+                  </tr>
+                  <tr>
+                    <th>Appointment Date</th>
+                    <td><%= new Date(appointment.appointmentDate).toLocaleDateString() %></td>
+                  </tr>
+                  <tr>
+                    <th>Appointment Time</th>
+                    <td><%= appointment.appointmentTime %></td>
+                  </tr>
+                  <tr>
+                    <th>Booked On</th>
+                    <td><%= new Date(appointment.createdAt).toLocaleDateString() %></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="col-md-6">
+              <h4 class="mb-3">Patient Information</h4>
+              <table class="table table-bordered">
+                <tbody>
+                  <tr>
+                    <th style="width: 40%">Patient Name</th>
+                    <td><%= appointment.patientName %></td>
+                  </tr>
+                  <tr>
+                    <th>Age</th>
+                    <td><%= appointment.patientAge %> years</td>
+                  </tr>
+                  <tr>
+                    <th>Gender</th>
+                    <td><%= appointment.patientGender %></td>
+                  </tr>
+                  <tr>
+                    <th>Phone</th>
+                    <td><%= appointment.patientPhone %></td>
+                  </tr>
+                  <tr>
+                    <th>Email</th>
+                    <td><%= appointment.patientEmail || 'Not provided' %></td>
+                  </tr>
+                  <tr>
+                    <th>Address</th>
+                    <td><%= appointment.patientAddress || 'Not provided' %></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <% if (appointment.purpose) { %>
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <h4 class="mb-3">Appointment Purpose</h4>
+                <div class="card bg-light">
+                  <div class="card-body">
+                    <p class="mb-0"><%= appointment.purpose %></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (appointment.medicalHistory) { %>
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <h4 class="mb-3">Medical History</h4>
+                <div class="card bg-light">
+                  <div class="card-body">
+                    <p class="mb-0"><%= appointment.medicalHistory %></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (appointment.status === 'rescheduled' && appointment.previousAppointment) { %>
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <h4 class="mb-3">Previous Appointment</h4>
+                <table class="table table-bordered">
+                  <tbody>
+                    <tr>
+                      <th style="width: 40%">Original Date</th>
+                      <td><%= new Date(appointment.previousAppointment.date).toLocaleDateString() %></td>
+                    </tr>
+                    <tr>
+                      <th>Original Time</th>
+                      <td><%= appointment.previousAppointment.time %></td>
+                    </tr>
+                    <tr>
+                      <th>Rescheduled On</th>
+                      <td><%= new Date(appointment.previousAppointment.rescheduledOn).toLocaleDateString() %></td>
+                    </tr>
+                    <tr>
+                      <th>Reason</th>
+                      <td><%= appointment.previousAppointment.reason || 'Not specified' %></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (appointment.status === 'completed' && appointment.diagnosis) { %>
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <h4 class="mb-3">Diagnosis & Treatment</h4>
+                <div class="card bg-light">
+                  <div class="card-body">
+                    <% if (appointment.diagnosis.condition) { %>
+                      <h5 class="mb-2">Diagnosed Condition</h5>
+                      <p><%= appointment.diagnosis.condition %></p>
+                    <% } %>
+                    
+                    <% if (appointment.diagnosis.notes) { %>
+                      <h5 class="mb-2">Doctor's Notes</h5>
+                      <p><%= appointment.diagnosis.notes %></p>
+                    <% } %>
+                    
+                    <% if (appointment.diagnosis.prescription && appointment.diagnosis.prescription.length > 0) { %>
+                      <h5 class="mb-2">Prescribed Medications</h5>
+                      <ul class="mb-0">
+                        <% appointment.diagnosis.prescription.forEach(med => { %>
+                          <li><strong><%= med.name %></strong> - <%= med.dosage %> <%= med.instructions %></li>
+                        <% }); %>
+                      </ul>
+                    <% } %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (appointment.followUp) { %>
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <h4 class="mb-3">Follow-up Appointment</h4>
+                <div class="card border-primary">
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-6">
+                        <p><strong>Date:</strong> <%= new Date(appointment.followUp.date).toLocaleDateString() %></p>
+                        <p><strong>Time:</strong> <%= appointment.followUp.time %></p>
+                      </div>
+                      <div class="col-md-6">
+                        <p><strong>Doctor:</strong> <%= appointment.followUp.doctor || appointment.doctor %></p>
+                        <p><strong>Department:</strong> <%= appointment.followUp.department || appointment.department %></p>
+                      </div>
+                      <div class="col-md-12">
+                        <p class="mb-0"><strong>Purpose:</strong> <%= appointment.followUp.purpose || 'Follow-up check' %></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (appointment.cancelReason) { %>
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <h4 class="mb-3">Cancellation Details</h4>
+                <div class="card bg-light">
+                  <div class="card-body">
+                    <p><strong>Reason:</strong> <%= appointment.cancelReason %></p>
+                    <% if (appointment.cancelledAt) { %>
+                      <p class="mb-0"><strong>Cancelled On:</strong> <%= new Date(appointment.cancelledAt).toLocaleDateString() %> at <%= new Date(appointment.cancelledAt).toLocaleTimeString() %></p>
+                    <% } %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+          <div class="row mt-4">
+            <div class="col-md-12">
+              <div class="d-flex justify-content-between">
+                <a href="/tracking" class="btn btn-outline-secondary">
+                  <i class="fas fa-arrow-left me-2"></i>Back to Tracking
+                </a>
+                <div>
+                  <% if (appointment.status === 'scheduled') { %>
+                    <a href="/hospitals/appointment/<%= appointment._id %>/reschedule" class="btn btn-warning me-2">
+                      <i class="fas fa-calendar-alt me-2"></i>Reschedule
+                    </a>
+                    <a href="/hospitals/appointment/<%= appointment._id %>/cancel" class="btn btn-danger me-2">
+                      <i class="fas fa-times me-2"></i> <%= t('actions.cancel') %> </a>
+                  <% } %>
+                  <% if (user) { %>
+                    <a href="/tracking/dashboard" class="btn btn-primary">
+                      <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                    </a>
+                  <% } else { %>
+                    <a href="/auth/login" class="btn btn-primary">
+                      <i class="fas fa-sign-in-alt me-2"></i>Login for More Options
+                    </a>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-info-circle me-2"></i>Important Information</h3>
+        </div>
+        <div class="card-body p-4">
+          <div class="row">
+            <div class="col-md-4 mb-3 mb-md-0">
+              <h5><i class="fas fa-clock text-primary me-2"></i>Arrival Time</h5>
+              <p class="mb-0">Please arrive 15 minutes before your scheduled appointment time for registration formalities.</p>
+            </div>
+            <div class="col-md-4 mb-3 mb-md-0">
+              <h5><i class="fas fa-id-card text-primary me-2"></i>Documents</h5>
+              <p class="mb-0">Bring your ID proof, previous medical records, and prescription (if any).</p>
+            </div>
+            <div class="col-md-4">
+              <h5><i class="fas fa-phone text-primary me-2"></i>Need Help?</h5>
+              <p class="mb-0">Contact hospital helpdesk at <a href="tel:+911234567890">123-456-7890</a> for any queries.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

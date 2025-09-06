@@ -1,0 +1,184 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white py-3">
+          <h2 class="mb-0"><i class="fas fa-building me-2"></i><%= station.name %></h2>
+        </div>
+        <div class="card-body p-4">
+          <% if (locals.error) { %>
+            <div class="alert alert-danger" role="alert">
+                <%= error %>
+            </div>
+          <% } %>
+          
+          <% if (locals.success) { %>
+            <div class="alert alert-success" role="alert">
+                <%= success %>
+            </div>
+          <% } %>
+          
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="card mb-4">
+                <div class="card-header bg-light">
+                  <h4 class="mb-0"><i class="fas fa-info-circle me-2"></i>Station Information</h4>
+                </div>
+                <div class="card-body">
+                  <p class="card-text">
+                    <i class="fas fa-map-marker-alt text-primary me-2"></i><strong>Address:</strong><br>
+                    <%= station.address %>
+                  </p>
+                  <p class="card-text">
+                    <i class="fas fa-phone-alt text-primary me-2"></i><strong>Phone:</strong><br>
+                    <%= station.phone %>
+                  </p>
+                  <% if (station.email) { %>
+                    <p class="card-text">
+                      <i class="fas fa-envelope text-primary me-2"></i><strong>Email:</strong><br>
+                      <%= station.email %>
+                    </p>
+                  <% } %>
+                  <p class="card-text">
+                    <i class="fas fa-map text-primary me-2"></i><strong>Jurisdiction:</strong><br>
+                    <%= station.jurisdiction %>
+                  </p>
+                  <% if (station.officerInCharge) { %>
+                    <p class="card-text">
+                      <i class="fas fa-user-shield text-primary me-2"></i><strong>Officer In Charge:</strong><br>
+                      <%= station.officerInCharge %>
+                    </p>
+                  <% } %>
+                  <% if (station.operatingHours) { %>
+                    <p class="card-text">
+                      <i class="fas fa-clock text-primary me-2"></i><strong>Operating Hours:</strong><br>
+                      <%= station.operatingHours %>
+                    </p>
+                  <% } else { %>
+                    <p class="card-text">
+                      <i class="fas fa-clock text-primary me-2"></i><strong>Operating Hours:</strong><br>
+                      24 hours, 7 days a week
+                    </p>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-6">
+              <div class="card mb-4">
+                <div class="card-header bg-light">
+                  <h4 class="mb-0"><i class="fas fa-list me-2"></i>Services Offered</h4>
+                </div>
+                <div class="card-body">
+                  <% if (station.services && station.services.length > 0) { %>
+                    <ul class="list-group list-group-flush">
+                      <% station.services.forEach(service => { %>
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i><%= service %></li>
+                      <% }); %>
+                    </ul>
+                  <% } else { %>
+                    <ul class="list-group list-group-flush">
+                      <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>FIR Registration</li>
+                      <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Police Verification</li>
+                      <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Lost Property Reports</li>
+                      <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>General Complaints</li>
+                      <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Emergency Response</li>
+                    </ul>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="row mt-4">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header bg-light">
+                  <h4 class="mb-0"><i class="fas fa-map-marked-alt me-2"></i>Location</h4>
+                </div>
+                <div class="card-body">
+                  <% if (station.location && (station.location.lat || station.location.lng)) { %>
+                    <div id="stationMap" style="height: 400px;" 
+                         data-lat="<%= station.location.lat %>" 
+                         data-lng="<%= station.location.lng %>" 
+                         data-name="<%= station.name %>"></div>
+                    <script>
+                      document.addEventListener('DOMContentLoaded', function() {
+                        const mapDiv = document.getElementById('stationMap');
+                        const lat = parseFloat(mapDiv.dataset.lat);
+                        const lng = parseFloat(mapDiv.dataset.lng);
+                        const name = mapDiv.dataset.name;
+                        
+                        if (lat && lng) {
+                          const map = L.map('stationMap').setView([lat, lng], 15);
+                          
+                          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                          }).addTo(map);
+                          
+                          L.marker([lat, lng]).addTo(map)
+                            .bindPopup(name)
+                            .openPopup();
+                        } else {
+                          mapDiv.innerHTML = '<div class="alert alert-info">Map location not available</div>';
+                          mapDiv.style.height = 'auto';
+                        }
+                      });
+                    </script>
+                  <% } else { %>
+                    <div class="alert alert-info">
+                      <i class="fas fa-info-circle me-2"></i> Map location not available for this station.
+                    </div>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="row mt-4">
+            <div class="col-md-12">
+              <div class="card">
+                <div class="card-header bg-light">
+                  <h4 class="mb-0"><i class="fas fa-file-alt me-2"></i>File an FIR</h4>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <h5><i class="fas fa-user me-2"></i>In Person</h5>
+                      <p>Visit this police station with the following documents:</p>
+                      <ul>
+                        <li>Valid ID proof (Aadhaar, PAN, Voter ID)</li>
+                        <li>Detailed written statement of the incident</li>
+                        <li>Any evidence related to the case</li>
+                        <li>Contact information of witnesses (if any)</li>
+                      </ul>
+                    </div>
+                    <div class="col-md-6">
+                      <h5><i class="fas fa-laptop me-2"></i>Online</h5>
+                      <p>You can file an FIR online through our portal:</p>
+                      <a href="/police/file-fir" class="btn btn-primary">
+                        <i class="fas fa-file-signature me-1"></i> File an FIR
+                      </a>
+                      <p class="mt-2 small">Online FIRs are reviewed by the station before being formally registered.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="alert alert-primary mt-4">
+            <h5><i class="fas fa-exclamation-circle me-2"></i>Emergency Contacts</h5>
+            <p class="mb-0">Police Control Room: <strong>100</strong> | Women Helpline: <strong>1090</strong> | Ambulance: <strong>108</strong> | Citizen Helpline: <strong>1800-180-1551</strong></p>
+          </div>
+          
+          <div class="text-center mt-4">
+            <a href="/police/stations" class="btn btn-secondary">
+              <i class="fas fa-arrow-left me-1"></i> Back to All Stations
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

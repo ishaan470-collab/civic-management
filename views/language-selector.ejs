@@ -1,0 +1,22 @@
+<!-- Simple Language Selector Component -->
+<div class="dropdown">
+  <button class="btn btn-outline-light dropdown-toggle" type="button" id="simpleLangDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+    <i class="fas fa-language"></i> 
+    <% if (typeof lang !== 'undefined') { %>
+      <% if (lang === 'hi') { %>
+        हिंदी
+      <% } else if (lang === 'bn') { %>
+        বাংলা
+      <% } else { %>
+        English
+      <% } %>
+    <% } else { %>
+      English
+    <% } %>
+  </button>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="?lang=en"><i class="fas fa-check <%= lang === 'en' ? 'visible' : 'invisible' %>"></i> English</a></li>
+    <li><a class="dropdown-item" href="?lang=hi"><i class="fas fa-check <%= lang === 'hi' ? 'visible' : 'invisible' %>"></i> हिंदी (Hindi)</a></li>
+    <li><a class="dropdown-item" href="?lang=bn"><i class="fas fa-check <%= lang === 'bn' ? 'visible' : 'invisible' %>"></i> বাংলা (Bengali)</a></li>
+  </ul>
+</div> 

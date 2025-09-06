@@ -1,0 +1,253 @@
+<div class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0"><i class="fas fa-clipboard-list me-2"></i> <%= t('common.myComplaints') %> </h1>
+    <a href="/complaints/new" class="btn btn-primary">
+      <i class="fas fa-plus me-1"></i> File New Complaint
+    </a>
+  </div>
+
+  <% if(success_msg != ''){ %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <%= success_msg %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <% if(error_msg != ''){ %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <%= error_msg %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <!-- Filters -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-light">
+      <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filter Complaints</h5>
+    </div>
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label for="statusFilter" class="form-label">Status</label>
+          <select id="statusFilter" class="form-select">
+            <option value="">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="categoryFilter" class="form-label">Category</label>
+          <select id="categoryFilter" class="form-select">
+            <option value="">All Categories</option>
+            <option value="Water Supply">Water Supply</option>
+            <option value="Sewage">Sewage</option>
+            <option value="Road Maintenance">Road Maintenance</option>
+            <option value="Electricity">Electricity</option>
+            <option value="Garbage Collection">Garbage Collection</option>
+            <option value="Public Transport">Public Transport</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="dateFilter" class="form-label">Date Range</label>
+          <div class="d-flex">
+            <input type="date" id="startDate" class="form-control me-2">
+            <input type="date" id="endDate" class="form-control">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complaints List -->
+  <% if(typeof complaints !== 'undefined' && complaints.length > 0) { %>
+    <div class="row" id="complaintsList">
+      <% complaints.forEach(complaint => { %>
+        <div class="col-md-6 mb-4 complaint-item" 
+             data-status="<%= complaint.status %>" 
+             data-category="<%= complaint.category %>"
+             data-date="<%= complaint.createdAt.toISOString() %>">
+          <div class="card h-100 shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="mb-0"><%= complaint.title %></h5>
+              <span class="badge status-<%= complaint.status.toLowerCase().replace(' ', '-') %>">
+                <%= complaint.status %>
+              </span>
+            </div>
+            <div class="card-body">
+              <p class="card-text"><strong>Category:</strong> <%= complaint.category %></p>
+              <p class="card-text"><strong>Location:</strong> <%= complaint.location.address %>, Ward <%= complaint.location.ward %></p>
+              <p class="card-text"><strong>Filed on:</strong> <%= complaint.createdAt.toLocaleDateString() %></p>
+              <p class="card-text text-truncate"><%= complaint.description %></p>
+            </div>
+            <div class="card-footer bg-white">
+              <div class="btn-group w-100">
+                <a href="/complaints/view/<%= complaint._id %>" class="btn btn-outline-primary">
+                  <i class="fas fa-eye me-1"></i> <%= t('common.viewDetails') %> </a>
+                <% if(complaint.status === 'Pending') { %>
+                  <a href="/complaints/edit/<%= complaint._id %>" class="btn btn-outline-secondary">
+                    <i class="fas fa-edit me-1"></i> Edit
+                  </a>
+                <% } %>
+                <% if(complaint.status === 'Resolved') { %>
+                  <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#feedbackModal" data-complaint-id="<%= complaint._id %>">
+                    <i class="fas fa-star me-1"></i> Give Feedback
+                  </button>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="alert alert-info">
+      <i class="fas fa-info-circle me-2"></i>You have not filed any complaints yet. <a href="/complaints/new" class="alert-link">File your first complaint</a>.
+    </div>
+  <% } %>
+</div>
+
+<!-- Feedback Modal -->
+<div class="modal fade" id="feedbackModal" tabindex="-1" aria-labelledby="feedbackModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="feedbackModalLabel">Rate Resolution</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="feedbackForm" action="/complaints/feedback" method="POST">
+          <input type="hidden" id="complaintId" name="complaintId">
+          
+          <div class="mb-3 text-center">
+            <label class="form-label">How satisfied are you with the resolution?</label>
+            <div class="rating">
+              <input type="radio" id="star5" name="rating" value="5" /><label for="star5"></label>
+              <input type="radio" id="star4" name="rating" value="4" /><label for="star4"></label>
+              <input type="radio" id="star3" name="rating" value="3" /><label for="star3"></label>
+              <input type="radio" id="star2" name="rating" value="2" /><label for="star2"></label>
+              <input type="radio" id="star1" name="rating" value="1" /><label for="star1"></label>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="feedbackComment" class="form-label">Additional Comments</label>
+            <textarea class="form-control" id="feedbackComment" name="comment" rows="3" placeholder="Please share your experience..."></textarea>
+          </div>
+          
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .status-pending {
+    background-color: #ffc107;
+    color: #212529;
+  }
+  
+  .status-in-progress {
+    background-color: #0dcaf0;
+    color: #212529;
+  }
+  
+  .status-resolved {
+    background-color: #198754;
+    color: white;
+  }
+  
+  .status-rejected {
+    background-color: #dc3545;
+    color: white;
+  }
+  
+  /* Star Rating */
+  .rating {
+    direction: rtl;
+    unicode-bidi: bidi-override;
+    color: #ddd;
+    font-size: 30px;
+  }
+  
+  .rating input {
+    display: none;
+  }
+  
+  .rating label {
+    display: inline-block;
+    padding: 0 5px;
+    cursor: pointer;
+  }
+  
+  .rating label:before {
+    content: "\2605";
+  }
+  
+  .rating input:checked ~ label,
+  .rating label:hover,
+  .rating label:hover ~ label {
+    color: #ffc107;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Handle filters
+    const statusFilter = document.getElementById('statusFilter');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const startDate = document.getElementById('startDate');
+    const endDate = document.getElementById('endDate');
+    
+    function applyFilters() {
+      const status = statusFilter.value;
+      const category = categoryFilter.value;
+      const start = startDate.value ? new Date(startDate.value) : null;
+      const end = endDate.value ? new Date(endDate.value) : null;
+      
+      document.querySelectorAll('.complaint-item').forEach(item => {
+        let show = true;
+        
+        // Status filter
+        if (status && item.dataset.status !== status) {
+          show = false;
+        }
+        
+        // Category filter
+        if (category && item.dataset.category !== category) {
+          show = false;
+        }
+        
+        // Date filter
+        if (start || end) {
+          const itemDate = new Date(item.dataset.date);
+          if (start && itemDate < start) show = false;
+          if (end && itemDate > end) show = false;
+        }
+        
+        item.style.display = show ? 'block' : 'none';
+      });
+    }
+    
+    statusFilter.addEventListener('change', applyFilters);
+    categoryFilter.addEventListener('change', applyFilters);
+    startDate.addEventListener('change', applyFilters);
+    endDate.addEventListener('change', applyFilters);
+    
+    // Handle feedback modal
+    const feedbackModal = document.getElementById('feedbackModal');
+    if (feedbackModal) {
+      feedbackModal.addEventListener('show.bs.modal', function(event) {
+        const button = event.relatedTarget;
+        const complaintId = button.getAttribute('data-complaint-id');
+        document.getElementById('complaintId').value = complaintId;
+      });
+    }
+  });
+</script>
+

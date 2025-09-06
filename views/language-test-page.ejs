@@ -1,0 +1,61 @@
+<!-- Language Test Page -->
+<div class="container">
+  <div class="row mt-5">
+    <div class="col-md-8 offset-md-2">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h2 class="m-0">Language Test Page</h2>
+        </div>
+        <div class="card-body">
+          <div class="alert alert-info">
+            <p class="mb-0">Current Language: <strong><%= lang %></strong></p>
+          </div>
+          
+          <div class="mb-4">
+            <h4>Select Language:</h4>
+            <div class="d-flex justify-content-center">
+              <%- include('./language-selector', { lang: lang }) %>
+            </div>
+            <div class="small text-muted text-center mt-2">Try clicking a language option</div>
+          </div>
+          
+          <div class="row mt-4">
+            <div class="col-md-4">
+              <div class="card mb-3">
+                <div class="card-body text-center">
+                  <h5>English</h5>
+                  <p>Hello, welcome to our portal.</p>
+                  <a href="?lang=en" class="btn btn-sm btn-outline-primary">English</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card mb-3">
+                <div class="card-body text-center">
+                  <h5>हिंदी</h5>
+                  <p>नमस्ते, हमारे पोर्टल में आपका स्वागत है।</p>
+                  <a href="?lang=hi" class="btn btn-sm btn-outline-danger">हिंदी</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card mb-3">
+                <div class="card-body text-center">
+                  <h5>বাংলা</h5>
+                  <p>হ্যালো, আমাদের পোর্টালে আপনাকে স্বাগতম।</p>
+                  <a href="?lang=bn" class="btn btn-sm btn-outline-success">বাংলা</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="alert alert-success mt-4">
+            <p class="mb-1"><strong>Debug Information:</strong></p>
+            <p class="mb-0">URL Parameter: <%= req.query.lang || 'Not set' %></p>
+            <p class="mb-0">Resolved Language: <%= lang %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

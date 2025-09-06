@@ -1,0 +1,462 @@
+<div class="container-fluid py-4">
+  <div class="row">
+    <div class="col-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/"> <%= t('navbar.home') %> </a></li>
+          <li class="breadcrumb-item"><a href="/emergency"> <%= t('navbar.emergency') %> </a></li>
+          <li class="breadcrumb-item active" aria-current="page">Emergency Map</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+  
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <h2 class="mb-3"><i class="fas fa-map-marked-alt text-danger me-2"></i>Emergency Services Map</h2>
+      <p class="text-muted">Find emergency services near you in Kanpur. The map shows hospitals, police stations, fire stations, and other emergency services.</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+      <a href="/emergency" class="btn btn-outline-secondary me-2">
+        <i class="fas fa-list me-2"></i>All Services
+      </a>
+      <a href="/emergency/search" class="btn btn-primary">
+        <i class="fas fa-search me-2"></i>Search Services
+      </a>
+    </div>
+  </div>
+  
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-sm btn-outline-primary toggle-layer" data-layer="all">All</button>
+                <button class="btn btn-sm btn-outline-danger toggle-layer" data-layer="hospital">Hospitals</button>
+                <button class="btn btn-sm btn-outline-success toggle-layer" data-layer="police">Police Stations</button>
+                <button class="btn btn-sm btn-outline-warning toggle-layer" data-layer="fire">Fire Stations</button>
+                <button class="btn btn-sm btn-outline-info toggle-layer" data-layer="ambulance">Ambulance Services</button>
+                <button class="btn btn-sm btn-outline-dark toggle-layer" data-layer="other">Other Services</button>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="input-group">
+                <input type="text" class="form-control" id="mapSearchInput" placeholder="Search emergency services...">
+                <button class="btn btn-primary" id="mapSearchBtn">
+                  <i class="fas fa-search"></i>
+                </button>
+              </div>
+              <small class="text-muted">Enter a location or service name to search</small>
+            </div>
+          </div>
+          <div id="emergencyMap" style="height: 600px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light">
+          <h5 class="mb-0">Emergency Services Directory</h5>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Service Name</th>
+                  <th>Type</th>
+                  <th>Address</th>
+                  <th> <%= t('navbar.contact') %> </th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="emergencyServicesTable">
+                <!-- Table will be populated via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize the map
+    var emergencyMap = L.map('emergencyMap').setView([26.4499, 80.3319], 12);
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(emergencyMap);
+    
+    // Create layer groups
+    var hospitalLayer = L.layerGroup().addTo(emergencyMap);
+    var policeLayer = L.layerGroup().addTo(emergencyMap);
+    var fireLayer = L.layerGroup().addTo(emergencyMap);
+    var ambulanceLayer = L.layerGroup().addTo(emergencyMap);
+    var otherLayer = L.layerGroup().addTo(emergencyMap);
+    
+    // Sample emergency services data - in a real app, this would come from the server
+    var emergencyServices = [
+      {
+        name: "GSVM Medical College Hospital",
+        type: "hospital",
+        lat: 26.4699,
+        lng: 80.3519,
+        address: "GSVM Medical College, Kanpur",
+        contact: "0512-2535483",
+        icon: "hospital"
+      },
+      {
+        name: "Lala Lajpat Rai Hospital",
+        type: "hospital",
+        lat: 26.4768,
+        lng: 80.3312,
+        address: "Lala Lajpat Rai Road, Kanpur",
+        contact: "0512-2556752",
+        icon: "hospital"
+      },
+      {
+        name: "Kanpur District Hospital",
+        type: "hospital",
+        lat: 26.4299,
+        lng: 80.3019,
+        address: "Kidwai Nagar, Kanpur",
+        contact: "0512-2224100",
+        icon: "hospital"
+      },
+      {
+        name: "Kanpur Central Police Station",
+        type: "police",
+        lat: 26.4599,
+        lng: 80.3219,
+        address: "Mall Road, Kanpur",
+        contact: "0512-2306600",
+        icon: "shield-alt"
+      },
+      {
+        name: "Civil Lines Police Station",
+        type: "police",
+        lat: 26.4684,
+        lng: 80.3529,
+        address: "Civil Lines, Kanpur",
+        contact: "0512-2306700",
+        icon: "shield-alt"
+      },
+      {
+        name: "Swaroop Nagar Police Station",
+        type: "police",
+        lat: 26.4842,
+        lng: 80.3106,
+        address: "Swaroop Nagar, Kanpur",
+        contact: "0512-2306800",
+        icon: "shield-alt"
+      },
+      {
+        name: "Fire Station - Central",
+        type: "fire",
+        lat: 26.4799,
+        lng: 80.3119,
+        address: "Phool Bagh, Kanpur",
+        contact: "0512-101",
+        icon: "fire"
+      },
+      {
+        name: "Fire Station - South",
+        type: "fire",
+        lat: 26.4486,
+        lng: 80.3297,
+        address: "Kidwai Nagar, Kanpur",
+        contact: "0512-101",
+        icon: "fire"
+      },
+      {
+        name: "108 Ambulance Service - North",
+        type: "ambulance",
+        lat: 26.4725,
+        lng: 80.3380,
+        address: "Civil Lines, Kanpur",
+        contact: "108",
+        icon: "ambulance"
+      },
+      {
+        name: "108 Ambulance Service - South",
+        type: "ambulance",
+        lat: 26.4385,
+        lng: 80.3185,
+        address: "Kidwai Nagar, Kanpur",
+        contact: "108",
+        icon: "ambulance"
+      },
+      {
+        name: "Disaster Management Center",
+        type: "other",
+        lat: 26.4720,
+        lng: 80.3493,
+        address: "Civil Lines, Kanpur",
+        contact: "0512-1070",
+        icon: "exclamation-triangle"
+      },
+      {
+        name: "Blood Bank - Central",
+        type: "other",
+        lat: 26.4594,
+        lng: 80.3185,
+        address: "Mall Road, Kanpur",
+        contact: "0512-2534156",
+        icon: "tint"
+      }
+    ];
+    
+    // Function to get appropriate icon for each service type
+    function getServiceIcon(type, iconName) {
+      var color;
+      
+      switch(type) {
+        case 'hospital':
+          color = '#dc3545'; // red
+          break;
+        case 'police':
+          color = '#198754'; // green
+          break;
+        case 'fire':
+          color = '#ffc107'; // yellow
+          break;
+        case 'ambulance':
+          color = '#0dcaf0'; // cyan
+          break;
+        default:
+          color = '#6c757d'; // gray
+      }
+      
+      return L.divIcon({
+        className: 'emergency-marker',
+        html: `<i class="fas fa-${iconName}" style="color: ${color};"></i>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+      });
+    }
+    
+    // Add markers to map
+    emergencyServices.forEach(function(service) {
+      var icon = getServiceIcon(service.type, service.icon);
+      var marker = L.marker([service.lat, service.lng], {icon: icon})
+        .bindPopup(`
+          <strong>${service.name}</strong><br>
+          <span class="badge bg-secondary">${service.type}</span><br>
+          <i class="fas fa-map-marker-alt me-1"></i> ${service.address}<br>
+          <i class="fas fa-phone me-1"></i> <a href="tel:${service.contact}">${service.contact}</a><br>
+          <a href="https://www.google.com/maps?q=${service.lat},${service.lng}" target="_blank" class="btn btn-sm btn-outline-primary mt-2">Directions</a>
+        `);
+        
+      // Add to appropriate layer
+      switch(service.type) {
+        case 'hospital':
+          marker.addTo(hospitalLayer);
+          break;
+        case 'police':
+          marker.addTo(policeLayer);
+          break;
+        case 'fire':
+          marker.addTo(fireLayer);
+          break;
+        case 'ambulance':
+          marker.addTo(ambulanceLayer);
+          break;
+        default:
+          marker.addTo(otherLayer);
+      }
+    });
+    
+    // Handle layer toggling
+    document.querySelectorAll('.toggle-layer').forEach(function(button) {
+      button.addEventListener('click', function() {
+        var layerName = this.getAttribute('data-layer');
+        
+        // Remove all active classes
+        document.querySelectorAll('.toggle-layer').forEach(function(btn) {
+          btn.classList.remove('btn-primary', 'btn-danger', 'btn-success', 'btn-warning', 'btn-info', 'btn-dark');
+          btn.classList.add('btn-outline-primary', 'btn-outline-danger', 'btn-outline-success', 'btn-outline-warning', 'btn-outline-info', 'btn-outline-dark');
+        });
+        
+        // Add active class to clicked button
+        if (layerName === 'hospital') {
+          this.classList.remove('btn-outline-danger');
+          this.classList.add('btn-danger');
+        } else if (layerName === 'police') {
+          this.classList.remove('btn-outline-success');
+          this.classList.add('btn-success');
+        } else if (layerName === 'fire') {
+          this.classList.remove('btn-outline-warning');
+          this.classList.add('btn-warning');
+        } else if (layerName === 'ambulance') {
+          this.classList.remove('btn-outline-info');
+          this.classList.add('btn-info');
+        } else if (layerName === 'other') {
+          this.classList.remove('btn-outline-dark');
+          this.classList.add('btn-dark');
+        } else {
+          this.classList.remove('btn-outline-primary');
+          this.classList.add('btn-primary');
+        }
+        
+        // Show/hide layers
+        if (layerName === 'all') {
+          emergencyMap.addLayer(hospitalLayer);
+          emergencyMap.addLayer(policeLayer);
+          emergencyMap.addLayer(fireLayer);
+          emergencyMap.addLayer(ambulanceLayer);
+          emergencyMap.addLayer(otherLayer);
+        } else {
+          emergencyMap.removeLayer(hospitalLayer);
+          emergencyMap.removeLayer(policeLayer);
+          emergencyMap.removeLayer(fireLayer);
+          emergencyMap.removeLayer(ambulanceLayer);
+          emergencyMap.removeLayer(otherLayer);
+          
+          if (layerName === 'hospital') emergencyMap.addLayer(hospitalLayer);
+          if (layerName === 'police') emergencyMap.addLayer(policeLayer);
+          if (layerName === 'fire') emergencyMap.addLayer(fireLayer);
+          if (layerName === 'ambulance') emergencyMap.addLayer(ambulanceLayer);
+          if (layerName === 'other') emergencyMap.addLayer(otherLayer);
+        }
+      });
+    });
+    
+    // Populate services table
+    var tableBody = document.getElementById('emergencyServicesTable');
+    emergencyServices.forEach(function(service) {
+      var row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${service.name}</td>
+        <td><span class="badge bg-${service.type === 'hospital' ? 'danger' : 
+                   service.type === 'police' ? 'success' : 
+                   service.type === 'fire' ? 'warning' : 
+                   service.type === 'ambulance' ? 'info' : 'secondary'}">${service.type}</span></td>
+        <td>${service.address}</td>
+        <td><a href="tel:${service.contact}">${service.contact}</a></td>
+        <td>
+          <button class="btn btn-sm btn-primary locate-on-map" data-lat="${service.lat}" data-lng="${service.lng}">
+            <i class="fas fa-map-marker-alt"></i>
+          </button>
+          <a href="https://www.google.com/maps?q=${service.lat},${service.lng}" target="_blank" class="btn btn-sm btn-outline-secondary">
+            <i class="fas fa-directions"></i>
+          </a>
+        </td>
+      `;
+      tableBody.appendChild(row);
+    });
+    
+    // Handle locate on map buttons
+    document.querySelectorAll('.locate-on-map').forEach(function(button) {
+      button.addEventListener('click', function() {
+        var lat = parseFloat(this.getAttribute('data-lat'));
+        var lng = parseFloat(this.getAttribute('data-lng'));
+        emergencyMap.setView([lat, lng], 16);
+        
+        // Find and open the popup for this location
+        emergencyMap.eachLayer(function(layer) {
+          if (layer.getLatLng && 
+              Math.abs(layer.getLatLng().lat - lat) < 0.0001 && 
+              Math.abs(layer.getLatLng().lng - lng) < 0.0001) {
+            layer.openPopup();
+          }
+        });
+      });
+    });
+    
+    // Map search functionality
+    document.getElementById('mapSearchBtn').addEventListener('click', function() {
+      var searchInput = document.getElementById('mapSearchInput').value.toLowerCase().trim();
+      
+      if (searchInput) {
+        var found = false;
+        var matchedServices = emergencyServices.filter(function(service) {
+          return service.name.toLowerCase().includes(searchInput) || 
+                 service.address.toLowerCase().includes(searchInput) || 
+                 service.type.toLowerCase().includes(searchInput);
+        });
+        
+        if (matchedServices.length > 0) {
+          // Create a bounds object to fit all found locations
+          var bounds = L.latLngBounds();
+          
+          matchedServices.forEach(function(service) {
+            bounds.extend([service.lat, service.lng]);
+            
+            // Flash the marker by temporarily changing its size
+            emergencyMap.eachLayer(function(layer) {
+              if (layer.getLatLng && 
+                  Math.abs(layer.getLatLng().lat - service.lat) < 0.0001 && 
+                  Math.abs(layer.getLatLng().lng - service.lng) < 0.0001) {
+                layer.openPopup();
+                
+                // Highlight the marker
+                var icon = layer.getIcon();
+                var originalHtml = icon.options.html;
+                var enlargedHtml = originalHtml.replace('fa-', 'fa-2x fa-');
+                
+                layer.setIcon(L.divIcon({
+                  ...icon.options,
+                  html: enlargedHtml,
+                  iconSize: [32, 32],
+                  iconAnchor: [16, 16]
+                }));
+                
+                // Reset after 1.5 seconds
+                setTimeout(function() {
+                  layer.setIcon(L.divIcon({
+                    ...icon.options,
+                    html: originalHtml,
+                    iconSize: [24, 24],
+                    iconAnchor: [12, 12]
+                  }));
+                }, 1500);
+              }
+            });
+          });
+          
+          // Zoom to fit all found locations
+          emergencyMap.fitBounds(bounds.pad(0.1));
+          found = true;
+        }
+        
+        if (!found) {
+          alert('No emergency services found matching "' + searchInput + '".');
+        }
+      }
+    });
+    
+    // Handle Enter key in search input
+    document.getElementById('mapSearchInput').addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') {
+        document.getElementById('mapSearchBtn').click();
+      }
+    });
+  });
+</script>
+
+<style>
+  .emergency-marker i {
+    font-size: 24px;
+    filter: drop-shadow(0px 0px 3px rgba(0,0,0,0.5));
+  }
+  
+  /* Improve map controls visibility */
+  .leaflet-control-zoom {
+    box-shadow: 0 0 10px rgba(0,0,0,0.2) !important;
+  }
+  
+  /* Custom marker popup style */
+  .leaflet-popup-content-wrapper {
+    border-radius: 8px;
+    padding: 5px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  }
+</style> 

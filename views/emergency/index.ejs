@@ -1,0 +1,250 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center py-3">
+          <h2 class="mb-0"><i class="fas fa-ambulance me-2"></i> <%= t('navbar.emergency') %> </h2>
+          <div>
+            <a href="/emergency/map" class="btn btn-light">
+              <i class="fas fa-map-marked-alt me-2"></i>View Map
+            </a>
+          </div>
+        </div>
+        <div class="card-body p-4">
+          <div class="alert alert-danger">
+            <h4 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>In case of emergency:</h4>
+            <p class="mb-0">
+              For immediate police assistance, dial <strong>100</strong><br>
+              For fire emergency, dial <strong>101</strong><br>
+              For ambulance, dial <strong>108</strong>
+            </p>
+          </div>
+          
+          <p class="lead">
+            Find emergency services in Kanpur including hospitals, police stations, fire stations, and other essential services.
+          </p>
+          
+          <!-- Search section -->
+          <div class="row mb-4">
+            <div class="col-md-12">
+              <div class="card bg-light">
+                <div class="card-body p-3">
+                  <h5 class="mb-3"><i class="fas fa-search me-2"></i>Find Emergency Services</h5>
+                  <form action="/emergency/search" method="GET" class="row g-3">
+                    <div class="col-md-5">
+                      <label for="query" class="form-label">Name or Location</label>
+                      <input type="text" class="form-control" id="query" name="query" placeholder="Enter name or location">
+                    </div>
+                    <div class="col-md-5">
+                      <label for="category" class="form-label">Category</label>
+                      <select name="category" id="category" class="form-select">
+                        <option value="All">All Categories</option>
+                        <option value="Hospital">Hospitals</option>
+                        <option value="Police">Police Stations</option>
+                        <option value="Fire">Fire Stations</option>
+                        <option value="Ambulance">Ambulance Services</option>
+                        <option value="Blood Bank">Blood Banks</option>
+                        <option value="Disaster Management">Disaster Management</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                      <button type="submit" class="btn btn-danger w-100">
+                        <i class="fas fa-search me-2"></i> <%= t('actions.search') %> </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Emergency contacts by category -->
+          <% if (typeof contactsByCategory !== 'undefined') { %>
+            <% Object.keys(contactsByCategory).forEach(function(category) { %>
+              <div class="mb-4">
+                <h4 class="mb-3"><%= category %></h4>
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                  <% contactsByCategory[category].forEach(function(contact) { %>
+                    <div class="col">
+                      <div class="card h-100 shadow-sm">
+                        <div class="card-header bg-light py-3">
+                          <h5 class="card-title mb-0"><%= contact.name %></h5>
+                        </div>
+                        <div class="card-body">
+                          <p class="mb-2">
+                            <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                            <%= contact.address %>
+                          </p>
+                          <p class="mb-2">
+                            <i class="fas fa-phone text-primary me-2"></i>
+                            <%= contact.phone %>
+                          </p>
+                          <% if (contact.alternatePhone) { %>
+                            <p class="mb-2">
+                              <i class="fas fa-phone-alt text-primary me-2"></i>
+                              <%= contact.alternatePhone %>
+                            </p>
+                          <% } %>
+                          <p class="mb-3">
+                            <i class="fas fa-info-circle text-success me-2"></i>
+                            <%= contact.description %>
+                          </p>
+                          <div class="d-grid gap-2">
+                            <a href="/emergency/contact/<%= contact._id %>" class="btn btn-outline-danger">
+                              <i class="fas fa-info-circle me-2"></i>More Details
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  <% }); %>
+                </div>
+              </div>
+            <% }); %>
+          <% } else { %>
+            <div class="alert alert-info">
+              <i class="fas fa-info-circle me-2"></i>No emergency contacts found.
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Emergency helplines -->
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-phone-alt me-2"></i>Emergency Helplines</h3>
+        </div>
+        <div class="card-body p-4">
+          <div class="row row-cols-1 row-cols-md-2 g-4">
+            <div class="col">
+              <div class="card h-100 border-danger">
+                <div class="card-body">
+                  <h5 class="card-title text-danger"><i class="fas fa-phone-alt me-2"></i>100</h5>
+                  <p class="card-text">Police Control Room</p>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card h-100 border-danger">
+                <div class="card-body">
+                  <h5 class="card-title text-danger"><i class="fas fa-phone-alt me-2"></i>101</h5>
+                  <p class="card-text">Fire Brigade</p>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card h-100 border-danger">
+                <div class="card-body">
+                  <h5 class="card-title text-danger"><i class="fas fa-phone-alt me-2"></i>108</h5>
+                  <p class="card-text">Ambulance Services</p>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card h-100 border-danger">
+                <div class="card-body">
+                  <h5 class="card-title text-danger"><i class="fas fa-phone-alt me-2"></i>1098</h5>
+                  <p class="card-text">Child Helpline</p>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card h-100 border-danger">
+                <div class="card-body">
+                  <h5 class="card-title text-danger"><i class="fas fa-phone-alt me-2"></i>1090</h5>
+                  <p class="card-text">Women Helpline</p>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card h-100 border-danger">
+                <div class="card-body">
+                  <h5 class="card-title text-danger"><i class="fas fa-phone-alt me-2"></i>1070</h5>
+                  <p class="card-text">Disaster Management</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 text-center">
+            <a href="/emergency/helplines" class="btn btn-outline-danger">
+              <i class="fas fa-list me-2"></i>View All Helplines
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Emergency guidelines -->
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Emergency Guidelines</h3>
+        </div>
+        <div class="card-body p-4">
+          <div class="accordion" id="emergencyGuidelines">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                  <i class="fas fa-heartbeat text-danger me-2"></i>Medical Emergency
+                </button>
+              </h2>
+              <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#emergencyGuidelines">
+                <div class="accordion-body">
+                  <ul class="mb-0">
+                    <li>Call 108 for ambulance services</li>
+                    <li>If possible, provide first aid while waiting</li>
+                    <li>Keep the victim in a comfortable position</li>
+                    <li>Gather information about any medical conditions</li>
+                    <li>Bring any medications the person is taking</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                  <i class="fas fa-fire text-danger me-2"></i>Fire Emergency
+                </button>
+              </h2>
+              <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#emergencyGuidelines">
+                <div class="accordion-body">
+                  <ul class="mb-0">
+                    <li>Call 101 for fire brigade</li>
+                    <li>Evacuate the building immediately</li>
+                    <li>Use stairs, not elevators</li>
+                    <li>Stay low to avoid smoke inhalation</li>
+                    <li>Meet at a designated assembly point</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingThree">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                  <i class="fas fa-car-crash text-danger me-2"></i>Road Accident
+                </button>
+              </h2>
+              <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#emergencyGuidelines">
+                <div class="accordion-body">
+                  <ul class="mb-0">
+                    <li>Call 100 for police and 108 for ambulance</li>
+                    <li>Secure the accident site to prevent further accidents</li>
+                    <li>Do not move seriously injured victims</li>
+                    <li>Provide first aid if you are trained</li>
+                    <li>Collect information and witness details</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 text-center">
+            <a href="/emergency/guidelines" class="btn btn-outline-danger">
+              <i class="fas fa-file-medical me-2"></i>Detailed Emergency Guidelines
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

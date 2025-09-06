@@ -1,0 +1,85 @@
+{
+  "navbar": {
+    "home": "Home",
+    "services": "Services",
+    "complaints": "Civic Complaints",
+    "police": "Police FIR",
+    "hospitals": "Hospital Appointments",
+    "emergency": "Emergency Services",
+    "municipality": "Municipality Info",
+    "track": "Track Complaints",
+    "statistics": "Statistics",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "actions": {
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "search": "Search",
+    "filter": "Filter",
+    "update": "Update",
+    "delete": "Delete",
+    "back": "Back"
+  },
+  "common": {
+    "welcome": "Welcome to Kanpur Civic Portal",
+    "description": "An AI-powered platform for efficient civic management and public services in Kanpur.",
+    "emergencyContacts": "Emergency Contacts",
+    "police": "Police: 100",
+    "fire": "Fire: 101",
+    "ambulance": "Ambulance: 108",
+    "womenHelpline": "Women Helpline: 1090",
+    "childHelpline": "Child Helpline: 1098",
+    "quickLinks": "Quick Links",
+    "myDashboard": "My Dashboard",
+    "profile": "Profile",
+    "myComplaints": "My Complaints",
+    "myAppointments": "My Appointments",
+    "viewDetails": "View Details",
+    "fileComplaint": "File a Complaint",
+    "fileNewFIR": "File New FIR",
+    "bookAppointment": "Book Appointment",
+    "trackStatus": "Track Status",
+    "newSubmission": "New Submission",
+    "viewAll": "View All",
+    "copyright": "© 2023 Kanpur Civic Management Portal. All Rights Reserved.",
+    "emergencyServices": "Emergency Services",
+    "helplines": "Helplines",
+    "contactInfo": "Contact Information"
+  },
+  "pages": {
+    "home": {
+      "title": "Welcome to Kanpur Civic Portal",
+      "subtitle": "Your one-stop solution for all civic services in Kanpur",
+      "featuredServices": "Featured Services",
+      "latestUpdates": "Latest Updates",
+      "quickAccess": "Quick Access"
+    },
+    "complaints": {
+      "title": "Civic Complaints",
+      "fileNew": "File a New Complaint",
+      "myComplaints": "My Complaints",
+      "trackComplaint": "Track Complaint",
+      "complaintTypes": "Complaint Types",
+      "guidelines": "Guidelines"
+    },
+    "police": {
+      "title": "Police Services",
+      "fileFIR": "File an FIR",
+      "trackFIR": "Track FIR Status",
+      "policeStations": "Police Stations",
+      "guidelines": "Guidelines"
+    },
+    "hospitals": {
+      "title": "Hospital Services",
+      "bookAppointment": "Book an Appointment",
+      "myAppointments": "My Appointments",
+      "hospitals": "Hospitals",
+      "departments": "Departments",
+      "doctors": "Doctors"
+    }
+  }
+} 

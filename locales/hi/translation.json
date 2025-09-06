@@ -1,0 +1,85 @@
+{
+  "navbar": {
+    "home": "होम",
+    "services": "सेवाएं",
+    "complaints": "नागरिक शिकायतें",
+    "police": "पुलिस एफआईआर",
+    "hospitals": "अस्पताल अपॉइंटमेंट",
+    "emergency": "आपातकालीन सेवाएं",
+    "municipality": "नगरपालिका जानकारी",
+    "track": "शिकायतें ट्रैक करें",
+    "statistics": "आंकड़े",
+    "about": "हमारे बारे में",
+    "contact": "संपर्क करें"
+  },
+  "actions": {
+    "login": "लॉगिन",
+    "register": "रजिस्टर करें",
+    "logout": "लॉगआउट",
+    "submit": "सबमिट करें",
+    "cancel": "रद्द करें",
+    "search": "खोजें",
+    "filter": "फ़िल्टर करें",
+    "update": "अपडेट करें",
+    "delete": "हटाएं",
+    "back": "वापस जाएं"
+  },
+  "common": {
+    "welcome": "कानपुर नागरिक पोर्टल में आपका स्वागत है",
+    "description": "कानपुर में कुशल नागरिक प्रबंधन और सार्वजनिक सेवाओं के लिए एआई-संचालित प्लेटफॉर्म।",
+    "emergencyContacts": "आपातकालीन संपर्क",
+    "police": "पुलिस: 100",
+    "fire": "अग्निशमन: 101",
+    "ambulance": "एम्बुलेंस: 108",
+    "womenHelpline": "महिला हेल्पलाइन: 1090",
+    "childHelpline": "चाइल्ड हेल्पलाइन: 1098",
+    "quickLinks": "त्वरित लिंक",
+    "myDashboard": "मेरा डैशबोर्ड",
+    "profile": "प्रोफाइल",
+    "myComplaints": "मेरी शिकायतें",
+    "myAppointments": "मेरी अपॉइंटमेंट",
+    "viewDetails": "विवरण देखें",
+    "fileComplaint": "शिकायत दर्ज करें",
+    "fileNewFIR": "नई FIR दर्ज करें",
+    "bookAppointment": "अपॉइंटमेंट बुक करें",
+    "trackStatus": "स्थिति ट्रैक करें",
+    "newSubmission": "नया सबमिशन",
+    "viewAll": "सभी देखें",
+    "copyright": "© 2023 कानपुर नागरिक प्रबंधन पोर्टल। सर्वाधिकार सुरक्षित।",
+    "emergencyServices": "आपातकालीन सेवाएं",
+    "helplines": "हेल्पलाइन",
+    "contactInfo": "संपर्क जानकारी"
+  },
+  "pages": {
+    "home": {
+      "title": "कानपुर नागरिक पोर्टल में आपका स्वागत है",
+      "subtitle": "कानपुर में सभी नागरिक सेवाओं के लिए आपका वन-स्टॉप समाधान",
+      "featuredServices": "विशेष सेवाएं",
+      "latestUpdates": "नवीनतम अपडेट",
+      "quickAccess": "त्वरित पहुंच"
+    },
+    "complaints": {
+      "title": "नागरिक शिकायतें",
+      "fileNew": "नई शिकायत दर्ज करें",
+      "myComplaints": "मेरी शिकायतें",
+      "trackComplaint": "शिकायत ट्रैक करें",
+      "complaintTypes": "शिकायत के प्रकार",
+      "guidelines": "दिशानिर्देश"
+    },
+    "police": {
+      "title": "पुलिस सेवाएं",
+      "fileFIR": "FIR दर्ज करें",
+      "trackFIR": "FIR स्थिति ट्रैक करें",
+      "policeStations": "पुलिस स्टेशन",
+      "guidelines": "दिशानिर्देश"
+    },
+    "hospitals": {
+      "title": "अस्पताल सेवाएं",
+      "bookAppointment": "अपॉइंटमेंट बुक करें",
+      "myAppointments": "मेरी अपॉइंटमेंट",
+      "hospitals": "अस्पताल",
+      "departments": "विभाग",
+      "doctors": "डॉक्टर"
+    }
+  }
+} 

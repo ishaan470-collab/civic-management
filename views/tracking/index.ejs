@@ -1,0 +1,186 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white py-3">
+          <h2 class="mb-0"><i class="fas fa-search-location me-2"></i>Track Your Applications</h2>
+        </div>
+        <div class="card-body p-4">
+          <p class="lead">
+            Use our tracking system to check the status of your complaints, FIRs, and hospital appointments.
+          </p>
+          
+          <ul class="nav nav-tabs mb-4" id="trackingTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="complaints-tab" data-bs-toggle="tab" data-bs-target="#complaints" type="button" role="tab">
+                <i class="fas fa-exclamation-circle me-2"></i> <%= t('navbar.complaints') %> </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="fir-tab" data-bs-toggle="tab" data-bs-target="#fir" type="button" role="tab">
+                <i class="fas fa-file-alt me-2"></i> <%= t('navbar.police') %> </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="appointment-tab" data-bs-toggle="tab" data-bs-target="#appointment" type="button" role="tab">
+                <i class="fas fa-calendar-check me-2"></i> <%= t('navbar.hospitals') %> </button>
+            </li>
+          </ul>
+          
+          <div class="tab-content" id="trackingTabContent">
+            <!-- Complaint tracking -->
+            <div class="tab-pane fade show active" id="complaints" role="tabpanel">
+              <div class="card border-0">
+                <div class="card-body">
+                  <h4 class="mb-3">Track Civic Complaint</h4>
+                  <form action="/tracking/complaint" method="POST">
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="complaintId" class="form-label">Complaint ID</label>
+                        <input type="text" class="form-control" id="complaintId" name="complaintId" placeholder="Enter your complaint ID" required>
+                        <div class="form-text">Enter either the full ID or the 8-character tracking ID (e.g., AB12CD34)</div>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="phoneComplaint" class="form-label">Contact Phone</label>
+                        <input type="text" class="form-control" id="phoneComplaint" name="phone" placeholder="Enter phone number used during filing" required>
+                        <div class="form-text">Phone number provided when filing the complaint</div>
+                      </div>
+                    </div>
+                    <div class="mt-3">
+                      <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search me-2"></i>Track Complaint
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+            
+            <!-- FIR tracking -->
+            <div class="tab-pane fade" id="fir" role="tabpanel">
+              <div class="card border-0">
+                <div class="card-body">
+                  <h4 class="mb-3">Track Police FIR</h4>
+                  <form action="/tracking/fir" method="POST">
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="firNumber" class="form-label">FIR Number</label>
+                        <input type="text" class="form-control" id="firNumber" name="firNumber" placeholder="Enter your FIR number" required>
+                        <div class="form-text">Enter either the FIR number or the 8-character tracking ID (e.g., AB12CD34)</div>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="phoneFir" class="form-label">Contact Phone</label>
+                        <input type="text" class="form-control" id="phoneFir" name="phone" placeholder="Enter phone number used during filing" required>
+                        <div class="form-text">Phone number provided when filing the FIR</div>
+                      </div>
+                    </div>
+                    <div class="mt-3">
+                      <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search me-2"></i>Track FIR
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Appointment tracking -->
+            <div class="tab-pane fade" id="appointment" role="tabpanel">
+              <div class="card border-0">
+                <div class="card-body">
+                  <h4 class="mb-3">Track Hospital Appointment</h4>
+                  <form action="/tracking/appointment" method="POST">
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="appointmentId" class="form-label">Appointment ID</label>
+                        <input type="text" class="form-control" id="appointmentId" name="appointmentId" placeholder="Enter your appointment ID" required>
+                        <div class="form-text">Enter either the full ID or the 8-character tracking ID (e.g., AB12CD34)</div>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="phoneAppointment" class="form-label">Contact Phone</label>
+                        <input type="text" class="form-control" id="phoneAppointment" name="phone" placeholder="Enter phone number used during booking" required>
+                        <div class="form-text">Phone number provided when booking the appointment</div>
+                      </div>
+                    </div>
+                    <div class="mt-3">
+                      <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search me-2"></i>Track Appointment
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Already logged in users -->
+    <% if(typeof user !== 'undefined' && user) { %>
+      <div class="col-md-12 mb-4">
+        <div class="alert alert-info d-flex align-items-center">
+          <i class="fas fa-info-circle fa-2x me-3"></i>
+          <div>
+            <h5>You're logged in!</h5>
+            <p class="mb-0">You can view all your complaints, FIRs, and appointments in your dashboard.</p>
+          </div>
+          <div class="ms-auto">
+            <a href="/tracking/dashboard" class="btn btn-primary">
+              <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+            </a>
+          </div>
+        </div>
+      </div>
+    <% } %>
+    
+    <!-- Help section -->
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-question-circle me-2"></i>How to Track Your Application</h3>
+        </div>
+        <div class="card-body p-4">
+          <div class="row">
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+              <div class="p-3">
+                <i class="fas fa-clipboard-list text-primary fa-3x mb-3"></i>
+                <h5>1. Find Your Reference Number</h5>
+                <p class="mb-0">Locate the ID or reference number from your confirmation receipt</p>
+              </div>
+            </div>
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+              <div class="p-3">
+                <i class="fas fa-mobile-alt text-primary fa-3x mb-3"></i>
+                <h5>2. Enter Phone Number</h5>
+                <p class="mb-0">Provide the phone number used during filing or booking</p>
+              </div>
+            </div>
+            <div class="col-md-4 text-center">
+              <div class="p-3">
+                <i class="fas fa-search text-primary fa-3x mb-3"></i>
+                <h5>3. View Status</h5>
+                <p class="mb-0">Check the current status and updates on your application</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Statistics link -->
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-body p-4 d-flex align-items-center">
+          <div>
+            <h4 class="mb-2"><i class="fas fa-chart-line me-2"></i>Civic Service Statistics</h4>
+            <p class="mb-0">View statistics about complaints, FIRs, and hospital appointments in Kanpur.</p>
+          </div>
+          <div class="ms-auto">
+            <a href="/tracking/stats" class="btn btn-outline-primary">
+              <i class="fas fa-chart-bar me-2"></i>View Statistics
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

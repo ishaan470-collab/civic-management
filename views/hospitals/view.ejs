@@ -1,0 +1,371 @@
+<div class="container mt-4 mb-5">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/"><i class="fas fa-home"></i> <%= t('navbar.home') %> </a></li>
+      <li class="breadcrumb-item"><a href="/hospitals"><i class="fas fa-hospital"></i> Hospitals</a></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= hospital.name %></li>
+    </ol>
+  </nav>
+
+  <% if (hospital) { %>
+    <!-- Hospital Header -->
+    <div class="row align-items-center mb-4">
+      <div class="col-lg-8">
+        <h1 class="display-5 mb-2">
+          <%= hospital.name %>
+          <span class="badge bg-<%= hospital.type === 'Government' ? 'success' : hospital.type === 'Private' ? 'primary' : hospital.type === 'Specialized' ? 'info' : 'warning' %> ms-2">
+            <%= hospital.type %>
+          </span>
+        </h1>
+        <p class="text-muted mb-0"><i class="fas fa-map-marker-alt me-2"></i> <%= hospital.address %></p>
+      </div>
+      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+        <a href="/hospitals/book-appointment" class="btn btn-primary btn-lg">
+          <i class="fas fa-calendar-check me-2"></i> <%= t('common.bookAppointment') %> </a>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Hospital Information -->
+      <div class="col-lg-8">
+        <!-- Overview Card -->
+        <div class="card mb-4 shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Hospital Overview</h5>
+          </div>
+          <div class="card-body">
+            <% if (hospital.description) { %>
+              <div class="mb-4">
+                <p class="lead"><%= hospital.description %></p>
+              </div>
+            <% } %>
+            
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                    <span><i class="fas fa-phone text-primary me-2"></i> Phone:</span>
+                    <span class="fw-semibold"><a href="tel:<%= hospital.phone %>"><%= hospital.phone %></a></span>
+                  </li>
+                  <% if (hospital.email) { %>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                      <span><i class="fas fa-envelope text-primary me-2"></i> Email:</span>
+                      <span class="fw-semibold"><a href="mailto:<%= hospital.email %>"><%= hospital.email %></a></span>
+                    </li>
+                  <% } %>
+                  <% if (hospital.website) { %>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                      <span><i class="fas fa-globe text-primary me-2"></i> Website:</span>
+                      <span class="fw-semibold"><a href="<%= hospital.website %>" target="_blank">Visit Website</a></span>
+                    </li>
+                  <% } %>
+                  <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                    <span><i class="fas fa-clock text-primary me-2"></i> Operating Hours:</span>
+                    <span class="fw-semibold"><%= hospital.operatingHours || '24x7' %></span>
+                  </li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <ul class="list-group list-group-flush">
+                  <% if (hospital.bedCount) { %>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                      <span><i class="fas fa-bed text-primary me-2"></i> Bed Capacity:</span>
+                      <span class="fw-semibold"><%= hospital.bedCount %> beds</span>
+                    </li>
+                  <% } %>
+                  <% if (hospital.doctors) { %>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                      <span><i class="fas fa-user-md text-primary me-2"></i> Doctors:</span>
+                      <span class="fw-semibold"><%= hospital.doctors %> specialists</span>
+                    </li>
+                  <% } %>
+                  <% if (hospital.ambulanceNumber) { %>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                      <span><i class="fas fa-ambulance text-primary me-2"></i> Ambulance:</span>
+                      <span class="fw-semibold"><a href="tel:<%= hospital.ambulanceNumber %>"><%= hospital.ambulanceNumber %></a></span>
+                    </li>
+                  <% } %>
+                  <% if (hospital.emergencyServices) { %>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                      <span><i class="fas fa-first-aid text-primary me-2"></i> Emergency:</span>
+                      <span class="badge bg-success">Available 24/7</span>
+                    </li>
+                  <% } %>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specialties Card -->
+        <div class="card mb-4 shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-stethoscope me-2"></i>Medical Specialties</h5>
+          </div>
+          <div class="card-body">
+            <% if (hospital.specialties && hospital.specialties.length > 0) { %>
+              <div class="row">
+                <% hospital.specialties.forEach(specialty => { %>
+                  <div class="col-md-6 col-lg-4 mb-2">
+                    <div class="d-flex align-items-center">
+                      <i class="fas fa-circle text-primary me-2" style="font-size: 0.5rem;"></i>
+                      <span><%= specialty %></span>
+                    </div>
+                  </div>
+                <% }); %>
+              </div>
+            <% } else { %>
+              <p class="text-muted">Specialty information not available</p>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Facilities Card -->
+        <div class="card mb-4 shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Facilities & Services</h5>
+          </div>
+          <div class="card-body">
+            <% if (hospital.facilities && hospital.facilities.length > 0) { %>
+              <div class="row">
+                <% hospital.facilities.forEach(facility => { %>
+                  <div class="col-md-6 col-lg-4 mb-2">
+                    <div class="d-flex align-items-center">
+                      <i class="fas fa-check-circle text-success me-2"></i>
+                      <span><%= facility %></span>
+                    </div>
+                  </div>
+                <% }); %>
+              </div>
+            <% } else { %>
+              <p class="text-muted">Facility information not available</p>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Department Doctors -->
+        <% if (hospital.departments && hospital.departments.length > 0) { %>
+          <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0"><i class="fas fa-user-md me-2"></i>Doctors & Departments</h5>
+            </div>
+            <div class="card-body p-0">
+              <div class="accordion" id="doctorAccordion">
+                <% hospital.departments.forEach((dept, index) => { %>
+                  <div class="accordion-item">
+                    <h2 class="accordion-header" id="heading<%= index %>">
+                      <button class="accordion-button <%= index !== 0 ? 'collapsed' : '' %>" type="button" data-bs-toggle="collapse" data-bs-target="#collapse<%= index %>" aria-expanded="<%= index === 0 ? 'true' : 'false' %>" aria-controls="collapse<%= index %>">
+                        <%= dept.name %> Department
+                      </button>
+                    </h2>
+                    <div id="collapse<%= index %>" class="accordion-collapse collapse <%= index === 0 ? 'show' : '' %>" aria-labelledby="heading<%= index %>" data-bs-parent="#doctorAccordion">
+                      <div class="accordion-body">
+                        <% if (dept.doctors && dept.doctors.length > 0) { %>
+                          <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                              <thead>
+                                <tr>
+                                  <th>Doctor Name</th>
+                                  <th>Specialization</th>
+                                  <th>Availability</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <% dept.doctors.forEach(doctor => { %>
+                                  <tr>
+                                    <td>Dr. <%= doctor.name %></td>
+                                    <td><%= doctor.specialization %></td>
+                                    <td>
+                                      <% if (doctor.availability && doctor.availability.length > 0) { %>
+                                        <% doctor.availability.forEach(slot => { %>
+                                          <div><%= slot.day %>: <%= slot.startTime %> - <%= slot.endTime %></div>
+                                        <% }) %>
+                                      <% } else { %>
+                                        Timings not available
+                                      <% } %>
+                                    </td>
+                                  </tr>
+                                <% }) %>
+                              </tbody>
+                            </table>
+                          </div>
+                        <% } else { %>
+                          <p class="mb-0">No doctor information available for this department.</p>
+                        <% } %>
+                      </div>
+                    </div>
+                  </div>
+                <% }) %>
+              </div>
+            </div>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-4">
+        <!-- Map Card -->
+        <div class="card mb-4 shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-map-marked-alt me-2"></i>Location</h5>
+          </div>
+          <div class="card-body p-0">
+            <div id="hospital-map" style="height: 300px;" 
+                 data-lat="<%= hospital.location && hospital.location.lat ? hospital.location.lat : 26.4499 %>" 
+                 data-lng="<%= hospital.location && hospital.location.lng ? hospital.location.lng : 80.3319 %>"
+                 data-name="<%= hospital.name %>"></div>
+            <script>
+              document.addEventListener('DOMContentLoaded', function() {
+                const mapDiv = document.getElementById('hospital-map');
+                const lat = parseFloat(mapDiv.dataset.lat);
+                const lng = parseFloat(mapDiv.dataset.lng);
+                const name = mapDiv.dataset.name;
+                
+                if (lat && lng) {
+                  const map = L.map('hospital-map').setView([lat, lng], 15);
+                  
+                  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                  }).addTo(map);
+                  
+                  // Create a custom icon for the hospital
+                  const hospitalIcon = L.divIcon({
+                    className: 'hospital-marker',
+                    html: '<i class="fas fa-hospital" style="color: #0d6efd; font-size: 18px;"></i>',
+                    iconSize: [30, 30],
+                    iconAnchor: [15, 15]
+                  });
+                  
+                  // Add marker with custom icon
+                  L.marker([lat, lng], {icon: hospitalIcon}).addTo(map)
+                    .bindPopup(`
+                      <strong>${name}</strong><br>
+                      <i class="fas fa-map-marker-alt text-primary me-1"></i> <%= hospital.address %><br>
+                      <i class="fas fa-phone-alt text-primary me-1"></i> <%= hospital.phone %><br>
+                      <a href="https://www.google.com/maps?q=${lat},${lng}" target="_blank" class="btn btn-sm btn-outline-primary mt-2 w-100">
+                        <i class="fas fa-directions me-1"></i> Get Directions
+                      </a>
+                    `)
+                    .openPopup();
+                } else {
+                  mapDiv.innerHTML = '<div class="alert alert-info m-3">Map location not available</div>';
+                  mapDiv.style.height = 'auto';
+                }
+              });
+            </script>
+            <div class="p-3">
+              <a href="https://www.google.com/maps?q=<%= hospital.location && hospital.location.lat ? hospital.location.lat : 26.4499 %>,<%= hospital.location && hospital.location.lng ? hospital.location.lng : 80.3319 %>" 
+                 target="_blank" class="btn btn-outline-primary w-100">
+                <i class="fas fa-directions me-2"></i>Get Directions
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Appointment Card -->
+        <div class="card mb-4 shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-calendar-alt me-2"></i> <%= t('common.bookAppointment') %> </h5>
+          </div>
+          <div class="card-body">
+            <p class="mb-3">Need medical consultation? Book an appointment at <%= hospital.name %> now.</p>
+            <div class="d-grid">
+              <a href="/hospitals/book-appointment" class="btn btn-primary">
+                <i class="fas fa-calendar-check me-2"></i> <%= t('common.bookAppointment') %> </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emergency Card -->
+        <div class="card mb-4 shadow-sm border-danger">
+          <div class="card-header bg-danger text-white">
+            <h5 class="mb-0"><i class="fas fa-ambulance me-2"></i> <%= t('navbar.emergency') %> </h5>
+          </div>
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="bg-danger text-white rounded-circle p-3 me-3">
+                <i class="fas fa-phone-alt fa-2x"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">Emergency Contact</h5>
+                <h4 class="mb-0"><a href="tel:<%= hospital.ambulanceNumber || '108' %>" class="text-danger fw-bold"><%= hospital.ambulanceNumber || '108' %></a></h4>
+              </div>
+            </div>
+            <div class="alert alert-light mb-0">
+              <small>
+                <i class="fas fa-info-circle me-1"></i>
+                For medical emergencies, please call immediately. Available 24/7.
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Contacts Card -->
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-address-book me-2"></i>Key Contacts</h5>
+          </div>
+          <div class="card-body p-0">
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="mb-0">Main Reception</h6>
+                  <small class="text-muted">General Inquiries</small>
+                </div>
+                <a href="tel:<%= hospital.phone %>" class="btn btn-sm btn-outline-primary rounded-pill">
+                  <i class="fas fa-phone-alt"></i>
+                </a>
+              </li>
+              <% if (hospital.ambulanceNumber) { %>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <h6 class="mb-0">Ambulance</h6>
+                    <small class="text-muted"> <%= t('navbar.emergency') %> </small>
+                  </div>
+                  <a href="tel:<%= hospital.ambulanceNumber %>" class="btn btn-sm btn-outline-danger rounded-pill">
+                    <i class="fas fa-ambulance"></i>
+                  </a>
+                </li>
+              <% } %>
+              <% if (hospital.email) { %>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <h6 class="mb-0">Email</h6>
+                    <small class="text-muted">Send Inquiry</small>
+                  </div>
+                  <a href="mailto:<%= hospital.email %>" class="btn btn-sm btn-outline-primary rounded-pill">
+                    <i class="fas fa-envelope"></i>
+                  </a>
+                </li>
+              <% } %>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="alert alert-danger">
+      <i class="fas fa-exclamation-triangle me-2"></i> Hospital information not found. Please try again later.
+    </div>
+  <% } %>
+</div>
+
+<style>
+  .hospital-marker {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px !important;
+    height: 30px !important;
+    background-color: white;
+    border-radius: 50%;
+    border: 2px solid #0d6efd;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  }
+
+  #hospital-map .leaflet-popup-content {
+    min-width: 220px;
+  }
+</style>
+

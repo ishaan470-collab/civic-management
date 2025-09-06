@@ -1,0 +1,246 @@
+<div class="container py-5">
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/"> <%= t('navbar.home') %> </a></li>
+          <li class="breadcrumb-item"><a href="/police/police-home"> <%= t('pages.police.title') %> </a></li>
+          <li class="breadcrumb-item"><a href="/police/track-fir">Track FIR</a></li>
+          <li class="breadcrumb-item active" aria-current="page">FIR Status</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+          <h2 class="h4 mb-0"><i class="fas fa-file-alt me-2"></i>FIR Status Details</h2>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6 mb-4">
+              <div class="card h-100">
+                <div class="card-header bg-light">
+                  <h4 class="h6 mb-0">Basic Information</h4>
+                </div>
+                <div class="card-body">
+                  <table class="table">
+                    <tbody>
+                      <tr>
+                        <th scope="row" style="width: 40%">FIR Number</th>
+                        <td><%= fir.firNumber %></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Date Filed</th>
+                        <td><%= new Date(fir.createdAt).toLocaleDateString() %></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Complainant Name</th>
+                        <td><%= fir.fullName %></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Incident Type</th>
+                        <td><span class="badge bg-secondary"><%= fir.incidentType %></span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Incident Date</th>
+                        <td><%= new Date(fir.incidentDate).toLocaleDateString() %></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Police Station</th>
+                        <td><%= fir.nearestPoliceStation %></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+              <div class="card h-100">
+                <div class="card-header bg-light">
+                  <h4 class="h6 mb-0">Current Status</h4>
+                </div>
+                <div class="card-body">
+                  <div class="d-flex align-items-center mb-4">
+                    <div class="me-3">
+                      <% let statusClass = "bg-primary"; %>
+                      <% let statusIcon = "fas fa-clock"; %>
+                      
+                      <% if (fir.status === 'Submitted' || fir.status === 'pending') { %>
+                        <% statusClass = "bg-info"; %>
+                        <% statusIcon = "fas fa-file-alt"; %>
+                      <% } else if (fir.status === 'Under Investigation') { %>
+                        <% statusClass = "bg-primary"; %>
+                        <% statusIcon = "fas fa-search"; %>
+                      <% } else if (fir.status === 'Closed') { %>
+                        <% statusClass = "bg-success"; %>
+                        <% statusIcon = "fas fa-check-circle"; %>
+                      <% } else if (fir.status === 'Rejected') { %>
+                        <% statusClass = "bg-danger"; %>
+                        <% statusIcon = "fas fa-times-circle"; %>
+                      <% } %>
+                      
+                      <span class="status-indicator <%= statusClass %>">
+                        <i class="<%= statusIcon %>"></i>
+                      </span>
+                    </div>
+                    <div>
+                      <h5 class="mb-0"><%= fir.status %></h5>
+                      <p class="text-muted mb-0 small">Last updated: <%= new Date(fir.updatedAt).toLocaleString() %></p>
+                    </div>
+                  </div>
+
+                  <div class="progress mb-4" style="height: 8px;">
+                    <% let progress = 0; %>
+                    <% if (fir.status === 'Submitted' || fir.status === 'pending') { %>
+                      <% progress = 20; %>
+                    <% } else if (fir.status === 'Under Investigation') { %>
+                      <% progress = 60; %>
+                    <% } else if (fir.status === 'Closed') { %>
+                      <% progress = 100; %>
+                    <% } else if (fir.status === 'Rejected') { %>
+                      <% progress = 100; %>
+                    <% } %>
+                    
+                    <div class="progress-bar <%= statusClass %>" role="progressbar" style="width: <%= progress %>%;" 
+                      aria-valuenow="<%= progress %>" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+
+                  <div class="timeline">
+                    <div class="timeline-step <%= progress >= 20 ? 'completed' : '' %>">
+                      <div class="timeline-content">
+                        <div class="inner-circle"></div>
+                        <p>FIR Filed</p>
+                      </div>
+                    </div>
+                    <div class="timeline-step <%= progress >= 40 ? 'completed' : '' %>">
+                      <div class="timeline-content">
+                        <div class="inner-circle"></div>
+                        <p>Under Investigation</p>
+                      </div>
+                    </div>
+                    <div class="timeline-step <%= progress >= 60 ? 'completed' : '' %>">
+                      <div class="timeline-content">
+                        <div class="inner-circle"></div>
+                        <p>Evidence Collection</p>
+                      </div>
+                    </div>
+                    <div class="timeline-step <%= progress >= 80 ? 'completed' : '' %>">
+                      <div class="timeline-content">
+                        <div class="inner-circle"></div>
+                        <p>Case Report</p>
+                      </div>
+                    </div>
+                    <div class="timeline-step <%= progress >= 100 ? 'completed' : '' %>">
+                      <div class="timeline-content">
+                        <div class="inner-circle"></div>
+                        <p>Closed</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-12">
+              <div class="card">
+                <div class="card-header bg-light">
+                  <h4 class="h6 mb-0">Incident Description</h4>
+                </div>
+                <div class="card-body">
+                  <p><%= fir.incidentDescription %></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-12 text-end">
+              <a href="/police/track-fir" class="btn btn-secondary me-2">Track Another FIR</a>
+              <button type="button" class="btn btn-primary" onclick="window.print()">
+                <i class="fas fa-print me-2"></i>Print FIR Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .status-indicator {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+  }
+  
+  .timeline {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  
+  .timeline-step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+  }
+  
+  .timeline-step:not(:last-child):after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background-color: #e9ecef;
+    z-index: 0;
+  }
+  
+  .timeline-step.completed:not(:last-child):after {
+    background-color: #0d6efd;
+  }
+  
+  .timeline-content {
+    position: relative;
+  }
+  
+  .inner-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #e9ecef;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    position: relative;
+  }
+  
+  .timeline-step.completed .inner-circle {
+    background-color: #0d6efd;
+  }
+  
+  .timeline-step p {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+  }
+  
+  @media print {
+    .breadcrumb, .btn, header, footer, nav {
+      display: none !important;
+    }
+  }
+</style> 

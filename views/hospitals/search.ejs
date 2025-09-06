@@ -1,0 +1,177 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3">
+          <h2 class="mb-0"><i class="fas fa-search me-2"></i>Hospital Search Results</h2>
+          <div>
+            <a href="/hospitals" class="btn btn-light">
+              <i class="fas fa-arrow-left me-2"></i>Back to Hospitals
+            </a>
+          </div>
+        </div>
+        <div class="card-body p-4">
+          <% if (locals.error) { %>
+            <div class="alert alert-danger" role="alert">
+                <%= error %>
+            </div>
+          <% } %>
+          
+          <% if (locals.success) { %>
+            <div class="alert alert-success" role="alert">
+                <%= success %>
+            </div>
+          <% } %>
+          
+          <!-- Search form -->
+          <div class="row mb-4">
+            <div class="col-md-12">
+              <div class="card bg-light">
+                <div class="card-body p-3">
+                  <h5 class="mb-3"><i class="fas fa-filter me-2"></i>Filter Results</h5>
+                  <form action="/hospitals/search" method="GET" class="row g-3">
+                    <div class="col-md-4">
+                      <label for="query" class="form-label">Hospital Name or Location</label>
+                      <input type="text" class="form-control" id="query" name="query" value="<%= searchParams.query || '' %>" placeholder="Enter hospital name or area">
+                    </div>
+                    <div class="col-md-3">
+                      <label for="ward" class="form-label">Ward</label>
+                      <select name="ward" id="ward" class="form-select">
+                        <option value="">All Wards</option>
+                        <option value="Civil Lines" <%= searchParams.ward === 'Civil Lines' ? 'selected' : '' %>>Civil Lines</option>
+                        <option value="Arya Nagar" <%= searchParams.ward === 'Arya Nagar' ? 'selected' : '' %>>Arya Nagar</option>
+                        <option value="Swaroop Nagar" <%= searchParams.ward === 'Swaroop Nagar' ? 'selected' : '' %>>Swaroop Nagar</option>
+                        <option value="Kidwai Nagar" <%= searchParams.ward === 'Kidwai Nagar' ? 'selected' : '' %>>Kidwai Nagar</option>
+                        <option value="Govind Nagar" <%= searchParams.ward === 'Govind Nagar' ? 'selected' : '' %>>Govind Nagar</option>
+                        <option value="Gumti" <%= searchParams.ward === 'Gumti' ? 'selected' : '' %>>Gumti</option>
+                        <option value="Chakeri" <%= searchParams.ward === 'Chakeri' ? 'selected' : '' %>>Chakeri</option>
+                        <option value="Kalyanpur" <%= searchParams.ward === 'Kalyanpur' ? 'selected' : '' %>>Kalyanpur</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="department" class="form-label">Department</label>
+                      <select name="department" id="department" class="form-select">
+                        <option value="">All Departments</option>
+                        <option value="General Medicine" <%= searchParams.department === 'General Medicine' ? 'selected' : '' %>>General Medicine</option>
+                        <option value="Cardiology" <%= searchParams.department === 'Cardiology' ? 'selected' : '' %>>Cardiology</option>
+                        <option value="Orthopedics" <%= searchParams.department === 'Orthopedics' ? 'selected' : '' %>>Orthopedics</option>
+                        <option value="Pediatrics" <%= searchParams.department === 'Pediatrics' ? 'selected' : '' %>>Pediatrics</option>
+                        <option value="Gynecology" <%= searchParams.department === 'Gynecology' ? 'selected' : '' %>>Gynecology</option>
+                        <option value="Neurology" <%= searchParams.department === 'Neurology' ? 'selected' : '' %>>Neurology</option>
+                        <option value="Dermatology" <%= searchParams.department === 'Dermatology' ? 'selected' : '' %>>Dermatology</option>
+                        <option value="ENT" <%= searchParams.department === 'ENT' ? 'selected' : '' %>>ENT</option>
+                        <option value="Ophthalmology" <%= searchParams.department === 'Ophthalmology' ? 'selected' : '' %>>Ophthalmology</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                      <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-search me-2"></i> <%= t('actions.search') %> </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Search results -->
+          <div class="row">
+            <div class="col-md-12">
+              <h4 class="mb-3">
+                <i class="fas fa-hospital me-2"></i>Search Results
+                <% if (searchParams.query) { %>
+                  for "<%= searchParams.query %>"
+                <% } %>
+              </h4>
+              
+              <% if (hospitals && hospitals.length > 0) { %>
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                  <% hospitals.forEach(function(hospital) { %>
+                    <div class="col">
+                      <div class="card h-100 shadow-sm">
+                        <div class="card-header bg-light py-3">
+                          <h5 class="card-title mb-0"><%= hospital.name %></h5>
+                        </div>
+                        <div class="card-body">
+                          <p class="mb-2">
+                            <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                            <%= hospital.address %>
+                          </p>
+                          <p class="mb-2">
+                            <i class="fas fa-phone text-primary me-2"></i>
+                            <%= hospital.phone %>
+                          </p>
+                          <p class="mb-3">
+                            <i class="fas fa-clinic-medical text-success me-2"></i>
+                            <% if(hospital.departments && hospital.departments.length > 0) { %>
+                              <%= hospital.departments.slice(0, 3).map(dept => dept.name).join(', ') %>
+                              <% if(hospital.departments.length > 3) { %> and <%= hospital.departments.length - 3 %> more<% } %>
+                            <% } else { %>
+                              No departments listed
+                            <% } %>
+                          </p>
+                          <div class="d-grid gap-2">
+                            <a href="/hospitals/view/<%= hospital._id %>" class="btn btn-outline-primary">
+                              <i class="fas fa-info-circle me-2"></i> <%= t('common.viewDetails') %> </a>
+                            <a href="/hospitals/appointment/<%= hospital._id %>" class="btn btn-primary">
+                              <i class="fas fa-calendar-check me-2"></i> <%= t('common.bookAppointment') %> </a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  <% }); %>
+                </div>
+              <% } else { %>
+                <div class="alert alert-info">
+                  <i class="fas fa-info-circle me-2"></i>No hospitals found matching your search criteria. Please try different search parameters.
+                </div>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Quick help -->
+    <div class="col-md-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-info-circle me-2"></i>Need Help?</h3>
+        </div>
+        <div class="card-body p-4">
+          <div class="row">
+            <div class="col-md-4 mb-3 mb-md-0">
+              <div class="card h-100">
+                <div class="card-body text-center">
+                  <i class="fas fa-phone-alt text-primary fa-3x mb-3"></i>
+                  <h5>Helpline</h5>
+                  <p>Call our medical helpline for assistance</p>
+                  <p class="mb-0 fw-bold">108 (Emergency) / 104 (Healthcare)</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 mb-3 mb-md-0">
+              <div class="card h-100">
+                <div class="card-body text-center">
+                  <i class="fas fa-ambulance text-danger fa-3x mb-3"></i>
+                  <h5> <%= t('navbar.emergency') %> </h5>
+                  <p>For medical emergencies, call immediately</p>
+                  <p class="mb-0 fw-bold">108</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100">
+                <div class="card-body text-center">
+                  <i class="fas fa-question-circle text-success fa-3x mb-3"></i>
+                  <h5>FAQ</h5>
+                  <p>Find answers to common questions</p>
+                  <a href="/hospitals/faq" class="btn btn-sm btn-outline-primary">View FAQs</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

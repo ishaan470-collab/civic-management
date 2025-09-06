@@ -1,0 +1,520 @@
+<div class="container py-4">
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col">
+      <h1 class="display-5 text-primary fw-bold mb-4">
+        <i class="fas fa-chart-line me-2"></i>Civic Service Statistics
+      </h1>
+      <p class="lead">
+        Performance metrics and insights for Kanpur's civic services, police departments, and healthcare facilities.
+      </p>
+    </div>
+  </div>
+
+  <!-- Overview Stats -->
+  <div class="row g-4 mb-5">
+    <div class="col-md-4">
+      <div class="card bg-light h-100 border-0 shadow-sm">
+        <div class="card-body text-center">
+          <div class="text-primary mb-3">
+            <i class="fas fa-clipboard-list fa-3x"></i>
+          </div>
+          <h2 class="display-4 fw-bold"><%= statistics.complaints.total %></h2>
+          <p class="fs-5 text-uppercase">Total Complaints</p>
+          <div class="progress mb-3" style="height: 10px;">
+            <div class="progress-bar bg-success" style="width: <%= statistics.complaints.total > 0 ? (statistics.complaints.resolved / statistics.complaints.total * 100).toFixed(1) : 0 %>%"></div>
+          </div>
+          <p class="text-muted">
+            <%= statistics.complaints.total > 0 ? (statistics.complaints.resolved / statistics.complaints.total * 100).toFixed(1) : 0 %>% resolved
+            • Average resolution time: <%= statistics.complaints.avgResolutionTime %>
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="card bg-light h-100 border-0 shadow-sm">
+        <div class="card-body text-center">
+          <div class="text-primary mb-3">
+            <i class="fas fa-file-alt fa-3x"></i>
+          </div>
+          <h2 class="display-4 fw-bold"><%= statistics.firs.total %></h2>
+          <p class="fs-5 text-uppercase">Total FIRs</p>
+          <div class="progress mb-3" style="height: 10px;">
+            <div class="progress-bar bg-success" style="width: <%= statistics.firs.total > 0 ? (statistics.firs.closed / statistics.firs.total * 100).toFixed(1) : 0 %>%"></div>
+          </div>
+          <p class="text-muted">
+            <%= statistics.firs.total > 0 ? (statistics.firs.closed / statistics.firs.total * 100).toFixed(1) : 0 %>% resolved
+            • Average closure time: <%= statistics.firs.avgClosureTime %>
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="card bg-light h-100 border-0 shadow-sm">
+        <div class="card-body text-center">
+          <div class="text-primary mb-3">
+            <i class="fas fa-calendar-check fa-3x"></i>
+          </div>
+          <h2 class="display-4 fw-bold"><%= statistics.appointments.total %></h2>
+          <p class="fs-5 text-uppercase">Total Appointments</p>
+          <div class="progress mb-3" style="height: 10px;">
+            <div class="progress-bar bg-success" style="width: <%= statistics.appointments.total > 0 ? (statistics.appointments.completed / statistics.appointments.total * 100).toFixed(1) : 0 %>%"></div>
+          </div>
+          <p class="text-muted">
+            <%= statistics.appointments.total > 0 ? (statistics.appointments.completed / statistics.appointments.total * 100).toFixed(1) : 0 %>% completed
+            • Average wait time: <%= statistics.appointments.avgWaitTime %>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Flash Messages -->
+  <% if (typeof error_msg !== 'undefined' && error_msg) { %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <i class="fas fa-exclamation-triangle me-2"></i><%= error_msg %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <% if (typeof success_msg !== 'undefined' && success_msg) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <i class="fas fa-check-circle me-2"></i><%= success_msg %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <!-- Detailed Stats Sections -->
+  <div class="row g-4">
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Civic Complaints Breakdown</h3>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <h5 class="text-center mb-3">Status Distribution</h5>
+              <div class="mb-4">
+                <canvas id="complaintsChart" height="200"></canvas>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <h5 class="text-center mb-3">Resolution Time Trends</h5>
+              <div class="mb-4">
+                <canvas id="complaintsTimeChart" height="200"></canvas>
+              </div>
+            </div>
+          </div>
+          
+          <div class="table-responsive mt-4">
+            <table class="table table-sm table-bordered">
+              <thead class="table-light">
+                <tr>
+                  <th>Category</th>
+                  <th>Total</th>
+                  <th>Pending</th>
+                  <th>In Progress</th>
+                  <th>Resolved</th>
+                  <th>Avg. Resolution Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Road Issues</td>
+                  <td>342</td>
+                  <td>78</td>
+                  <td>54</td>
+                  <td>210</td>
+                  <td>4.7 days</td>
+                </tr>
+                <tr>
+                  <td>Water Supply</td>
+                  <td>287</td>
+                  <td>56</td>
+                  <td>45</td>
+                  <td>186</td>
+                  <td>5.8 days</td>
+                </tr>
+                <tr>
+                  <td>Garbage Collection</td>
+                  <td>246</td>
+                  <td>42</td>
+                  <td>38</td>
+                  <td>166</td>
+                  <td>3.5 days</td>
+                </tr>
+                <tr>
+                  <td>Electricity</td>
+                  <td>189</td>
+                  <td>32</td>
+                  <td>20</td>
+                  <td>137</td>
+                  <td>4.2 days</td>
+                </tr>
+                <tr>
+                  <td>Sewage Issues</td>
+                  <td>190</td>
+                  <td>35</td>
+                  <td>28</td>
+                  <td>127</td>
+                  <td>6.1 days</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-file-alt me-2"></i>Police FIR Analytics</h3>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <h5 class="text-center mb-3">Status Distribution</h5>
+              <div class="mb-4">
+                <canvas id="firsChart" height="200"></canvas>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <h5 class="text-center mb-3">Incident Type Distribution</h5>
+              <div class="mb-4">
+                <canvas id="firTypesChart" height="200"></canvas>
+              </div>
+            </div>
+          </div>
+          
+          <div class="table-responsive mt-4">
+            <table class="table table-sm table-bordered">
+              <thead class="table-light">
+                <tr>
+                  <th>Police Station</th>
+                  <th>Total FIRs</th>
+                  <th>Under Investigation</th>
+                  <th>Closed</th>
+                  <th>Avg. Closure Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Kotwali Police Station</td>
+                  <td>156</td>
+                  <td>65</td>
+                  <td>91</td>
+                  <td>12.3 days</td>
+                </tr>
+                <tr>
+                  <td>Civil Lines Police Station</td>
+                  <td>142</td>
+                  <td>58</td>
+                  <td>84</td>
+                  <td>14.8 days</td>
+                </tr>
+                <tr>
+                  <td>Kalyanpur Police Station</td>
+                  <td>126</td>
+                  <td>52</td>
+                  <td>74</td>
+                  <td>15.2 days</td>
+                </tr>
+                <tr>
+                  <td>Swaroop Nagar Police Station</td>
+                  <td>112</td>
+                  <td>46</td>
+                  <td>66</td>
+                  <td>13.7 days</td>
+                </tr>
+                <tr>
+                  <td>Kakadeo Police Station</td>
+                  <td>98</td>
+                  <td>40</td>
+                  <td>58</td>
+                  <td>15.9 days</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-calendar-check me-2"></i>Hospital Appointment Statistics</h3>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <h5 class="text-center mb-3">Appointment Status</h5>
+              <div class="mb-4">
+                <canvas id="appointmentsChart" height="200"></canvas>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <h5 class="text-center mb-3">Department Distribution</h5>
+              <div class="mb-4">
+                <canvas id="departmentsChart" height="200"></canvas>
+              </div>
+            </div>
+          </div>
+          
+          <div class="table-responsive mt-4">
+            <table class="table table-sm table-bordered">
+              <thead class="table-light">
+                <tr>
+                  <th>Hospital</th>
+                  <th>Total Appointments</th>
+                  <th>Scheduled</th>
+                  <th>Completed</th>
+                  <th>Avg. Wait Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>GSVM Medical College & Hospital</td>
+                  <td>856</td>
+                  <td>87</td>
+                  <td>769</td>
+                  <td>2.8 days</td>
+                </tr>
+                <tr>
+                  <td>Lala Lajpat Rai (LLR) Hospital</td>
+                  <td>752</td>
+                  <td>76</td>
+                  <td>676</td>
+                  <td>3.2 days</td>
+                </tr>
+                <tr>
+                  <td>Regency Hospital</td>
+                  <td>624</td>
+                  <td>64</td>
+                  <td>560</td>
+                  <td>2.5 days</td>
+                </tr>
+                <tr>
+                  <td>Kanpur Medical Center</td>
+                  <td>528</td>
+                  <td>54</td>
+                  <td>474</td>
+                  <td>3.6 days</td>
+                </tr>
+                <tr>
+                  <td>City Hospital</td>
+                  <td>360</td>
+                  <td>37</td>
+                  <td>323</td>
+                  <td>3.4 days</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Monthly Trends -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-chart-line me-2"></i>Monthly Service Trends</h3>
+        </div>
+        <div class="card-body">
+          <canvas id="monthlyTrendsChart" height="100"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Chart Initialization -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    try {
+      // Add safety checks for all chart data
+      
+      // Complaints Status Chart - Check if the element exists
+      const complaintsChartEl = document.getElementById('complaintsChart');
+      if (complaintsChartEl) {
+        new Chart(complaintsChartEl, {
+          type: 'pie',
+          data: {
+            labels: ['Resolved', 'Pending'],
+            datasets: [{
+              data: [
+                <%= statistics.complaints.resolved || 0 %>, 
+                <%= statistics.complaints.pending || 0 %>
+              ],
+              backgroundColor: ['#198754', '#0d6efd']
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              }
+            }
+          }
+        });
+      }
+      
+      // FIRs Status Chart - Check if the element exists
+      const firsChartEl = document.getElementById('firsChart');
+      if (firsChartEl) {
+        new Chart(firsChartEl, {
+          type: 'pie',
+          data: {
+            labels: ['Closed', 'Under Investigation'],
+            datasets: [{
+              data: [
+                <%= statistics.firs.closed || 0 %>, 
+                <%= statistics.firs.underInvestigation || 0 %>
+              ],
+              backgroundColor: ['#198754', '#0d6efd']
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              }
+            }
+          }
+        });
+      }
+      
+      // Appointments Status Chart - Check if the element exists
+      const appointmentsChartEl = document.getElementById('appointmentsChart');
+      if (appointmentsChartEl) {
+        new Chart(appointmentsChartEl, {
+          type: 'pie',
+          data: {
+            labels: ['Completed', 'Scheduled', 'Cancelled'],
+            datasets: [{
+              data: [
+                <%= statistics.appointments.completed || 0 %>, 
+                <%= statistics.appointments.scheduled || 0 %>, 
+                75 // This hardcoded value should be changed to use real data
+              ],
+              backgroundColor: ['#198754', '#0d6efd', '#dc3545']
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              }
+            }
+          }
+        });
+      }
+
+      // Complaints Time Trend Chart
+      new Chart(document.getElementById('complaintsTimeChart'), {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+          datasets: [{
+            label: 'Avg. Resolution Time (days)',
+            data: [6.2, 5.8, 5.4, 5.3, 5.0, 4.8],
+            borderColor: '#198754',
+            tension: 0.1
+          }]
+        },
+        options: {
+          responsive: true
+        }
+      });
+
+      // FIR Types Chart
+      new Chart(document.getElementById('firTypesChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Theft', 'Assault', 'Fraud', 'Burglary', 'Others'],
+          datasets: [{
+            label: 'Number of FIRs',
+            data: [245, 186, 132, 115, 90],
+            backgroundColor: '#0d6efd'
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              display: false
+            }
+          }
+        }
+      });
+
+      // Department Distribution Chart
+      new Chart(document.getElementById('departmentsChart'), {
+        type: 'bar',
+        data: {
+          labels: ['General Medicine', 'Pediatrics', 'Orthopedics', 'Cardiology', 'Others'],
+          datasets: [{
+            label: 'Number of Appointments',
+            data: [845, 625, 520, 480, 650],
+            backgroundColor: '#0d6efd'
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              display: false
+            }
+          }
+        }
+      });
+
+      // Monthly Trends Chart
+      new Chart(document.getElementById('monthlyTrendsChart'), {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+          datasets: [
+            {
+              label: 'Complaints',
+              data: [178, 195, 214, 198, 232, 237],
+              borderColor: '#ffc107',
+              tension: 0.1
+            },
+            {
+              label: 'FIRs',
+              data: [112, 124, 136, 128, 132, 136],
+              borderColor: '#0d6efd',
+              tension: 0.1
+            },
+            {
+              label: 'Appointments',
+              data: [456, 478, 512, 498, 542, 534],
+              borderColor: '#198754',
+              tension: 0.1
+            }
+          ]
+        },
+        options: {
+          responsive: true
+        }
+      });
+    } catch (error) {
+      console.error('Error initializing charts:', error);
+      // Don't crash the page if charts fail to render
+    }
+  });
+</script> 

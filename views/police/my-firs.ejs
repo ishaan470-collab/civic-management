@@ -1,0 +1,128 @@
+<div class="container py-5">
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/"> <%= t('navbar.home') %> </a></li>
+          <li class="breadcrumb-item"><a href="/police/police-home"> <%= t('pages.police.title') %> </a></li>
+          <li class="breadcrumb-item active" aria-current="page">My FIR Complaints</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+          <h2 class="h4 mb-0"><i class="fas fa-clipboard-list me-2"></i>My FIR Complaints</h2>
+          <a href="/police/file-fir" class="btn btn-light btn-sm">
+            <i class="fas fa-plus-circle me-1"></i> <%= t('common.fileNewFIR') %> </a>
+        </div>
+        <div class="card-body">
+          <% if (typeof success_msg !== 'undefined' && success_msg) { %>
+            <div class="alert alert-success alert-dismissible fade show mb-4">
+              <%= success_msg %>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          <% } %>
+
+          <% if (typeof error_msg !== 'undefined' && error_msg) { %>
+            <div class="alert alert-danger alert-dismissible fade show mb-4">
+              <%= error_msg %>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          <% } %>
+
+          <% if (firs && firs.length > 0) { %>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>FIR Number</th>
+                    <th>Date Filed</th>
+                    <th>Incident Type</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% firs.forEach(function(fir) { %>
+                    <tr>
+                      <td>
+                        <strong><%= fir.firNumber || 'Pending' %></strong>
+                      </td>
+                      <td>
+                        <%= new Date(fir.createdAt).toLocaleDateString() %>
+                      </td>
+                      <td>
+                        <span class="badge bg-secondary"><%= fir.incidentType %></span>
+                      </td>
+                      <td>
+                        <% if (fir.status === 'Submitted' || fir.status === 'pending') { %>
+                          <span class="badge bg-info">Submitted</span>
+                        <% } else if (fir.status === 'Under Investigation') { %>
+                          <span class="badge bg-primary">Under Investigation</span>
+                        <% } else if (fir.status === 'Closed') { %>
+                          <span class="badge bg-success">Closed</span>
+                        <% } else if (fir.status === 'Rejected') { %>
+                          <span class="badge bg-danger">Rejected</span>
+                        <% } else { %>
+                          <span class="badge bg-secondary"><%= fir.status %></span>
+                        <% } %>
+                      </td>
+                      <td>
+                        <a href="/police/view-fir/<%= fir._id %>" class="btn btn-outline-primary btn-sm">
+                          <i class="fas fa-eye me-1"></i> View
+                        </a>
+                      </td>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          <% } else { %>
+            <div class="alert alert-info">
+              <i class="fas fa-info-circle me-2"></i>You haven't filed any FIR complaints yet.
+              <a href="/police/file-fir" class="alert-link">Click here</a> to file a new FIR.
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-header bg-light">
+          <h3 class="h5 mb-0">Important Information</h3>
+        </div>
+        <div class="card-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <i class="fas fa-info-circle text-primary me-2"></i>
+              Your FIR will be processed by the concerned police station within 24-48 hours.
+            </li>
+            <li class="list-group-item">
+              <i class="fas fa-info-circle text-primary me-2"></i>
+              You will receive a confirmation SMS with the FIR number once it has been registered.
+            </li>
+            <li class="list-group-item">
+              <i class="fas fa-info-circle text-primary me-2"></i>
+              You may be called to the police station to verify your identity and provide additional information.
+            </li>
+            <li class="list-group-item">
+              <i class="fas fa-info-circle text-primary me-2"></i>
+              Keep your FIR number handy for future reference and status tracking.
+            </li>
+            <li class="list-group-item">
+              <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+              Filing a false complaint is a punishable offense under Section 182, 211 of the Indian Penal Code.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

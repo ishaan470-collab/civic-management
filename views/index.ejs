@@ -1,0 +1,1162 @@
+<!-- Hero Section -->
+<section class="hero-section py-5 bg-primary text-white">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="display-4 fw-bold mb-4">Welcome to Kanpur Civic Management Portal</h1>
+        <p class="lead mb-4">An AI-powered platform for efficient civic management and improved public services in Kanpur. Report issues, track complaints, book hospital appointments, and access emergency services - all in one place.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="/complaints/new" class="btn btn-light btn-lg"><i class="fas fa-file-alt me-2"></i> <%= t('common.fileComplaint') %> </a>
+          <a href="/tracking" class="btn btn-outline-light btn-lg"><i class="fas fa-search me-2"></i> <%= t('common.trackStatus') %> </a>
+        </div>
+      </div>
+      <div class="col-lg-6 mt-5 mt-lg-0">
+        <img src="/images/public-sector.jpg" alt="Kanpur City" class="img-fluid rounded-3 shadow">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="display-5 fw-bold">Service Performance Statistics</h2>
+      <p class="lead text-muted">Real-time metrics of our city services</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card border-0 h-100 shadow-sm hover-card">
+          <div class="card-body d-flex flex-column align-items-center p-4">
+            <div class="stat-icon-wrapper bg-primary-subtle mb-3">
+              <i class="fas fa-clipboard-check fa-2x text-primary"></i>
+            </div>
+            <div class="position-relative mb-3" style="width: 120px; height: 120px;">
+              <canvas id="complaintChart" width="120" height="120"></canvas>
+              <div class="position-absolute top-0 start-0 end-0 bottom-0 d-flex align-items-center justify-content-center flex-column">
+                <h3 class="display-5 fw-bold mb-0 text-primary"><%= stats.complaintResolutionRate %>%</h3>
+              </div>
+            </div>
+            <h4 class="fw-bold">Complaint Resolution</h4>
+            <p class="text-muted text-center mb-0">Civic issues addressed within target timeframe</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 h-100 shadow-sm hover-card">
+          <div class="card-body d-flex flex-column align-items-center p-4">
+            <div class="stat-icon-wrapper bg-success-subtle mb-3">
+              <i class="fas fa-calendar-check fa-2x text-success"></i>
+            </div>
+            <div class="position-relative mb-3" style="width: 120px; height: 120px;">
+              <canvas id="appointmentChart" width="120" height="120"></canvas>
+              <div class="position-absolute top-0 start-0 end-0 bottom-0 d-flex align-items-center justify-content-center flex-column">
+                <h3 class="display-5 fw-bold mb-0 text-success"><%= stats.appointmentSuccessRate %>%</h3>
+              </div>
+            </div>
+            <h4 class="fw-bold">Appointment Success</h4>
+            <p class="text-muted text-center mb-0">Hospital appointments completed successfully</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 h-100 shadow-sm hover-card">
+          <div class="card-body d-flex flex-column align-items-center p-4">
+            <div class="stat-icon-wrapper bg-info-subtle mb-3">
+              <i class="fas fa-shield-alt fa-2x text-info"></i>
+            </div>
+            <div class="position-relative mb-3" style="width: 120px; height: 120px;">
+              <canvas id="firChart" width="120" height="120"></canvas>
+              <div class="position-absolute top-0 start-0 end-0 bottom-0 d-flex align-items-center justify-content-center flex-column">
+                <h3 class="display-5 fw-bold mb-0 text-info"><%= stats.firProcessingRate %>%</h3>
+              </div>
+            </div>
+            <h4 class="fw-bold">FIR Processing</h4>
+            <p class="text-muted text-center mb-0">Police complaints processed efficiently</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="/tracking/stats" class="btn btn-primary btn-lg">
+        <i class="fas fa-chart-line me-2"></i>View Detailed Statistics
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Our Services</h2>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body text-center py-4">
+            <div class="feature-icon bg-primary text-white mb-3">
+              <i class="fas fa-exclamation-circle fa-2x"></i>
+            </div>
+            <h3> <%= t('navbar.complaints') %> </h3>
+            <p>Report issues related to water supply, sewage, roads, electricity, garbage collection, and other civic amenities.</p>
+            <a href="/complaints" class="btn btn-primary mt-2">File Complaint</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body text-center py-4">
+            <div class="feature-icon bg-success text-white mb-3">
+              <i class="fas fa-user-shield fa-2x"></i>
+            </div>
+            <h3> <%= t('navbar.police') %> </h3>
+            <p>File police complaints online for theft, fraud, harassment, property damage, and other incidents.</p>
+            <a href="/police" class="btn btn-success mt-2">File FIR</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body text-center py-4">
+            <div class="feature-icon bg-danger text-white mb-3">
+              <i class="fas fa-hospital fa-2x"></i>
+            </div>
+            <h3> <%= t('navbar.hospitals') %> </h3>
+            <p>Book appointments at government hospitals in Kanpur, view doctor schedules, and check hospital services.</p>
+            <a href="/hospitals" class="btn btn-danger mt-2"> <%= t('common.bookAppointment') %> </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body text-center py-4">
+            <div class="feature-icon bg-warning text-white mb-3">
+              <i class="fas fa-search-location fa-2x"></i>
+            </div>
+            <h3> <%= t('navbar.track') %> </h3>
+            <p>Track the status of your complaints, FIRs, and hospital appointments in real-time.</p>
+            <a href="/tracking" class="btn btn-warning mt-2"> <%= t('common.trackStatus') %> </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body text-center py-4">
+            <div class="feature-icon bg-info text-white mb-3">
+              <i class="fas fa-ambulance fa-2x"></i>
+            </div>
+            <h3> <%= t('navbar.emergency') %> </h3>
+            <p>Access emergency services including police, fire, ambulance, and other essential contacts.</p>
+            <a href="/emergency" class="btn btn-info mt-2">Emergency Help</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body text-center py-4">
+            <div class="feature-icon bg-secondary text-white mb-3">
+              <i class="fas fa-landmark fa-2x"></i>
+            </div>
+            <h3> <%= t('navbar.municipality') %> </h3>
+            <p>Find information about municipality services, ward details, announcements, and ongoing projects.</p>
+            <a href="/municipality" class="btn btn-secondary mt-2"> <%= t('common.viewDetails') %> </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works-section py-5">
+  <div class="container">
+    <h2 class="text-center mb-5">How It Works</h2>
+    <div class="row">
+      <div class="col-md-3 mb-4 text-center">
+        <div class="step-icon bg-primary text-white mb-3">1</div>
+        <h4>Register Account</h4>
+        <p>Create your account with basic details for personalized services.</p>
+      </div>
+      <div class="col-md-3 mb-4 text-center">
+        <div class="step-icon bg-primary text-white mb-3">2</div>
+        <h4>Choose Service</h4>
+        <p>Select the service you need from our comprehensive list.</p>
+      </div>
+      <div class="col-md-3 mb-4 text-center">
+        <div class="step-icon bg-primary text-white mb-3">3</div>
+        <h4>Submit Details</h4>
+        <p>Provide necessary information for your complaint or service request.</p>
+      </div>
+      <div class="col-md-3 mb-4 text-center">
+        <div class="step-icon bg-primary text-white mb-3">4</div>
+        <h4>Track Progress</h4>
+        <p>Monitor the status of your request through our tracking system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map Section -->
+<section class="map-section py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Kanpur City Map</h2>
+    <div class="card shadow">
+      <div class="card-body">
+        <div class="row mb-4">
+          <div class="col-md-8">
+            <h4>Filter Map</h4>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <button class="btn btn-sm btn-primary filter-btn active" data-filter="all">All</button>
+              <button class="btn btn-sm btn-outline-danger filter-btn" data-filter="hospitals">Hospitals</button>
+              <button class="btn btn-sm btn-outline-success filter-btn" data-filter="police">Police Stations</button>
+              <button class="btn btn-sm btn-outline-warning filter-btn" data-filter="complaints">Active Complaints</button>
+              <button class="btn btn-sm btn-outline-info filter-btn" data-filter="emergency"> <%= t('navbar.emergency') %> </button>
+              <button class="btn btn-sm btn-outline-secondary filter-btn" data-filter="wards">Ward Boundaries</button>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-sm btn-outline-dark filter-btn" data-filter="landmarks">Landmarks</button>
+              <button class="btn btn-sm btn-outline-primary filter-btn" data-filter="municipality">Municipality</button>
+              <button class="btn btn-sm btn-outline-success filter-btn" data-filter="parks">Parks</button>
+              <button class="btn btn-sm btn-outline-danger filter-btn" data-filter="shopping">Shopping</button>
+              <button class="btn btn-sm btn-outline-warning filter-btn" data-filter="residential">Residential Areas</button>
+              <button class="btn btn-sm btn-outline-info filter-btn" data-filter="educational">Educational</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="input-group mb-3">
+              <input type="text" class="form-control" placeholder="Search location..." id="mapSearch" list="locationSuggestions">
+              <button class="btn btn-primary" type="button" id="searchMapBtn">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+            <datalist id="locationSuggestions">
+              <!-- Popular landmarks -->
+              <option value="JK Temple">
+              <option value="Z Square Mall">
+              <option value="Moti Jheel">
+              <option value="Green Park Stadium">
+              <option value="Allen Forest Zoo">
+              <option value="Kanpur Central Railway Station">
+              <option value="Ganga Barrage">
+              <option value="Kanpur Municipal Corporation">
+              <option value="Civil Lines">
+              <option value="Swaroop Nagar">
+              <option value="Kakadeo">
+              <option value="IIT Kanpur">
+              <option value="GSVM Medical College">
+              <option value="Phool Bagh">
+              <!-- Hospitals -->
+              <option value="Lala Lajpat Rai Hospital">
+              <option value="Regency Hospital">
+              <option value="Kanpur Medical Center">
+              <option value="City Hospital">
+              <!-- Police Stations -->
+              <option value="Kotwali Police Station">
+              <option value="Civil Lines Police Station">
+              <option value="Kidwai Nagar Police Station">
+              <!-- Municipality -->
+              <option value="Zone 1 Municipal Office">
+              <option value="Zone 2 Municipal Office">
+              <option value="Water Works Department">
+              <!-- Educational -->
+              <option value="CSJM Kanpur University">
+              <option value="Harcourt Butler Technical University">
+              <option value="Christ Church College">
+              <!-- Shopping -->
+              <option value="Rave 3 Mall">
+              <option value="P Square Mall">
+              <option value="South X Mall">
+              <!-- Residential Areas -->
+              <option value="Govind Nagar">
+              <option value="Ashok Nagar">
+              <option value="Shastri Nagar">
+              <option value="Vishnu Puri">
+              <!-- Naubasta Area -->
+              <option value="Naubasta">
+              <option value="Naubasta Police Station">
+              <option value="Naubasta Market">
+              <option value="Naubasta Primary Health Center">
+              <!-- Shuklaganj Area -->
+              <option value="Shuklaganj">
+              <option value="Shuklaganj Railway Station">
+              <option value="Shuklaganj Market">
+              <option value="Shuklaganj Hospital">
+              <!-- Panki Area -->
+              <option value="Panki">
+              <option value="Panki Power Plant">
+              <option value="Panki Railway Station">
+              <option value="Panki Market">
+              <!-- Jajmau Area -->
+              <option value="Jajmau">
+              <option value="Jajmau Leather Complex">
+              <option value="Jajmau Eco Park">
+              <option value="Siddhnath Ghat">
+              <!-- Armapur Area -->
+              <option value="Armapur">
+              <option value="Armapur Market">
+              <option value="Armapur Gardens">
+              <!-- Awas Vikas Area -->
+              <option value="Awas Vikas Colony">
+              <option value="Awas Vikas Park">
+              <option value="Awas Vikas Shopping Complex">
+              <!-- Cantonment Area -->
+              <option value="Kanpur Cantonment">
+              <option value="Cantonment Board Office">
+              <option value="Military Hospital Cantonment">
+              <option value="Cantt. Railway Station">
+              <!-- IIT Area -->
+              <option value="IIT Kanpur Main Building">
+              <option value="IIT Kanpur Sports Complex">
+              <option value="IIT Kanpur Health Center">
+              <option value="P.K. Kelkar Library IIT">
+            </datalist>
+            <div id="searchResults" class="mt-2 small text-muted"></div>
+          </div>
+        </div>
+        <div id="cityMap" style="height: 500px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Emergency Contacts Section -->
+<section class="emergency-contacts-section py-5">
+  <div class="container">
+    <h2 class="text-center mb-5">Emergency Contacts</h2>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 border-danger shadow-sm">
+          <div class="card-header bg-danger text-white">
+            <h4 class="mb-0"><i class="fas fa-user-shield me-2"></i>Police</h4>
+          </div>
+          <div class="card-body">
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Emergency Police 
+                <span class="badge bg-danger rounded-pill">100</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Traffic Police
+                <span class="badge bg-danger rounded-pill">1073</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Women Helpline
+                <span class="badge bg-danger rounded-pill">1090</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <a href="/emergency/category/Police" class="btn btn-outline-danger btn-sm w-100">View All Police Contacts</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 border-success shadow-sm">
+          <div class="card-header bg-success text-white">
+            <h4 class="mb-0"><i class="fas fa-heartbeat me-2"></i>Medical</h4>
+          </div>
+          <div class="card-body">
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Ambulance
+                <span class="badge bg-success rounded-pill">108</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Blood Bank
+                <span class="badge bg-success rounded-pill">104</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Hospital Helpline
+                <span class="badge bg-success rounded-pill">1910</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <a href="/emergency/category/Medical" class="btn btn-outline-success btn-sm w-100">View All Medical Contacts</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 border-warning shadow-sm">
+          <div class="card-header bg-warning text-dark">
+            <h4 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Other Emergency</h4>
+          </div>
+          <div class="card-body">
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Fire Brigade
+                <span class="badge bg-warning text-dark rounded-pill">101</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Disaster Management
+                <span class="badge bg-warning text-dark rounded-pill">1070</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Child Helpline
+                <span class="badge bg-warning text-dark rounded-pill">1098</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <a href="/emergency" class="btn btn-outline-warning btn-sm w-100">View All Emergency Contacts</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Custom CSS for this page -->
+<style>
+  .feature-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+  }
+  
+  .step-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 24px;
+    font-weight: bold;
+  }
+  
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Map marker styles */
+  .marker-pin {
+    width: 30px;
+    height: 30px;
+    border-radius: 50% 50% 50% 0;
+    position: absolute;
+    transform: rotate(-45deg);
+    left: 50%;
+    top: 50%;
+    margin: -15px 0 0 -15px;
+  }
+  
+  .marker-pin::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    margin: 5px 0 0 5px;
+    background: #fff;
+    position: absolute;
+    border-radius: 50%;
+  }
+  
+  .custom-div-icon i {
+    position: absolute;
+    width: 12px;
+    font-size: 12px;
+    z-index: 1;
+  }
+  
+  /* Active filter buttons */
+  .filter-btn.active {
+    font-weight: bold;
+  }
+</style>
+
+<!-- Custom JS for this page -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Chart.js initialization for statistics
+  var complaintCtx = document.getElementById('complaintChart').getContext('2d');
+  var complaintChart = new Chart(complaintCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Resolved', 'Pending'],
+      datasets: [{
+        data: [<%= stats.complaintResolutionRate %>, (100 - <%= stats.complaintResolutionRate %>)],
+        backgroundColor: ['#0d6efd', '#e9ecef'],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      cutout: '75%',
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          enabled: true,
+          callbacks: {
+            label: function(context) {
+              return context.label + ': ' + context.parsed + '%';
+            }
+          }
+        }
+      },
+      animation: {
+        animateScale: true,
+        animateRotate: true
+      }
+    }
+  });
+
+  var appointmentCtx = document.getElementById('appointmentChart').getContext('2d');
+  var appointmentChart = new Chart(appointmentCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Successful', 'Cancelled'],
+      datasets: [{
+        data: [<%= stats.appointmentSuccessRate %>, (100 - <%= stats.appointmentSuccessRate %>)],
+        backgroundColor: ['#198754', '#e9ecef'],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      cutout: '75%',
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          enabled: true,
+          callbacks: {
+            label: function(context) {
+              return context.label + ': ' + context.parsed + '%';
+            }
+          }
+        }
+      },
+      animation: {
+        animateScale: true,
+        animateRotate: true
+      }
+    }
+  });
+
+  var firCtx = document.getElementById('firChart').getContext('2d');
+  var firChart = new Chart(firCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Processed', 'Pending'],
+      datasets: [{
+        data: [<%= stats.firProcessingRate %>, (100 - <%= stats.firProcessingRate %>)],
+        backgroundColor: ['#0dcaf0', '#e9ecef'],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      cutout: '75%',
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          enabled: true,
+          callbacks: {
+            label: function(context) {
+              return context.label + ': ' + context.parsed + '%';
+            }
+          }
+        }
+      },
+      animation: {
+        animateScale: true,
+        animateRotate: true
+      }
+    }
+  });
+
+  // Leaflet map initialization
+  var map = L.map('cityMap').setView([26.4499, 80.3319], 12);
+  
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+
+  // Create marker groups for filtering
+  var hospitalMarkers = L.layerGroup().addTo(map);
+  var policeMarkers = L.layerGroup().addTo(map);
+  var emergencyMarkers = L.layerGroup().addTo(map);
+  var complaintMarkers = L.layerGroup().addTo(map);
+  var landmarkMarkers = L.layerGroup().addTo(map);
+  var municipalityMarkers = L.layerGroup().addTo(map);
+  var parkMarkers = L.layerGroup().addTo(map);
+  var shoppingMarkers = L.layerGroup().addTo(map);
+  var residentialMarkers = L.layerGroup().addTo(map);
+  var educationalMarkers = L.layerGroup().addTo(map);
+  
+  // Create custom icons for different categories
+  function createIcon(color, symbol) {
+    return L.divIcon({
+      className: 'custom-div-icon',
+      html: "<div style='background-color:" + color + ";' class='marker-pin'></div><i class='fa " + symbol + "' style='color: #fff; margin-left:9px; margin-top:8px;'></i>",
+      iconSize: [30, 42],
+      iconAnchor: [15, 42]
+    });
+  }
+  
+  var hospitalIcon = createIcon('#dc3545', 'fa-hospital');
+  var policeIcon = createIcon('#198754', 'fa-shield-alt');
+  var emergencyIcon = createIcon('#0dcaf0', 'fa-exclamation-triangle');
+  var complaintIcon = createIcon('#ffc107', 'fa-tools');
+  var landmarkIcon = createIcon('#343a40', 'fa-landmark');
+  var municipalityIcon = createIcon('#0d6efd', 'fa-building');
+  var parkIcon = createIcon('#20c997', 'fa-tree');
+  var shoppingIcon = createIcon('#d63384', 'fa-shopping-cart');
+  var residentialIcon = createIcon('#fd7e14', 'fa-home');
+  var educationalIcon = createIcon('#6f42c1', 'fa-graduation-cap');
+
+  // Store all locations for search functionality
+  var allLocations = [];
+
+  // Add Hospitals
+  var hospitals = [
+    {name: "GSVM Medical College & Hospital", lat: 26.4699, lng: 80.3519},
+    {name: "Lala Lajpat Rai Hospital", lat: 26.4720, lng: 80.3490},
+    {name: "Kanpur Medical Center", lat: 26.4650, lng: 80.3400},
+    {name: "Regency Hospital", lat: 26.4820, lng: 80.3360},
+    {name: "Kanpur Heart Centre", lat: 26.4550, lng: 80.3580},
+    {name: "City Hospital", lat: 26.4299, lng: 80.3019},
+    {name: "Madhuraj Hospital", lat: 26.4680, lng: 80.3280},
+    {name: "Naubasta Primary Health Center", lat: 26.4315, lng: 80.2775},
+    {name: "Shuklaganj Hospital", lat: 26.4865, lng: 80.3605},
+    {name: "Awas Vikas Health Center", lat: 26.5110, lng: 80.2915},
+    {name: "Military Hospital Cantonment", lat: 26.4710, lng: 80.3580},
+    {name: "IIT Kanpur Health Center", lat: 26.5118, lng: 80.2345},
+    {name: "Panki Community Health Center", lat: 26.4760, lng: 80.2450},
+    {name: "Jajmau Health Post", lat: 26.4310, lng: 80.4030}
+  ];
+
+  hospitals.forEach(function(hospital) {
+    var marker = L.marker([hospital.lat, hospital.lng], {icon: hospitalIcon}).addTo(hospitalMarkers)
+      .bindPopup('<b>' + hospital.name + '</b><br>Hospital');
+    allLocations.push({name: hospital.name, marker: marker, category: 'hospitals'});
+  });
+
+  // Add Police Stations
+  var policeStations = [
+    {name: "Kanpur Central Police Station", lat: 26.4599, lng: 80.3219},
+    {name: "Kidwai Nagar Police Station", lat: 26.4399, lng: 80.3419},
+    {name: "Kotwali Police Station", lat: 26.4650, lng: 80.3150},
+    {name: "Civil Lines Police Station", lat: 26.4780, lng: 80.3280},
+    {name: "Kalyanpur Police Station", lat: 26.5050, lng: 80.2800},
+    {name: "Swaroop Nagar Police Station", lat: 26.4850, lng: 80.3410},
+    {name: "Kakadeo Police Station", lat: 26.4730, lng: 80.3020},
+    {name: "Naubasta Police Station", lat: 26.4321, lng: 80.2745},
+    {name: "Panki Police Station", lat: 26.4750, lng: 80.2430},
+    {name: "Jajmau Police Chowki", lat: 26.4305, lng: 80.4020},
+    {name: "Cantt. Police Station", lat: 26.4695, lng: 80.3545},
+    {name: "Shuklaganj Police Station", lat: 26.4875, lng: 80.3625},
+    {name: "IIT Kanpur Police Outpost", lat: 26.5125, lng: 80.2342}
+  ];
+
+  policeStations.forEach(function(station) {
+    var marker = L.marker([station.lat, station.lng], {icon: policeIcon}).addTo(policeMarkers)
+      .bindPopup('<b>' + station.name + '</b><br>Police Station');
+    allLocations.push({name: station.name, marker: marker, category: 'police'});
+  });
+
+  // Add Emergency Services
+  var emergencyServices = [
+    {name: "Kanpur Fire Station", lat: 26.4799, lng: 80.3119},
+    {name: "Disaster Management Center", lat: 26.4710, lng: 80.3330},
+    {name: "Civil Defense HQ", lat: 26.4630, lng: 80.3210},
+    {name: "Blood Bank", lat: 26.4705, lng: 80.3500},
+    {name: "Emergency Response Center", lat: 26.4620, lng: 80.3450}
+  ];
+
+  emergencyServices.forEach(function(service) {
+    var marker = L.marker([service.lat, service.lng], {icon: emergencyIcon}).addTo(emergencyMarkers)
+      .bindPopup('<b>' + service.name + '</b><br>Emergency Service');
+    allLocations.push({name: service.name, marker: marker, category: 'emergency'});
+  });
+
+  // Add Complaints
+  var complaints = [
+    {issue: "Water Supply Issue", status: "In Progress", lat: 26.4649, lng: 80.3359},
+    {issue: "Road Maintenance", status: "Pending", lat: 26.4349, lng: 80.3259},
+    {issue: "Garbage Collection", status: "In Progress", lat: 26.4750, lng: 80.3300},
+    {issue: "Street Light Failure", status: "Pending", lat: 26.4600, lng: 80.3400},
+    {issue: "Drainage Problem", status: "Assigned", lat: 26.4480, lng: 80.3150},
+    {issue: "Public Toilet Maintenance", status: "Pending", lat: 26.4680, lng: 80.3050},
+    {issue: "Park Renovation Request", status: "Under Review", lat: 26.4830, lng: 80.3250}
+  ];
+
+  complaints.forEach(function(complaint) {
+    var marker = L.marker([complaint.lat, complaint.lng], {icon: complaintIcon}).addTo(complaintMarkers)
+      .bindPopup('<b>' + complaint.issue + '</b><br>Status: ' + complaint.status);
+    allLocations.push({name: complaint.issue, marker: marker, category: 'complaints'});
+  });
+
+  // Add Landmarks
+  var landmarks = [
+    {name: "JK Temple", lat: 26.4712, lng: 80.3234},
+    {name: "Z Square Mall", lat: 26.4676, lng: 80.3356},
+    {name: "Moti Jheel", lat: 26.4603, lng: 80.3210},
+    {name: "Green Park Stadium", lat: 26.4830, lng: 80.3337},
+    {name: "Allen Forest Zoo", lat: 26.4994, lng: 80.2794},
+    {name: "Kanpur Central Railway Station", lat: 26.4567, lng: 80.3343},
+    {name: "Ganga Barrage", lat: 26.5087, lng: 80.3210},
+    {name: "Phool Bagh", lat: 26.4620, lng: 80.3278},
+    {name: "Nana Rao Park", lat: 26.4745, lng: 80.3319},
+    {name: "Kanpur Memorial Church", lat: 26.4800, lng: 80.3356},
+    {name: "Panki Power Plant", lat: 26.4769, lng: 80.2410},
+    {name: "Panki Railway Station", lat: 26.4755, lng: 80.2435},
+    {name: "Jajmau Leather Complex", lat: 26.4300, lng: 80.4040},
+    {name: "Siddhnath Ghat", lat: 26.4290, lng: 80.4070},
+    {name: "Naubasta Industrial Area", lat: 26.4280, lng: 80.2740},
+    {name: "Shuklaganj Railway Station", lat: 26.4891, lng: 80.3630},
+    {name: "Cantt. Railway Station", lat: 26.4705, lng: 80.3550},
+    {name: "IIT Kanpur Main Building", lat: 26.5126, lng: 80.2332},
+    {name: "IIT Kanpur Sports Complex", lat: 26.5115, lng: 80.2320}
+  ];
+
+  landmarks.forEach(function(landmark) {
+    var marker = L.marker([landmark.lat, landmark.lng], {icon: landmarkIcon}).addTo(landmarkMarkers)
+      .bindPopup('<b>' + landmark.name + '</b><br>Landmark');
+    allLocations.push({name: landmark.name, marker: marker, category: 'landmarks'});
+  });
+
+  // Add Municipality Buildings
+  var municipalityBuildings = [
+    {name: "Kanpur Municipal Corporation HQ", lat: 26.4700, lng: 80.3250},
+    {name: "Zone 1 Municipal Office", lat: 26.4650, lng: 80.3200},
+    {name: "Zone 2 Municipal Office", lat: 26.4800, lng: 80.3350},
+    {name: "Zone 3 Municipal Office", lat: 26.4550, lng: 80.3400},
+    {name: "Water Works Department", lat: 26.4620, lng: 80.3270},
+    {name: "Municipal Tax Office", lat: 26.4710, lng: 80.3260},
+    {name: "City Planning Office", lat: 26.4690, lng: 80.3240},
+    {name: "Cantonment Board Office", lat: 26.4690, lng: 80.3570},
+    {name: "Jajmau Pumping Station", lat: 26.4320, lng: 80.4050},
+    {name: "Jajmau Water Treatment Plant", lat: 26.4315, lng: 80.4035},
+    {name: "Naubasta Municipal Office", lat: 26.4318, lng: 80.2748},
+    {name: "Shuklaganj Municipal Office", lat: 26.4873, lng: 80.3622},
+    {name: "Panki Electricity Office", lat: 26.4758, lng: 80.2428},
+    {name: "IIT Kanpur Administrative Block", lat: 26.5125, lng: 80.2340},
+    {name: "Armapur Ward Office", lat: 26.4655, lng: 80.2985}
+  ];
+
+  municipalityBuildings.forEach(function(building) {
+    var marker = L.marker([building.lat, building.lng], {icon: municipalityIcon}).addTo(municipalityMarkers)
+      .bindPopup('<b>' + building.name + '</b><br>Municipality');
+    allLocations.push({name: building.name, marker: marker, category: 'municipality'});
+  });
+
+  // Add Parks
+  var parks = [
+    {name: "Motijheel Park", lat: 26.4603, lng: 80.3230},
+    {name: "Nana Rao Park", lat: 26.4745, lng: 80.3319},
+    {name: "Phool Bagh", lat: 26.4620, lng: 80.3278},
+    {name: "Blue World Theme Park", lat: 26.5061, lng: 80.2910},
+    {name: "Brijendra Swaroop Park", lat: 26.4580, lng: 80.3367},
+    {name: "Jajmau Eco Park", lat: 26.4335, lng: 80.4020},
+    {name: "Armapur Gardens", lat: 26.4670, lng: 80.2975},
+    {name: "Awas Vikas Park", lat: 26.5120, lng: 80.2935},
+    {name: "Cantonment Gardens", lat: 26.4695, lng: 80.3575},
+    {name: "IIT Kanpur Gardens", lat: 26.5128, lng: 80.2328},
+    {name: "Naubasta Community Park", lat: 26.4325, lng: 80.2750},
+    {name: "Shuklaganj Riverfront Park", lat: 26.4885, lng: 80.3640},
+    {name: "Panki Green Belt", lat: 26.4770, lng: 80.2415}
+  ];
+
+  parks.forEach(function(park) {
+    var marker = L.marker([park.lat, park.lng], {icon: parkIcon}).addTo(parkMarkers)
+      .bindPopup('<b>' + park.name + '</b><br>Park');
+    allLocations.push({name: park.name, marker: marker, category: 'parks'});
+  });
+
+  // Add Shopping Centers
+  var shoppingCenters = [
+    {name: "Z Square Mall", lat: 26.4676, lng: 80.3356},
+    {name: "Rave 3 Mall", lat: 26.4684, lng: 80.3197},
+    {name: "South X Mall", lat: 26.4372, lng: 80.3361},
+    {name: "P Square Mall", lat: 26.4813, lng: 80.3327},
+    {name: "Sargam Shopping Complex", lat: 26.4732, lng: 80.3418},
+    {name: "Kanpur Central Market", lat: 26.4567, lng: 80.3323},
+    {name: "Naubasta Market", lat: 26.4330, lng: 80.2760},
+    {name: "Shuklaganj Market", lat: 26.4871, lng: 80.3635},
+    {name: "Panki Market", lat: 26.4762, lng: 80.2445},
+    {name: "Jajmau Market", lat: 26.4295, lng: 80.4015},
+    {name: "Armapur Market", lat: 26.4650, lng: 80.2995},
+    {name: "Awas Vikas Shopping Complex", lat: 26.5105, lng: 80.2930},
+    {name: "Cantt. Shopping Center", lat: 26.4688, lng: 80.3555},
+    {name: "IIT Kanpur Shopping Center", lat: 26.5120, lng: 80.2338}
+  ];
+
+  shoppingCenters.forEach(function(center) {
+    var marker = L.marker([center.lat, center.lng], {icon: shoppingIcon}).addTo(shoppingMarkers)
+      .bindPopup('<b>' + center.name + '</b><br>Shopping Center');
+    allLocations.push({name: center.name, marker: marker, category: 'shopping'});
+  });
+
+  // Add Residential Areas/Colonies
+  var residentialAreas = [
+    {name: "Civil Lines", lat: 26.4800, lng: 80.3300, type: "Upscale Residential Area"},
+    {name: "Swaroop Nagar", lat: 26.4850, lng: 80.3410, type: "Residential Colony"},
+    {name: "Kidwai Nagar", lat: 26.4399, lng: 80.3419, type: "Residential Area"},
+    {name: "Kakadeo", lat: 26.4730, lng: 80.3020, type: "Residential Colony"},
+    {name: "Govind Nagar", lat: 26.4450, lng: 80.3250, type: "Residential Area"},
+    {name: "Kalyanpur", lat: 26.5050, lng: 80.2800, type: "Residential Colony"},
+    {name: "Ashok Nagar", lat: 26.4650, lng: 80.3500, type: "Residential Area"},
+    {name: "Shastri Nagar", lat: 26.4750, lng: 80.3150, type: "Residential Colony"},
+    {name: "Harsh Nagar", lat: 26.4550, lng: 80.3310, type: "Residential Area"},
+    {name: "Vishnu Puri", lat: 26.4880, lng: 80.3100, type: "Residential Colony"},
+    {name: "Naubasta", lat: 26.4311, lng: 80.2755, type: "Residential & Industrial Area"},
+    {name: "Shuklaganj", lat: 26.4881, lng: 80.3620, type: "Residential Area"},
+    {name: "Panki", lat: 26.4762, lng: 80.2421, type: "Industrial & Residential Area"},
+    {name: "Jajmau", lat: 26.4307, lng: 80.4026, type: "Industrial & Residential Area"},
+    {name: "Armapur", lat: 26.4654, lng: 80.2988, type: "Residential Area"},
+    {name: "Awas Vikas Colony", lat: 26.5113, lng: 80.2925, type: "Residential Colony"},
+    {name: "Kanpur Cantonment", lat: 26.4698, lng: 80.3563, type: "Military Area"}
+  ];
+
+  residentialAreas.forEach(function(area) {
+    var marker = L.marker([area.lat, area.lng], {icon: residentialIcon}).addTo(residentialMarkers)
+      .bindPopup('<b>' + area.name + '</b><br>' + area.type);
+    allLocations.push({name: area.name, marker: marker, category: 'residential'});
+  });
+
+  // Add Educational Institutions
+  var educationalInstitutions = [
+    {name: "IIT Kanpur", lat: 26.5123, lng: 80.2329},
+    {name: "GSVM Medical College", lat: 26.4699, lng: 80.3519},
+    {name: "CSJM Kanpur University", lat: 26.4805, lng: 80.3318},
+    {name: "Harcourt Butler Technical University", lat: 26.4960, lng: 80.2981},
+    {name: "VSSD College", lat: 26.4692, lng: 80.3431},
+    {name: "Christ Church College", lat: 26.4780, lng: 80.3365},
+    {name: "DPS Kanpur", lat: 26.4850, lng: 80.3100},
+    {name: "IIT Kanpur Extension Campus", lat: 26.5110, lng: 80.2350},
+    {name: "P.K. Kelkar Library IIT", lat: 26.5135, lng: 80.2335},
+    {name: "Kanpur Polytechnic", lat: 26.4762, lng: 80.3112},
+    {name: "Naubasta Degree College", lat: 26.4320, lng: 80.2765},
+    {name: "Panki Technical Institute", lat: 26.4765, lng: 80.2425},
+    {name: "Cantt. Public School", lat: 26.4685, lng: 80.3560},
+    {name: "Armapur Intermediate College", lat: 26.4658, lng: 80.2990},
+    {name: "Shuklaganj Degree College", lat: 26.4880, lng: 80.3615},
+    {name: "Jajmau Industrial Training Institute", lat: 26.4315, lng: 80.4025},
+    {name: "Awas Vikas Inter College", lat: 26.5108, lng: 80.2922}
+  ];
+
+  educationalInstitutions.forEach(function(institution) {
+    var marker = L.marker([institution.lat, institution.lng], {icon: educationalIcon}).addTo(educationalMarkers)
+      .bindPopup('<b>' + institution.name + '</b><br>Educational Institution');
+    allLocations.push({name: institution.name, marker: marker, category: 'educational'});
+  });
+
+  // Filter button functionality
+  document.querySelectorAll('[data-filter]').forEach(function(button) {
+    button.addEventListener('click', function() {
+      var filter = this.getAttribute('data-filter');
+      
+      // Reset active state on all buttons
+      document.querySelectorAll('.filter-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+        
+        // Reset outline classes based on their original color
+        if (btn.classList.contains('btn-primary') || btn.classList.contains('btn-outline-primary')) {
+          btn.classList.remove('btn-primary');
+          btn.classList.add('btn-outline-primary');
+        } else if (btn.classList.contains('btn-danger') || btn.classList.contains('btn-outline-danger')) {
+          btn.classList.remove('btn-danger');
+          btn.classList.add('btn-outline-danger');
+        } else if (btn.classList.contains('btn-success') || btn.classList.contains('btn-outline-success')) {
+          btn.classList.remove('btn-success');
+          btn.classList.add('btn-outline-success');
+        } else if (btn.classList.contains('btn-info') || btn.classList.contains('btn-outline-info')) {
+          btn.classList.remove('btn-info');
+          btn.classList.add('btn-outline-info');
+        } else if (btn.classList.contains('btn-warning') || btn.classList.contains('btn-outline-warning')) {
+          btn.classList.remove('btn-warning');
+          btn.classList.add('btn-outline-warning');
+        } else if (btn.classList.contains('btn-dark') || btn.classList.contains('btn-outline-dark')) {
+          btn.classList.remove('btn-dark');
+          btn.classList.add('btn-outline-dark');
+        } else if (btn.classList.contains('btn-secondary') || btn.classList.contains('btn-outline-secondary')) {
+          btn.classList.remove('btn-secondary');
+          btn.classList.add('btn-outline-secondary');
+        }
+      });
+      
+      // Set active state on clicked button
+      this.classList.add('active');
+      
+      // Change from outline to solid for clicked button
+      if (this.classList.contains('btn-outline-primary')) {
+        this.classList.remove('btn-outline-primary');
+        this.classList.add('btn-primary');
+      } else if (this.classList.contains('btn-outline-danger')) {
+        this.classList.remove('btn-outline-danger');
+        this.classList.add('btn-danger');
+      } else if (this.classList.contains('btn-outline-success')) {
+        this.classList.remove('btn-outline-success');
+        this.classList.add('btn-success');
+      } else if (this.classList.contains('btn-outline-info')) {
+        this.classList.remove('btn-outline-info');
+        this.classList.add('btn-info');
+      } else if (this.classList.contains('btn-outline-warning')) {
+        this.classList.remove('btn-outline-warning');
+        this.classList.add('btn-warning');
+      } else if (this.classList.contains('btn-outline-dark')) {
+        this.classList.remove('btn-outline-dark');
+        this.classList.add('btn-dark');
+      } else if (this.classList.contains('btn-outline-secondary')) {
+        this.classList.remove('btn-outline-secondary');
+        this.classList.add('btn-secondary');
+      }
+      
+      // Hide all layers first
+      map.removeLayer(hospitalMarkers);
+      map.removeLayer(policeMarkers);
+      map.removeLayer(emergencyMarkers);
+      map.removeLayer(complaintMarkers);
+      map.removeLayer(landmarkMarkers);
+      map.removeLayer(municipalityMarkers);
+      map.removeLayer(parkMarkers);
+      map.removeLayer(shoppingMarkers);
+      map.removeLayer(residentialMarkers);
+      map.removeLayer(educationalMarkers);
+      
+      // Show selected layers
+      if (filter === 'all') {
+        map.addLayer(hospitalMarkers);
+        map.addLayer(policeMarkers);
+        map.addLayer(emergencyMarkers);
+        map.addLayer(complaintMarkers);
+        map.addLayer(landmarkMarkers);
+        map.addLayer(municipalityMarkers);
+        map.addLayer(parkMarkers);
+        map.addLayer(shoppingMarkers);
+        map.addLayer(residentialMarkers);
+        map.addLayer(educationalMarkers);
+      } else if (filter === 'hospitals') {
+        map.addLayer(hospitalMarkers);
+      } else if (filter === 'police') {
+        map.addLayer(policeMarkers);
+      } else if (filter === 'emergency') {
+        map.addLayer(emergencyMarkers);
+      } else if (filter === 'complaints') {
+        map.addLayer(complaintMarkers);
+      } else if (filter === 'landmarks') {
+        map.addLayer(landmarkMarkers);
+      } else if (filter === 'municipality') {
+        map.addLayer(municipalityMarkers);
+      } else if (filter === 'parks') {
+        map.addLayer(parkMarkers);
+      } else if (filter === 'shopping') {
+        map.addLayer(shoppingMarkers);
+      } else if (filter === 'residential') {
+        map.addLayer(residentialMarkers);
+      } else if (filter === 'educational') {
+        map.addLayer(educationalMarkers);
+      } else if (filter === 'wards') {
+        // Example ward boundaries (simplified polygons)
+        var ward1 = L.polygon([
+          [26.4700, 80.3200],
+          [26.4800, 80.3300],
+          [26.4700, 80.3400],
+          [26.4600, 80.3300]
+        ], {color: 'blue', fillOpacity: 0.2}).addTo(map);
+        ward1.bindPopup('Ward 1: Civil Lines');
+        
+        var ward2 = L.polygon([
+          [26.4800, 80.3300],
+          [26.4900, 80.3400],
+          [26.4800, 80.3500],
+          [26.4700, 80.3400]
+        ], {color: 'green', fillOpacity: 0.2}).addTo(map);
+        ward2.bindPopup('Ward 2: Swaroop Nagar');
+        
+        var ward3 = L.polygon([
+          [26.4600, 80.3300],
+          [26.4700, 80.3400],
+          [26.4600, 80.3500],
+          [26.4500, 80.3400]
+        ], {color: 'red', fillOpacity: 0.2}).addTo(map);
+        ward3.bindPopup('Ward 3: Kidwai Nagar');
+        
+        setTimeout(function() {
+          map.removeLayer(ward1);
+          map.removeLayer(ward2);
+          map.removeLayer(ward3);
+        }, 10000); // Remove after 10 seconds to avoid clutter
+      }
+    });
+  });
+
+  // Search functionality
+  document.getElementById('searchMapBtn').addEventListener('click', searchLocation);
+  document.getElementById('mapSearch').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      searchLocation();
+    }
+  });
+
+  function searchLocation() {
+    var searchValue = document.getElementById('mapSearch').value.trim();
+    if (!searchValue) return;
+    
+    // Find matching locations
+    var matches = [];
+    var resultsDiv = document.getElementById('searchResults');
+    
+    // Reset results
+    resultsDiv.innerHTML = '';
+    
+    for (var i = 0; i < allLocations.length; i++) {
+      if (allLocations[i].name.toLowerCase().includes(searchValue.toLowerCase())) {
+        matches.push(allLocations[i]);
+      }
+    }
+    
+    if (matches.length > 0) {
+      // If only one match, zoom to it directly
+      if (matches.length === 1) {
+        matches[0].marker.openPopup();
+        map.setView([matches[0].marker.getLatLng().lat, matches[0].marker.getLatLng().lng], 15);
+        resultsDiv.innerHTML = '<span class="text-success"><i class="fas fa-check-circle me-1"></i>Found: ' + matches[0].name + '</span>';
+      } else {
+        // Multiple matches - show list of clickable options
+        resultsDiv.innerHTML = '<div class="mb-1"><strong>' + matches.length + ' matches found:</strong></div>';
+        
+        var resultsList = document.createElement('div');
+        resultsList.className = 'list-group list-group-flush small';
+        
+        matches.forEach(function(match, index) {
+          var resultItem = document.createElement('a');
+          resultItem.href = '#';
+          resultItem.className = 'list-group-item list-group-item-action py-1';
+          resultItem.innerHTML = match.name + ' <span class="badge bg-secondary ms-1">' + 
+                                match.category.charAt(0).toUpperCase() + match.category.slice(1) + '</span>';
+          resultItem.addEventListener('click', function(e) {
+            e.preventDefault();
+            match.marker.openPopup();
+            map.setView([match.marker.getLatLng().lat, match.marker.getLatLng().lng], 15);
+            
+            // Highlight selected result
+            var allItems = resultsList.querySelectorAll('.list-group-item');
+            allItems.forEach(item => item.classList.remove('active'));
+            this.classList.add('active');
+          });
+          
+          resultsList.appendChild(resultItem);
+          
+          // If this is the first result, automatically show it on the map
+          if (index === 0) {
+            match.marker.openPopup();
+            map.setView([match.marker.getLatLng().lat, match.marker.getLatLng().lng], 14);
+            resultItem.classList.add('active');
+          }
+        });
+        
+        resultsDiv.appendChild(resultsList);
+      }
+    } else {
+      resultsDiv.innerHTML = '<span class="text-danger"><i class="fas fa-exclamation-circle me-1"></i>No locations found matching "' + 
+                            searchValue + '". Try a different search term.</span>';
+    }
+  }
+});
+</script>
+
+<!-- Custom CSS for map icons -->
+<style>
+  .map-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.6);
+    width: 30px !important;
+    height: 30px !important;
+    margin-top: -15px !important;
+    margin-left: -15px !important;
+  }
+  
+  .hospital-icon { background-color: #dc3545; }
+  .police-icon { background-color: #198754; }
+  .emergency-icon { background-color: #0dcaf0; }
+  .complaint-icon { background-color: #ffc107; }
+  .landmark-icon { background-color: #212529; }
+  .municipality-icon { background-color: #0d6efd; }
+  .park-icon { background-color: #198754; }
+  .shopping-icon { background-color: #dc3545; }
+  .residential-icon { background-color: #ffc107; }
+  .educational-icon { background-color: #0dcaf0; }
+  
+  .feature-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+  }
+  
+  .step-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 24px;
+    font-weight: bold;
+  }
+  
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Stats section styles */
+  .stat-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .hover-card {
+    transition: transform 0.3s ease;
+  }
+  
+  .hover-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .stats-section {
+    position: relative;
+    background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+  }
+  
+  .bg-primary-subtle {
+    background-color: rgba(13, 110, 253, 0.15);
+  }
+  
+  .bg-success-subtle {
+    background-color: rgba(25, 135, 84, 0.15);
+  }
+  
+  .bg-info-subtle {
+    background-color: rgba(13, 202, 240, 0.15);
+  }
+</style> 

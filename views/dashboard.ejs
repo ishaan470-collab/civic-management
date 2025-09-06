@@ -1,0 +1,110 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white py-3">
+          <h2 class="mb-0"><i class="fas fa-tachometer-alt me-2"></i>User Dashboard</h2>
+        </div>
+        <div class="card-body p-4">
+          <% if (typeof user !== 'undefined' && user) { %>
+            <p class="lead">Welcome, <strong><%= user.name %></strong>! Manage all your civic services from a single place.</p>
+            
+            <div class="alert alert-info" role="alert">
+              <i class="fas fa-info-circle me-2"></i> You are being redirected to your tracking dashboard...
+            </div>
+            
+            <script>
+              // Redirect to tracking dashboard after 1 second
+              setTimeout(function() {
+                window.location.href = '/tracking/dashboard';
+              }, 1000);
+            </script>
+            
+            <div class="text-center">
+              <a href="/tracking/dashboard" class="btn btn-primary">
+                <i class="fas fa-arrow-right me-2"></i>Go to Tracking Dashboard
+              </a>
+            </div>
+          <% } else { %>
+            <p class="lead">Welcome to the Kanpur Civic Management Portal!</p>
+            <div class="alert alert-warning">
+              <i class="fas fa-exclamation-triangle me-2"></i> You need to log in to access your dashboard and other features.
+            </div>
+            <div class="text-center mt-4">
+              <a href="/auth/login" class="btn btn-primary me-2">
+                <i class="fas fa-sign-in-alt me-2"></i>Log In
+              </a>
+              <a href="/auth/register" class="btn btn-outline-primary">
+                <i class="fas fa-user-plus me-2"></i> <%= t('actions.register') %> </a>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="row">
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-clipboard-list me-2"></i> <%= t('navbar.complaints') %> </h3>
+        </div>
+        <div class="card-body d-flex flex-column">
+          <p>File and track civic complaints related to various municipal services.</p>
+          <div class="mt-auto">
+            <a href="/complaints" class="btn btn-outline-primary">
+              <i class="fas fa-external-link-alt me-1"></i>Manage Complaints
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-file-alt me-2"></i> <%= t('pages.police.title') %> </h3>
+        </div>
+        <div class="card-body d-flex flex-column">
+          <p>File FIRs, find police stations, and access various police services.</p>
+          <div class="mt-auto">
+            <a href="/police" class="btn btn-outline-primary">
+              <i class="fas fa-external-link-alt me-1"></i> <%= t('pages.police.title') %> </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-calendar-check me-2"></i> <%= t('navbar.hospitals') %> </h3>
+        </div>
+        <div class="card-body d-flex flex-column">
+          <p>Book and manage hospital appointments at various healthcare facilities.</p>
+          <div class="mt-auto">
+            <a href="/hospitals" class="btn btn-outline-primary">
+              <i class="fas fa-external-link-alt me-1"></i>Manage Appointments
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light py-3">
+          <h3 class="mb-0"><i class="fas fa-chart-line me-2"></i>Overview Statistics</h3>
+        </div>
+        <div class="card-body">
+          <p>View statistics and performance metrics for various civic services.</p>
+          <a href="/tracking/stats" class="btn btn-outline-primary">
+            <i class="fas fa-chart-bar me-1"></i>View Statistics
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

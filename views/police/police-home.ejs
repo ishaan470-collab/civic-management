@@ -1,0 +1,370 @@
+<div class="container py-5">
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/"> <%= t('navbar.home') %> </a></li>
+          <li class="breadcrumb-item active" aria-current="page"> <%= t('pages.police.title') %> </li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12 mb-4">
+      <div class="card bg-primary text-white">
+        <div class="card-body p-4">
+          <h1 class="h2 mb-3"><i class="fas fa-shield-alt me-2"></i>Kanpur Police Services</h1>
+          <p class="lead mb-0">Serving and protecting the citizens of Kanpur with integrity and commitment</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-5">
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 service-card">
+        <div class="card-body text-center p-4">
+          <div class="service-icon mb-3">
+            <i class="fas fa-file-alt fa-3x text-primary"></i>
+          </div>
+          <h3 class="h4 mb-3">File an FIR</h3>
+          <p class="mb-4">Report a crime or incident by filing a First Information Report online</p>
+          <div class="d-grid">
+            <a href="/police/file-fir" class="btn btn-primary">File FIR</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 service-card">
+        <div class="card-body text-center p-4">
+          <div class="service-icon mb-3">
+            <i class="fas fa-search fa-3x text-primary"></i>
+          </div>
+          <h3 class="h4 mb-3">Track FIR Status</h3>
+          <p class="mb-4">Check the current status of your filed FIR and investigation progress</p>
+          <div class="d-grid">
+            <a href="/police/track-fir" class="btn btn-primary">Track FIR</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 service-card">
+        <div class="card-body text-center p-4">
+          <div class="service-icon mb-3">
+            <i class="fas fa-map-marked-alt fa-3x text-primary"></i>
+          </div>
+          <h3 class="h4 mb-3">Police Stations</h3>
+          <p class="mb-4">Find nearby police stations in Kanpur with contact information</p>
+          <div class="d-grid">
+            <a href="/police/stations" class="btn btn-primary">Find Stations</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 service-card">
+        <div class="card-body text-center p-4">
+          <div class="service-icon mb-3">
+            <i class="fas fa-exclamation-circle fa-3x text-primary"></i>
+          </div>
+          <h3 class="h4 mb-3"> <%= t('navbar.emergency') %> </h3>
+          <p class="mb-4">Access emergency police services and contacts for immediate assistance</p>
+          <div class="d-grid">
+            <a href="/emergency" class="btn btn-danger">Emergency Help</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 service-card">
+        <div class="card-body text-center p-4">
+          <div class="service-icon mb-3">
+            <i class="fas fa-clipboard-list fa-3x text-primary"></i>
+          </div>
+          <h3 class="h4 mb-3">Verification Services</h3>
+          <p class="mb-4">Request tenant, employee, or document verification from Kanpur Police</p>
+          <div class="d-grid">
+            <a href="/police/verification" class="btn btn-primary">Request Verification</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 service-card">
+        <div class="card-body text-center p-4">
+          <div class="service-icon mb-3">
+            <i class="fas fa-bullhorn fa-3x text-primary"></i>
+          </div>
+          <h3 class="h4 mb-3">Community Alerts</h3>
+          <p class="mb-4">Stay updated with the latest safety alerts and notifications for Kanpur</p>
+          <div class="d-grid">
+            <a href="/police/alerts" class="btn btn-primary">View Alerts</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-5">
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header bg-light">
+          <h3 class="h5 mb-0">Crime Statistics</h3>
+        </div>
+        <div class="card-body">
+          <canvas id="crimeStatChart" width="400" height="300"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header bg-light">
+          <h3 class="h5 mb-0">Important Contacts</h3>
+        </div>
+        <div class="card-body">
+          <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <i class="fas fa-phone-alt me-3 text-primary"></i>
+                <span>Emergency Police Control Room</span>
+              </div>
+              <a href="tel:100" class="badge bg-primary rounded-pill">100</a>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <i class="fas fa-phone-alt me-3 text-primary"></i>
+                <span>Women Helpline</span>
+              </div>
+              <a href="tel:1090" class="badge bg-primary rounded-pill">1090</a>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <i class="fas fa-phone-alt me-3 text-primary"></i>
+                <span>Traffic Control Room</span>
+              </div>
+              <a href="tel:1095" class="badge bg-primary rounded-pill">1095</a>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <i class="fas fa-phone-alt me-3 text-primary"></i>
+                <span>Superintendent of Police Office</span>
+              </div>
+              <a href="tel:0512-2305000" class="badge bg-primary rounded-pill">0512-2305000</a>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <i class="fas fa-phone-alt me-3 text-primary"></i>
+                <span>Child Helpline</span>
+              </div>
+              <a href="tel:1098" class="badge bg-primary rounded-pill">1098</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-8 mb-4">
+      <div class="card">
+        <div class="card-header bg-light">
+          <h3 class="h5 mb-0">Recent Updates</h3>
+        </div>
+        <div class="card-body">
+          <div class="updates-list">
+            <% if(typeof policeUpdates !== 'undefined' && policeUpdates.length > 0) { %>
+              <% policeUpdates.forEach(function(update) { %>
+                <div class="update-item mb-4">
+                  <div class="d-flex align-items-center mb-2">
+                    <h4 class="h6 mb-0 me-2"><%= update.title %></h4>
+                    <span class="badge bg-secondary"><%= update.date %></span>
+                  </div>
+                  <p class="mb-0"><%= update.content %></p>
+                </div>
+              <% }); %>
+            <% } else { %>
+              <div class="update-item mb-4">
+                <div class="d-flex align-items-center mb-2">
+                  <h4 class="h6 mb-0 me-2">Community Safety Workshop</h4>
+                  <span class="badge bg-secondary">June 15, 2023</span>
+                </div>
+                <p class="mb-0">Kanpur Police is organizing a community safety workshop at Civil Lines Police Station on July 10th. The workshop will cover topics like personal safety, cybercrime prevention, and neighborhood watch programs.</p>
+              </div>
+              <div class="update-item mb-4">
+                <div class="d-flex align-items-center mb-2">
+                  <h4 class="h6 mb-0 me-2">Traffic Alert: Road Construction</h4>
+                  <span class="badge bg-secondary">June 12, 2023</span>
+                </div>
+                <p class="mb-0">Due to ongoing construction work, the Mall Road will be partially closed from June 15th to June 30th. Commuters are advised to take alternative routes during peak hours to avoid congestion.</p>
+              </div>
+              <div class="update-item">
+                <div class="d-flex align-items-center mb-2">
+                  <h4 class="h6 mb-0 me-2">New Women Safety Initiative Launched</h4>
+                  <span class="badge bg-secondary">June 10, 2023</span>
+                </div>
+                <p class="mb-0">Kanpur Police has launched a new women safety initiative called "Suraksha Sathi." The program includes dedicated patrol teams, emergency response units, and a special helpline for women's safety concerns.</p>
+              </div>
+            <% } %>
+          </div>
+        </div>
+        <div class="card-footer bg-light">
+          <a href="/police/updates" class="btn btn-sm btn-outline-primary">View All Updates</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="card mb-4">
+        <div class="card-header bg-light">
+          <h3 class="h5 mb-0">Safety Tips</h3>
+        </div>
+        <div class="card-body">
+          <div id="safetyTipsCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <div class="safety-tip">
+                  <h4 class="h6 mb-3">Personal Safety</h4>
+                  <p>Always keep emergency contacts updated on your phone and share your location with trusted contacts when traveling alone.</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <div class="safety-tip">
+                  <h4 class="h6 mb-3">Home Security</h4>
+                  <p>Install proper locks on doors and windows. Consider installing a security system or camera for added protection.</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <div class="safety-tip">
+                  <h4 class="h6 mb-3">Cybersecurity</h4>
+                  <p>Never share OTPs or banking credentials. Be cautious of suspicious emails, links, and calls asking for personal information.</p>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#safetyTipsCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#safetyTipsCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header bg-light">
+          <h3 class="h5 mb-0">Download Our App</h3>
+        </div>
+        <div class="card-body text-center">
+          <img src="/images/police-app-qr.png" alt="Police App QR Code" class="img-fluid mb-3" style="max-width: 150px;">
+          <p>Scan the QR code to download the Kanpur Police Mobile App for quick access to all services</p>
+          <div class="row">
+            <div class="col-6">
+              <a href="#" class="d-block">
+                <img src="/images/play-store.png" alt="Google Play Store" class="img-fluid">
+              </a>
+            </div>
+            <div class="col-6">
+              <a href="#" class="d-block">
+                <img src="/images/app-store.png" alt="Apple App Store" class="img-fluid">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+  
+  .service-icon {
+    height: 80px;
+    width: 80px;
+    line-height: 80px;
+    border-radius: 50%;
+    background-color: rgba(13, 110, 253, 0.1);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 10%;
+  }
+  
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    background-color: rgba(13, 110, 253, 0.5);
+    border-radius: 50%;
+    padding: 10px;
+  }
+  
+  .safety-tip {
+    min-height: 150px;
+    padding: 10px;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Crime Statistics Chart
+    var ctx = document.getElementById('crimeStatChart').getContext('2d');
+    var crimeStatChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+          label: 'Reported Cases',
+          data: [65, 59, 80, 81, 56, 40],
+          backgroundColor: 'rgba(13, 110, 253, 0.5)',
+          borderColor: 'rgba(13, 110, 253, 1)',
+          borderWidth: 1
+        }, {
+          label: 'Resolved Cases',
+          data: [45, 49, 60, 71, 46, 35],
+          backgroundColor: 'rgba(25, 135, 84, 0.5)',
+          borderColor: 'rgba(25, 135, 84, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+          },
+          title: {
+            display: true,
+            text: 'Kanpur Crime Statistics (Last 6 Months)'
+          }
+        }
+      }
+    });
+  });
+</script> 
